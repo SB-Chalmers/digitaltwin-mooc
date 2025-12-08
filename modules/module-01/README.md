@@ -71,10 +71,10 @@ By the end of this module, you will be able to:
   - Evaluate cost vs. value tradeoffs
 
 ### Assessment
-- **Ungraded Quiz**: 5 multiple-choice questions for self-assessment
+- **Ungraded Quiz**: 5 multiple-choice questions for self-assessment (unlimited attempts)
 - **Graded Module Quiz**: 5 multiple-choice questions
 - **Passing Score**: 70%
-- **Attempts**: Multiple attempts allowed for learning
+- **Attempts**: Up to 3 attempts per graded quiz
 
 ## Estimated Time
 

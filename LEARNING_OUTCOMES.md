@@ -204,11 +204,16 @@ Following constructive alignment principles, each assessment directly measures s
 | **Discussion & Reflection** | LO9, LO10 | Analyze, Evaluate |
 
 ### Note on Academic Integrity
-As Large Language Models (LLMs) become more prevalent, consider strategies to ensure authentic learning:
-- Emphasize application to personal/professional contexts
-- Require detailed justifications and reflections
-- Use AEC-specific scenarios requiring domain expertise
-- Incorporate peer discussion and critique
+
+As Large Language Models (LLMs) become more prevalent, this course employs several strategies to ensure authentic learning:
+
+**Implementation Strategies:**
+1. **Contextualization**: Quiz questions and projects require application to specific AEC contexts and personal/professional scenarios
+2. **Domain Expertise**: Assessments emphasize AEC-specific knowledge (BIM integration, facility management, construction workflows) that requires domain understanding beyond generic AI responses
+3. **Reflection and Justification**: Capstone projects require detailed justifications for design decisions and technology choices
+4. **Peer Discussion**: Discussion forums encourage critical engagement with peers, making copy-paste responses evident
+5. **ERD and Technical Diagrams**: Projects require creation of Entity-Relationship Diagrams and technical specifications that demonstrate applied understanding
+6. **Expert Interview Analysis**: Requiring students to synthesize and reflect on expert perspectives ensures engagement with course-specific content
 
 ## Skills for Professional Development
 

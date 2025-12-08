@@ -238,8 +238,9 @@ This course follows **constructive alignment** principles (Biggs & Tang), ensuri
 1. **Module Quizzes (40%)**
    - 6 graded quizzes (one per module)
    - 5 multiple choice questions each
+   - Up to 3 attempts per quiz
    - Focus on core concepts and terminology
-   - Note: Consider strategies for academic integrity regarding LLM use
+   - Note: Quizzes emphasize AEC-specific application to encourage authentic engagement
 
 2. **Capstone Project 1: Digital Twin Ontology (25%)**
    - Describe a physical system to twin
