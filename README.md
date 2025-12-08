@@ -4,7 +4,7 @@ Welcome to the Digital Twin MOOC repository! This repository contains course mat
 
 ## 📚 About the Course
 
-This MOOC provides comprehensive education on digital twin technology, covering fundamental concepts, practical applications, and future trends in the field. The course is designed for students, professionals, and researchers interested in understanding and implementing digital twin solutions.
+This MOOC provides comprehensive education on digital twin technology with a specific focus on the **Architecture, Engineering, and Construction (AEC)** sector. The course covers fundamental concepts, ontologies, data integration, and practical implementation strategies for digital twins in the built environment. Designed for facility managers, architects, BIM specialists, AEC students, and researchers, the course emphasizes constructive alignment between learning outcomes, activities, and assessments.
 
 ## 🎯 Repository Purpose
 
@@ -24,13 +24,16 @@ digitaltwin-mooc/
 ├── SYLLABUS.md              # Course syllabus and schedule
 ├── LEARNING_OUTCOMES.md     # Detailed learning objectives
 ├── CONTRIBUTING.md          # Contribution guidelines
-├── modules/                 # Course modules
-│   ├── module-01/          # Module 1 materials
+├── modules/                 # Course modules (6 modules)
+│   ├── module-01/          # Module 1: Introduction & Context
 │   │   ├── README.md       # Module overview
 │   │   ├── script.md       # Video script
 │   │   └── slides/         # Presentation slides
-│   ├── module-02/          # Module 2 materials
-│   └── ...                 # Additional modules
+│   ├── module-02/          # Module 2: Understanding Digital Twin Concepts
+│   ├── module-03/          # Module 3: Digital Twin Technologies & Platforms
+│   ├── module-04/          # Module 4: Data, Ontologies, & Integration
+│   ├── module-05/          # Module 5: Expert Perspectives
+│   └── module-06/          # Module 6: Future Trends & Course Wrap-Up
 └── resources/              # Additional course resources
     ├── images/             # Images and diagrams
     ├── references/         # Reference materials
