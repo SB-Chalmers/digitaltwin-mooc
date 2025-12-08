@@ -179,7 +179,7 @@ Include presenter notes with:
 
 | Version | Date | Changes | Author |
 |---------|------|---------|--------|
-| 1.0 | Dec 2025 | Initial creation | [Name] |
+| 1.0 | Dec 2025 | Initial creation | [Sanjay Somanath] |
 
 ## Resources for Slide Creation
 
