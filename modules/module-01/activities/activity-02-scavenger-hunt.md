@@ -71,13 +71,111 @@ _________________________________________
 
 ## Example 2
 
-[Repeat the same template structure]
+### Basic Information
+
+**Name/Title of Digital Twin:**  
+_________________________________________
+
+**Industry/Domain:**  
+_________________________________________
+
+**Organization/Company:**  
+_________________________________________
+
+**Source/Reference (URL or citation):**  
+_________________________________________
+
+### Digital Twin Details
+
+**Physical Entity (What is being "twinned"):**  
+_________________________________________  
+_________________________________________
+
+**Virtual Entity (What digital representation exists):**  
+_________________________________________  
+_________________________________________
+
+**Technologies Used (IoT, sensors, AI, cloud, etc.):**  
+_________________________________________  
+_________________________________________
+
+**Primary Purpose/Application:**  
+☐ Monitoring  
+☐ Predictive Maintenance  
+☐ Optimization  
+☐ Design/Testing  
+☐ Training/Simulation  
+☐ Other: _________________
+
+### Analysis
+
+**Key Benefits Achieved:**  
+_________________________________________  
+_________________________________________  
+_________________________________________
+
+**Challenges or Limitations (if mentioned):**  
+_________________________________________  
+_________________________________________
+
+**What makes this a true digital twin?**  
+_________________________________________  
+_________________________________________
 
 ---
 
 ## Example 3
 
-[Repeat the same template structure]
+### Basic Information
+
+**Name/Title of Digital Twin:**  
+_________________________________________
+
+**Industry/Domain:**  
+_________________________________________
+
+**Organization/Company:**  
+_________________________________________
+
+**Source/Reference (URL or citation):**  
+_________________________________________
+
+### Digital Twin Details
+
+**Physical Entity (What is being "twinned"):**  
+_________________________________________  
+_________________________________________
+
+**Virtual Entity (What digital representation exists):**  
+_________________________________________  
+_________________________________________
+
+**Technologies Used (IoT, sensors, AI, cloud, etc.):**  
+_________________________________________  
+_________________________________________
+
+**Primary Purpose/Application:**  
+☐ Monitoring  
+☐ Predictive Maintenance  
+☐ Optimization  
+☐ Design/Testing  
+☐ Training/Simulation  
+☐ Other: _________________
+
+### Analysis
+
+**Key Benefits Achieved:**  
+_________________________________________  
+_________________________________________  
+_________________________________________
+
+**Challenges or Limitations (if mentioned):**  
+_________________________________________  
+_________________________________________
+
+**What makes this a true digital twin?**  
+_________________________________________  
+_________________________________________
 
 ---
 

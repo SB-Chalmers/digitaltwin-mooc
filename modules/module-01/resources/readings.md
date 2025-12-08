@@ -10,11 +10,12 @@
 - Reading time: ~20 minutes
 - Key takeaways: Three-component model, lifecycle perspective, value proposition
 
-**"Digital Twin - Wikipedia"**
-- Link: https://en.wikipedia.org/wiki/Digital_twin
-- Comprehensive overview with historical context
+**"Digital Twin: Definitions and Reference Architectures"**
+- Digital Twin Consortium reference materials
+- Comprehensive overview with historical context and industry standards
 - Reading time: ~15 minutes
 - Key takeaways: Definition, history, applications across industries
+- Note: Additional context available at https://en.wikipedia.org/wiki/Digital_twin (community-maintained reference)
 
 ### 2. Historical Context
 

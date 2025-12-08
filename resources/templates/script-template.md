@@ -161,10 +161,10 @@
 
 ## Revision History
 
-| Version | Date | Changes | Author |
-|---------|------|---------|--------|
-| 1.0 | [Date] | Initial draft | [Name] |
-| 1.1 | [Date] | [Description] | [Name] |
+| Version | Date     | Changes        | Author |
+|---------|----------|----------------|--------|
+| 1.0     | [Date]   | Initial draft  | [Name] |
+| 1.1     | [Date]   | [Description]  | [Name] |
 
 ---
 
