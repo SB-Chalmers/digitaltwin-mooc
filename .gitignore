@@ -1,0 +1,70 @@
+# Operating System Files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+*~
+*.swp
+*.swo
+
+# Editor and IDE files
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+.project
+.settings/
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+*.backup
+*.cache
+
+# Log files
+*.log
+logs/
+
+# Build and output directories
+dist/
+build/
+out/
+
+# Node modules (if any tools use Node.js)
+node_modules/
+npm-debug.log*
+
+# Python (if any scripts use Python)
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+venv/
+env/
+ENV/
+
+# Office temporary files
+~$*.docx
+~$*.xlsx
+~$*.pptx
+
+# Backup files from presentations
+*.ppt~
+*.pptx~
+
+# PDF outputs (if generated from markdown)
+*.pdf
+
+# Compressed files (usually not tracked)
+*.zip
+*.tar.gz
+*.rar
+
+# Local configuration
+.env
+.env.local
+config.local.*
