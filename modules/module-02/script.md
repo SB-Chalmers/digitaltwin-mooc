@@ -1,0 +1,515 @@
+# Module 2: Understanding Digital Twin Concepts - Video Script
+
+**Target Duration:** 30 minutes  
+**Module:** 2 of 7  
+**Topic:** Understanding Digital Twin Concepts  
+**Presenter:** Sanjay
+
+---
+
+## Section 1: Module Introduction [0:00-2:00]
+
+### Script
+
+Hello again, and welcome back!
+
+[Visual M02_S01: Title slide - "Module 2: Understanding Digital Twin Concepts" with course branding]
+
+In Module 1, we covered a lot of ground together. We talked about why digital twins matter for buildings and infrastructure, we defined what they actually are using that three-component model, and we explored the difference between a digital model, a digital shadow, and a true digital twin.
+
+Now, if you've been working in this industry for a while, you've probably noticed something. Everyone seems to be calling everything a "digital twin" these days. Your software vendor says they have a digital twin solution. The project down the street claims to be using digital twins. A conference presenter shows a 3D model and calls it a digital twin.
+
+[Visual M02_S02: Module overview graphic showing the five sections]
+
+So how do we cut through the noise? How do we know if something really is a digital twin, or if it's just marketing?
+
+That's what this module is about. We're going to get precise.
+
+[Visual M02_S03: Connection diagram showing Module 1 → Module 2 → Module 3]
+
+By the end of this module, you'll have the vocabulary to speak confidently about digital twins. You'll know the international standards—particularly the DIN criteria—that define what qualifies as a digital twin. You'll understand the different types of digital twins and how they relate to each other. And you'll be able to trace the complete lifecycle of a digital twin, from its creation all the way through to retirement.
+
+This matters because when you're in a meeting, evaluating a vendor, or scoping a project, you need to know what you're really talking about.
+
+Let's start with the terminology.
+
+---
+
+## Section 2: Digital Twin Terminology Primer [2:00-7:00]
+
+### Script
+
+Alright, let's build your vocabulary. And I don't mean this in an academic way—these are the words you'll actually use when you're writing specifications, talking to vendors, or explaining things to your project team.
+
+[Visual M02_S04: Terminology overview with icons for each term]
+
+**Digital Shadow - Let's Revisit This**
+
+[Visual M02_S05: Diagram showing one-way data flow from physical to digital]
+
+We touched on digital shadows in Module 1, but it's worth spending another moment here because this is where a lot of confusion happens.
+
+A digital shadow is a digital representation that receives data from the physical world automatically—sensors sending temperature readings, occupancy counts, energy consumption—but it doesn't send anything back. It's watching, but it's not acting.
+
+Think about most building management systems today. They have dashboards showing you what's happening in the building. Temperatures, air quality, equipment status. But when something needs to change? A human looks at that dashboard and manually adjusts a setpoint, or sends someone to fix a problem.
+
+That's a digital shadow. And honestly? Digital shadows are really useful! They give you visibility you didn't have before. But they're not digital twins. Not yet.
+
+**So What's the Difference Between Synchronous and Asynchronous?**
+
+[Visual M02_S06: Timeline showing synchronous (continuous) vs. asynchronous (periodic) updates]
+
+This is about timing. How often does data flow between your physical asset and its digital representation?
+
+Synchronous means continuous. The digital representation is essentially always current—or as close to current as technology allows. You're talking seconds, maybe milliseconds.
+
+Asynchronous means it happens at intervals. Every minute. Every hour. Every day. Between those updates, the physical and digital might drift apart a bit.
+
+Now here's the thing—neither is inherently better. It completely depends on what you're trying to do. A digital twin monitoring the structural health of a bridge? It probably doesn't need second-by-second updates. Every few hours might be perfectly fine. But a twin managing real-time energy trading for a campus? You might need data every few seconds.
+
+**Temporal Resolution**
+
+[Visual M02_S07: Graph showing different temporal resolutions - seconds, minutes, hours, days]
+
+This is related but slightly different. Temporal resolution is about the granularity of your data over time.
+
+Let me give you a building energy example. Say you're creating a digital twin for energy optimization:
+- High resolution: You're capturing electrical consumption every second. Great for real-time optimization, but that's a lot of data to store and process.
+- Medium resolution: 15-minute intervals. This actually aligns with how many utilities bill for demand, so it's perfect for demand response programs.
+- Low resolution: Daily totals. Fine for monthly reporting, but you can't do much optimization with it.
+
+The resolution you choose should match your use case. Higher resolution costs more—more sensors, more storage, more processing—but it enables more sophisticated analysis.
+
+**Integration Levels**
+
+[Visual M02_S08: Pyramid diagram showing integration levels from basic to advanced]
+
+This describes how deeply your digital twin is embedded in actual operations. Think of it as a spectrum:
+
+Level 1 is visualization. Your twin shows you data, but it doesn't influence decisions. It's a fancy dashboard.
+
+Level 2 is analysis. Now the twin is identifying patterns, trends, anomalies. It's giving you insights.
+
+Level 3 is simulation. The twin can run "what-if" scenarios. What happens if we change the HVAC schedule? What if occupancy doubles?
+
+Level 4 is optimization. The twin doesn't just analyze—it recommends. "Based on tomorrow's weather and occupancy forecast, here's the optimal setpoint schedule."
+
+Level 5 is autonomy. The twin doesn't just recommend—it acts. With appropriate safeguards, it can automatically adjust building systems.
+
+Most digital twins in AEC today operate somewhere between Level 1 and Level 3. Fully autonomous building operations are still pretty rare, though they're emerging.
+
+[Visual M02_S09: Steve Brown quote card]
+
+I want to share something that stuck with me from a conversation with Steve Brown, who you'll hear more from later in this course. He said: "It's always about relationships of concepts and logical processes."
+
+What he means is that the value of a digital twin isn't in any single data point. It's not knowing the temperature. It's knowing the temperature AND the occupancy AND the HVAC schedule AND the energy price AND the weather forecast, and understanding how they all relate to each other.
+
+That's when a digital twin can do things that isolated systems can't. The relationships create the value.
+
+---
+
+## Section 3: Key Characteristics of Digital Twins [7:00-12:00]
+
+### Script
+
+Okay, so we've got the vocabulary. Now let's talk about how we actually evaluate whether something is a digital twin or not. Because remember—lots of things get called digital twins that probably shouldn't be.
+
+[Visual M02_S10: DIN logo and standards reference]
+
+This is where international standards come in, and specifically, I want to focus on the DIN standards from Germany. DIN 91357 provides a reference architecture for digital twins that's increasingly being adopted around the world.
+
+[Visual M02_S11: Checklist graphic with the five criteria]
+
+**The Five Criteria**
+
+According to DIN 91357, a digital twin needs to meet five criteria. I'm going to walk through each one, and I want you to think about systems you've worked with and whether they'd pass this test.
+
+**First: There has to be a Virtual Representation**
+
+[Visual M02_S12: 3D model with data overlay]
+
+Seems obvious, right? But it's worth being explicit. There needs to be some kind of digital representation of the physical thing. This could be a 3D geometric model, a data model, a simulation model—or often some combination of all of these.
+
+In AEC, this usually starts with BIM. But here's the key: it has to go beyond static geometry. It needs to include dynamic, operational data. A frozen-in-time model from the design phase isn't enough.
+
+**Second: Bidirectional Data Flow**
+
+[Visual M02_S13: Two-way arrows between physical and digital]
+
+This is the big one. This is what separates a digital twin from a digital shadow.
+
+Data has to flow in both directions:
+- Physical to digital: sensor data, measurements, status updates flowing into the twin
+- Digital to physical: commands, setpoints, optimization parameters flowing back out
+
+If there's no automated feedback path—if a human has to manually implement any changes—then by DIN criteria, it's not a digital twin.
+
+**Third: A Synchronization Mechanism**
+
+[Visual M02_S14: Clock/sync icon with data streams]
+
+It's not enough to just have data flowing. There needs to be a defined mechanism for how that synchronization happens. What data gets exchanged? How often? What happens if there's a conflict between what the physical world is doing and what the digital world expects?
+
+The synchronization doesn't have to be continuous—remember, asynchronous can be perfectly appropriate—but it has to be systematic and automated.
+
+**Fourth: Lifecycle Perspective**
+
+[Visual M02_S15: Building lifecycle from design through demolition]
+
+This one is particularly important for AEC. The digital twin should span the relevant lifecycle phases of the physical asset.
+
+Think about buildings. They're designed, constructed, operated, renovated, maybe repurposed, and eventually demolished—all over a span of 50, 80, maybe 100 years. A digital twin that only covers the design phase, then gets archived when construction is complete? That's not living up to the lifecycle promise.
+
+**Fifth: Fit for Purpose**
+
+[Visual M02_S16: Use case icons - energy, maintenance, space management]
+
+Finally, the digital twin has to actually serve a defined purpose. It's not a technical exercise just for the sake of it. It should enable specific use cases and deliver measurable value.
+
+This seems obvious, but you'd be surprised how many digital twin projects start without a clear answer to "what problem are we solving?"
+
+[Visual M02_S17: Pass/Fail evaluation example]
+
+**Let's Apply This**
+
+Let me give you two examples and we'll evaluate them together.
+
+Example 1: A BIM model created during design, then archived when construction finishes. It's detailed, it's accurate, it represents the building beautifully.
+
+Let's check: Virtual representation? Yes. Bidirectional data flow? No—there's no data flowing at all after construction. Synchronization mechanism? No. Lifecycle perspective? No—it only covers design. Fit for purpose? Maybe during design, but not operationally.
+
+Verdict? That's a digital model. Valuable, but not a digital twin.
+
+Example 2: A building management system that monitors HVAC equipment with sensors, analyzes occupancy patterns, and automatically adjusts temperature setpoints based on predictions.
+
+Virtual representation? Yes—there's a data model of the HVAC system and spaces. Bidirectional data flow? Yes—sensors in, commands out automatically. Synchronization mechanism? Yes—it's continuous. Lifecycle perspective? Yes—it covers the operational phase. Fit for purpose? Yes—energy optimization.
+
+Verdict? This qualifies as a digital twin for HVAC operations.
+
+Now you have a framework. When someone shows you their "digital twin," you can evaluate it systematically.
+
+---
+
+## Section 4: Types of Digital Twins [12:00-17:00]
+
+### Script
+
+So not all digital twins are the same. That might seem obvious, but it's worth exploring because the type of digital twin you need depends entirely on what you're trying to accomplish.
+
+[Visual M02_S18: Diagram showing types of digital twins]
+
+**Let's Talk About Scale**
+
+[Visual M02_S19: Nested scales from component to urban]
+
+One of the most fundamental ways to classify digital twins is by scale. And in AEC, we span a huge range.
+
+At the smallest level, you have a component twin. This is a digital twin of a single piece of equipment—an elevator, a chiller, a pump, an air handling unit. These twins tend to be very detailed. They know everything about that one piece of equipment.
+
+Zoom out a bit and you have an asset twin. This represents an entire building or structure. It integrates all those component twins—the HVAC system, the lighting, the elevators, the fire safety systems—into a coherent whole.
+
+Zoom out more and you get a system twin. This connects multiple assets together. Think about a university campus, a hospital network, a utility distribution system, a transportation corridor. These assets interact, and the system twin captures those interactions.
+
+At the largest scale, you have urban twins. These represent entire cities or districts, integrating buildings, infrastructure, mobility networks, energy grids, water systems. These are complex, multi-stakeholder endeavors.
+
+[Visual M02_S20: Complexity vs. detail trade-off graph]
+
+Here's an important trade-off to understand: as scale increases, detail typically decreases. An urban digital twin can't track every component in every building—the data volume would be overwhelming. Instead, it aggregates and abstracts. A building might be represented by a few key performance indicators rather than thousands of sensor readings.
+
+You need to choose the right scale for your problem. Trying to optimize a single chiller? Component twin. Trying to manage campus-wide energy across 50 buildings? System twin with aggregated building data.
+
+**Instance Twins vs. Aggregate Twins**
+
+[Visual M02_S21: Single building vs. fleet of buildings comparison]
+
+Here's another important distinction. An instance twin represents one specific physical asset. Building A on your campus. That particular pump in the mechanical room.
+
+An aggregate twin combines data from multiple instances to give you portfolio-level insights. Imagine you manage 50 office buildings across a region. Each building has its own instance twin. But the aggregate twin lets you compare them—which buildings are performing well? Which are outliers? Where should you prioritize upgrades?
+
+Aggregate twins are powerful for organizations that manage many similar assets. You can benchmark, identify best practices, and make strategic decisions that individual instance twins can't support.
+
+**Federated Digital Twins**
+
+[Visual M02_S22: Federation diagram showing connected twins]
+
+Now this is where it gets really interesting, especially for complex AEC projects.
+
+A federated digital twin is a system of connected digital twins that maintain their independence but can share data and coordinate with each other.
+
+Think about a smart city. You have buildings with their own digital twins, probably managed by building owners. You have a transportation system with a digital twin, managed by the transit authority. You have an energy grid with a digital twin, managed by the utility company. You have water and waste systems, each with their own twins.
+
+[Visual M02_S23: Data exchange between federated twins]
+
+No single organization owns all of that. And honestly, you wouldn't want them to—each domain expert should manage their piece.
+
+But what if those twins could talk to each other? What if the building twins could share predicted energy demand with the grid twin, and the grid twin could share pricing signals back? What if the transportation twin could inform building occupancy predictions?
+
+That's federation. Each organization keeps ownership and control of their twin, but they agree on protocols for exchanging relevant data. It's collaborative without being centralized.
+
+This is how urban-scale digital twins actually work in practice. No one builds a monolithic city twin from scratch. They federate existing twins.
+
+**Interconnected vs. Integrated**
+
+[Visual M02_S24: Interconnection vs. integration comparison]
+
+One more distinction that comes up a lot. When twins connect to each other, they can do it in different ways.
+
+Interconnected twins exchange data but keep their own separate data models. They communicate through APIs, file transfers, data feeds. Each twin stays independent; they just share information at defined interfaces.
+
+Integrated twins go deeper—they share a common data model or ontology. The same concepts mean the same things. The same relationships are modeled the same way. This enables richer analysis because you're not dealing with translation between different models.
+
+Both approaches have their place. Interconnection is easier to implement, especially when you're connecting existing systems that were never designed to work together. Integration enables more powerful capabilities but requires significant upfront work to harmonize data models.
+
+In the real world, you often end up with a mix—some tight integration where it matters most, interconnection elsewhere.
+
+---
+
+## Section 5: Digital Twin Lifecycle [17:00-25:00]
+
+### Script
+
+Here's something that doesn't get talked about enough: digital twins have a lifecycle, just like the physical assets they represent. And understanding this lifecycle is absolutely crucial in AEC, because our assets last a very, very long time.
+
+[Visual M02_S25: Lifecycle diagram with four phases in a cycle]
+
+I'm going to walk you through four phases: creation, operation, evolution, and retirement. And I want you to think about how each of these plays out over the 50, 80, maybe 100-year life of a building.
+
+**Phase 1: Creation and Initialization**
+
+[Visual M02_S26: Design and construction phase with digital twin development]
+
+This is where the digital twin is born. In AEC, this usually happens during design and construction.
+
+During the design phase, the twin often starts from BIM models. You've got geometric data, spatial relationships, equipment specifications—all of that forms the foundation.
+
+During construction, you're capturing as-built data. Things never get built exactly as designed, right? Sensors get installed and configured. Connections to building automation systems are established.
+
+Then there's commissioning—this is when the twin comes alive. You initialize it with operational data. You establish baselines. You complete the integration with facility management systems.
+
+[Visual M02_S27: Data sources during creation - BIM, sensors, specifications]
+
+This is also when you make some really important decisions:
+- What data are you going to capture?
+- What temporal resolution do you need?
+- What integration level are you aiming for?
+- What platforms and standards will you use?
+
+Getting these decisions right is crucial. Retrofitting later is expensive and disruptive.
+
+**Phase 2: Operation and Synchronization**
+
+[Visual M02_S28: Operational twin with live data flows]
+
+This is where the digital twin delivers its value—the operational phase.
+
+Data is flowing continuously from the physical building to its digital twin. The twin knows the current state and can show you historical trends. Analysis and simulations help inform decisions. Optimizations flow back to the physical systems.
+
+In AEC, this operational phase can last decades. That building might operate for 50 to 100 years. The digital twin needs to remain valuable throughout that entire time.
+
+[Visual M02_S29: Operational use cases - energy, maintenance, space]
+
+The use cases during operation are where you see the return on investment:
+- Energy optimization—adjusting systems based on weather, occupancy, and energy prices
+- Predictive maintenance—catching equipment problems before they cause failures
+- Space management—understanding how rooms are actually used, not just how they were designed to be used
+- Comfort management—keeping occupants happy while staying efficient
+
+**Phase 3: Evolution and Updating**
+
+[Visual M02_S30: Building renovation with digital twin update]
+
+Here's where many digital twin projects fail, and I want to be direct about this.
+
+Physical assets change over time. Floors get reconfigured. Equipment gets replaced. A building that was an office becomes residential. New technologies emerge.
+
+And when the physical asset changes, the digital twin needs to change too. If it doesn't, it drifts from reality. It stops being useful. And eventually, people stop trusting it and stop using it.
+
+[Visual M02_S31: Evolution triggers and processes]
+
+I've seen this happen many times. A team creates a beautiful digital twin during construction. Two years later, the building has been renovated, integrated systems have been replaced, and the twin hasn't been updated. It's basically fiction at that point.
+
+So you need to think about this upfront:
+- Who is responsible for updates?
+- What triggers an update? A renovation? Equipment replacement? A certain time interval?
+- How do you validate that updates are correct?
+- How do you maintain version history so you can see how things evolved?
+
+These aren't afterthoughts. They need to be part of the plan from day one.
+
+**Phase 4: Retirement and Archival**
+
+[Visual M02_S32: End-of-life considerations and data archival]
+
+Eventually, the physical asset reaches end of life. It gets demolished, or decommissioned, or transformed into something fundamentally different. What happens to the digital twin then?
+
+You have a few options. You could archive it—preserve the twin for historical reference, for liability records, for learning from past projects. You could transform it—repurpose the data for whatever replaces the asset. Or you could dispose of it—securely delete the twin and all associated data.
+
+[Visual M02_S33: Data retention considerations - legal, historical, environmental]
+
+In AEC, these decisions have real implications:
+- Legal: You might be required to retain construction records for liability purposes for years after a building is demolished
+- Environmental: Demolition data helps with material recovery and waste management
+- Learning: Historical data from one project improves future designs
+
+**The AEC Challenge**
+
+[Visual M02_S34: Building lifecycle with digital twin parallel]
+
+Now, I want to highlight why lifecycle management is particularly challenging in AEC compared to other industries.
+
+First, our assets live a long time. A building might last 100 years. The original digital twin platform will certainly be obsolete by then. How do you migrate data across technology generations?
+
+Second, buildings change hands. They get bought and sold. When a building is sold, does the digital twin transfer? Is the new owner required to maintain it? What if they don't want it?
+
+Third, different stakeholders control different phases. Designers lead during creation. Facility managers take over during operation. Owners make strategic decisions throughout. Who actually controls the digital twin at each stage?
+
+[Visual M02_S35: Lifecycle governance considerations]
+
+These aren't just technical questions—they're governance questions. And successful digital twin implementations need clear answers about:
+- Who owns the data throughout the lifecycle?
+- Who is responsible for maintenance?
+- How are transfers handled?
+- What are the archival requirements?
+
+If you don't address these questions early, you'll end up with orphaned digital twins that nobody maintains.
+
+---
+
+## Section 6: Module Recap & Q&A [25:00-30:00]
+
+### Script
+
+Alright, let's bring it all together. We've covered a lot of ground in this module, so let me summarize the key takeaways.
+
+[Visual M02_S36: Key terminology summary card]
+
+**On terminology:** You now have the vocabulary to speak precisely about digital twins. You understand the difference between synchronous and asynchronous data exchange. You know what temporal resolution means and why it matters. You can explain integration levels from simple visualization all the way up to autonomous operation.
+
+This isn't just academic knowledge. These are the words you'll use when you're writing specifications, when you're evaluating vendor proposals, when you're explaining to a project stakeholder why something does or doesn't qualify as a digital twin.
+
+[Visual M02_S37: DIN criteria summary]
+
+**On DIN criteria:** You now have a rigorous framework for evaluation. Five criteria: virtual representation, bidirectional data flow, synchronization mechanism, lifecycle perspective, and fit for purpose.
+
+Next time someone shows you a fancy 3D model and calls it a digital twin, you can systematically work through those criteria. Does it have bidirectional data flow? Is there a synchronization mechanism? Is it built for the lifecycle, or just for one phase?
+
+These criteria help you cut through the marketing.
+
+[Visual M02_S38: Types of digital twins summary]
+
+**On types:** You understand that digital twins come in different forms. They vary by scale—from a single piece of equipment up to an entire city. They can represent single instances or aggregate across portfolios. They can be federated across organizations, interconnected through APIs, or deeply integrated through shared ontologies.
+
+There's no one-size-fits-all. The right type depends on what problem you're trying to solve.
+
+[Visual M02_S39: Lifecycle phases summary]
+
+**On lifecycle:** This might be the most important takeaway for AEC professionals. Digital twins have a lifecycle: creation, operation, evolution, retirement. And in our industry, where buildings last decades and change hands multiple times, lifecycle management is critical.
+
+Many digital twins fail not because they were built badly, but because nobody planned for evolution. They become outdated and get abandoned. Don't let that happen to yours.
+
+[Visual M02_S40: Connection to Module 3]
+
+**Looking ahead to Module 3**
+
+In the next module, we're going to explore the technologies that actually make digital twins possible. We'll look at IoT sensors and data collection. We'll explore platforms like Azure Digital Twins, GIS systems, and visualization engines. We'll discuss integration strategies and cloud computing.
+
+The terminology and frameworks from this module will help you evaluate those technologies critically. You'll be able to ask the right questions: Does this platform support bidirectional data flow? Can it handle the temporal resolution I need? Will it scale across my portfolio?
+
+[Visual M02_S41: Next steps checklist]
+
+**Before you move on**, I'd encourage you to:
+
+First, complete the readings for this module—especially the DIN standards summary. It'll reinforce what we covered.
+
+Second, take the ungraded quiz to test your understanding. See where you're confident and where you might want to review.
+
+Third, try the DIN criteria checklist activity. Think about a system you've worked with—or one you're considering implementing—and evaluate it against those five criteria.
+
+Fourth, participate in the discussion forum. Share your experience. What have you seen called a "digital twin" that maybe shouldn't be? What terminology confusion have you encountered?
+
+And finally, when you're ready, complete the graded module quiz.
+
+[Visual M02_S42: End screen with Module 3 preview]
+
+Thank you for completing Module 2. The vocabulary and frameworks you've learned here will serve you throughout this course—and in your professional practice. I'll see you in Module 3!
+
+---
+
+## Technical Notes for Recording
+
+### Visual Requirements
+- **Terminology diagrams**: Clear, consistent visual language for each term
+- **DIN criteria**: Checklist format that can be used as a reference tool
+- **Scale diagrams**: Clear nesting from component to urban scale
+- **Lifecycle diagram**: Circular or linear flow showing all four phases
+- **Comparison tables**: Side-by-side comparisons for key distinctions
+
+### Presenter Notes
+- **Pacing**: Conversational and engaging—this is a dialogue, not a lecture
+- **Emphasis**: Use questions to engage viewers ("How do we know if something is really a digital twin?")
+- **Practical application**: Ground every concept in real AEC scenarios
+- **Personal touch**: Share observations from experience ("I've seen this happen many times...")
+- **Transitions**: Smooth connections between sections ("Now that we have the vocabulary...")
+
+### Section Timing Guide
+| Section | Duration | Cumulative |
+|---------|----------|------------|
+| 1. Module Introduction | 2 min | 0:00-2:00 |
+| 2. Digital Twin Terminology Primer | 5 min | 2:00-7:00 |
+| 3. Key Characteristics of Digital Twins | 5 min | 7:00-12:00 |
+| 4. Types of Digital Twins | 5 min | 12:00-17:00 |
+| 5. Digital Twin Lifecycle | 8 min | 17:00-25:00 |
+| 6. Module Recap & Q&A | 5 min | 25:00-30:00 |
+
+### Slide Reference Table
+
+| Slide Code | Section | Description |
+|------------|---------|-------------|
+| M02_S01 | 1. Module Introduction | Title slide - "Module 2: Understanding Digital Twin Concepts" |
+| M02_S02 | 1. Module Introduction | Module overview graphic showing five sections |
+| M02_S03 | 1. Module Introduction | Connection diagram Module 1 → Module 2 → Module 3 |
+| M02_S04 | 2. Terminology Primer | Terminology overview with icons for each term |
+| M02_S05 | 2. Terminology Primer | Diagram showing one-way data flow (digital shadow) |
+| M02_S06 | 2. Terminology Primer | Timeline showing synchronous vs. asynchronous updates |
+| M02_S07 | 2. Terminology Primer | Graph showing different temporal resolutions |
+| M02_S08 | 2. Terminology Primer | Pyramid diagram showing integration levels |
+| M02_S09 | 2. Terminology Primer | Steve Brown quote card |
+| M02_S10 | 3. Key Characteristics | DIN logo and standards reference |
+| M02_S11 | 3. Key Characteristics | Checklist graphic with five DIN criteria |
+| M02_S12 | 3. Key Characteristics | 3D model with data overlay |
+| M02_S13 | 3. Key Characteristics | Two-way arrows between physical and digital |
+| M02_S14 | 3. Key Characteristics | Clock/sync icon with data streams |
+| M02_S15 | 3. Key Characteristics | Building lifecycle from design through demolition |
+| M02_S16 | 3. Key Characteristics | Use case icons - energy, maintenance, space |
+| M02_S17 | 3. Key Characteristics | Pass/Fail evaluation example |
+| M02_S18 | 4. Types of Digital Twins | Diagram showing types of digital twins |
+| M02_S19 | 4. Types of Digital Twins | Nested scales from component to urban |
+| M02_S20 | 4. Types of Digital Twins | Complexity vs. detail trade-off graph |
+| M02_S21 | 4. Types of Digital Twins | Single building vs. fleet comparison |
+| M02_S22 | 4. Types of Digital Twins | Federation diagram showing connected twins |
+| M02_S23 | 4. Types of Digital Twins | Data exchange between federated twins |
+| M02_S24 | 4. Types of Digital Twins | Interconnection vs. integration comparison |
+| M02_S25 | 5. Digital Twin Lifecycle | Lifecycle diagram with four phases |
+| M02_S26 | 5. Digital Twin Lifecycle | Design/construction phase with DT development |
+| M02_S27 | 5. Digital Twin Lifecycle | Data sources during creation |
+| M02_S28 | 5. Digital Twin Lifecycle | Operational twin with live data flows |
+| M02_S29 | 5. Digital Twin Lifecycle | Operational use cases |
+| M02_S30 | 5. Digital Twin Lifecycle | Building renovation with DT update |
+| M02_S31 | 5. Digital Twin Lifecycle | Evolution triggers and processes |
+| M02_S32 | 5. Digital Twin Lifecycle | End-of-life considerations |
+| M02_S33 | 5. Digital Twin Lifecycle | Data retention considerations |
+| M02_S34 | 5. Digital Twin Lifecycle | Building lifecycle with digital twin parallel |
+| M02_S35 | 5. Digital Twin Lifecycle | Lifecycle governance considerations |
+| M02_S36 | 6. Module Recap | Key terminology summary card |
+| M02_S37 | 6. Module Recap | DIN criteria summary |
+| M02_S38 | 6. Module Recap | Types of digital twins summary |
+| M02_S39 | 6. Module Recap | Lifecycle phases summary |
+| M02_S40 | 6. Module Recap | Connection to Module 3 |
+| M02_S41 | 6. Module Recap | Next steps checklist |
+| M02_S42 | 6. Module Recap | End screen with Module 3 preview |
+
+---
+
+*Script version: 1.1*  
+*Last updated: February 2026*  
+*Status: Revised for conversational narrative style*
