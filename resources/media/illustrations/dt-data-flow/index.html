@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bidirectional Data Flow</title>
+  <style>
+    :root {
+      --color-physical: #dc2626;
+      --color-virtual: #7c3aed;
+      --color-data: #0891b2;
+      --color-sensor: #059669;
+      --color-command: #f59e0b;
+    }
+    
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    
+    body {
+      font-family: system-ui, sans-serif;
+      background: #f8fafc;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+    
+    .container {
+      width: 100%;
+      max-width: 800px;
+      height: 300px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 40px;
+    }
+    
+    .endpoint {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+      font-size: 14px;
+      z-index: 2;
+    }
+    
+    .endpoint-icon {
+      font-size: 32px;
+      margin-bottom: 8px;
+    }
+    
+    .physical-endpoint {
+      background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%);
+      border: 3px solid var(--color-physical);
+      color: var(--color-physical);
+    }
+    
+    .virtual-endpoint {
+      background: linear-gradient(135deg, #f5f3ff 0%, #ede9fe 100%);
+      border: 3px solid var(--color-virtual);
+      color: var(--color-virtual);
+    }
+    
+    /* Flow Channel */
+    .flow-channel {
+      position: absolute;
+      left: 160px;
+      right: 160px;
+      top: 50%;
+      transform: translateY(-50%);
+      height: 80px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    
+    .flow-track {
+      height: 24px;
+      background: #e2e8f0;
+      border-radius: 12px;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .flow-track::before {
+      content: '';
+      position: absolute;
+      inset: 4px;
+      background: #f1f5f9;
+      border-radius: 8px;
+    }
+    
+    .flow-label {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 11px;
+      font-weight: 600;
+      color: #64748b;
+      z-index: 1;
+      white-space: nowrap;
+    }
+    
+    /* Data Packets */
+    .packet {
+      position: absolute;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 2;
+    }
+    
+    .sensor-packet {
+      background: var(--color-sensor);
+      box-shadow: 0 0 12px var(--color-sensor);
+      animation: flowRight 3s linear infinite;
+    }
+    
+    .command-packet {
+      background: var(--color-command);
+      box-shadow: 0 0 12px var(--color-command);
+      animation: flowLeft 3s linear infinite;
+    }
+    
+    .packet:nth-child(2) { animation-delay: 1s; }
+    .packet:nth-child(3) { animation-delay: 2s; }
+    
+    @keyframes flowRight {
+      0% { left: 0; opacity: 0; }
+      5% { opacity: 1; }
+      95% { opacity: 1; }
+      100% { left: calc(100% - 16px); opacity: 0; }
+    }
+    
+    @keyframes flowLeft {
+      0% { left: calc(100% - 16px); opacity: 0; }
+      5% { opacity: 1; }
+      95% { opacity: 1; }
+      100% { left: 0; opacity: 0; }
+    }
+    
+    /* Legend */
+    .legend {
+      position: absolute;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 24px;
+      font-size: 12px;
+    }
+    
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    
+    .legend-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+    }
+    
+    .legend-dot.sensor { background: var(--color-sensor); }
+    .legend-dot.command { background: var(--color-command); }
+    
+    @media (prefers-reduced-motion: reduce) {
+      .packet { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container" role="img" aria-label="Bidirectional data flow between physical and virtual entities">
+    
+    <div class="endpoint physical-endpoint">
+      <span class="endpoint-icon">🏭</span>
+      <span>Physical</span>
+    </div>
+    
+    <div class="flow-channel">
+      <div class="flow-track">
+        <span class="flow-label">Sensor Data →</span>
+        <div class="packet sensor-packet"></div>
+        <div class="packet sensor-packet"></div>
+        <div class="packet sensor-packet"></div>
+      </div>
+      
+      <div class="flow-track">
+        <span class="flow-label">← Commands</span>
+        <div class="packet command-packet"></div>
+        <div class="packet command-packet"></div>
+        <div class="packet command-packet"></div>
+      </div>
+    </div>
+    
+    <div class="endpoint virtual-endpoint">
+      <span class="endpoint-icon">💻</span>
+      <span>Virtual</span>
+    </div>
+    
+    <div class="legend">
+      <div class="legend-item">
+        <div class="legend-dot sensor"></div>
+        <span>Sensor data</span>
+      </div>
+      <div class="legend-item">
+        <div class="legend-dot command"></div>
+        <span>Control commands</span>
+      </div>
+    </div>
+    
+  </div>
+</body>
+</html>

@@ -1,0 +1,108 @@
+{
+  "$schema": "./registry.schema.json",
+  "version": "1.0.0",
+  "lastUpdated": "2026-02-24",
+  "illustrations": [
+    {
+      "id": "dt-concept-overview",
+      "title": "Digital Twin Concept Overview",
+      "description": "Animated visualization showing the three components of a digital twin: physical entity, virtual entity, and data connection",
+      "path": "dt-concept-overview/",
+      "modules": ["01", "02", "03"],
+      "tags": ["concept", "introduction", "core"],
+      "author": "TBD",
+      "animated": true,
+      "parameters": {
+        "showLabels": true,
+        "animationSpeed": "normal",
+        "colorScheme": "default"
+      },
+      "dimensions": {
+        "width": 800,
+        "height": 500,
+        "aspectRatio": "16:10"
+      },
+      "created": "2026-02-24",
+      "updated": "2026-02-24"
+    },
+    {
+      "id": "dt-data-flow",
+      "title": "Bidirectional Data Flow",
+      "description": "Animation showing real-time bidirectional data flow between physical and virtual twins",
+      "path": "dt-data-flow/",
+      "modules": ["01"],
+      "tags": ["data", "connection", "real-time"],
+      "author": "TBD",
+      "animated": true,
+      "parameters": {
+        "flowSpeed": "medium",
+        "showPackets": true,
+        "highlightDirection": "both"
+      },
+      "dimensions": {
+        "width": 800,
+        "height": 300,
+        "aspectRatio": "8:3"
+      },
+      "created": "2026-02-24",
+      "updated": "2026-02-24"
+    },
+    {
+      "id": "dt-comparison-table",
+      "title": "Digital Model vs Shadow vs Twin",
+      "description": "Interactive comparison showing the differences between digital model, digital shadow, and digital twin",
+      "path": "dt-comparison-table/",
+      "modules": ["01"],
+      "tags": ["comparison", "definitions", "taxonomy"],
+      "author": "TBD",
+      "animated": true,
+      "parameters": {
+        "highlightOnHover": true,
+        "showTooltips": true
+      },
+      "dimensions": {
+        "width": 900,
+        "height": 400,
+        "aspectRatio": "9:4"
+      },
+      "created": "2026-02-24",
+      "updated": "2026-02-24"
+    },
+    {
+      "id": "dt-timeline",
+      "title": "Digital Twin Evolution Timeline",
+      "description": "Animated timeline showing key milestones in digital twin history",
+      "path": "dt-timeline/",
+      "modules": ["01"],
+      "tags": ["history", "timeline", "evolution"],
+      "author": "TBD",
+      "animated": true,
+      "parameters": {
+        "autoPlay": false,
+        "startYear": 2002,
+        "endYear": 2026
+      },
+      "dimensions": {
+        "width": 1000,
+        "height": 300,
+        "aspectRatio": "10:3"
+      },
+      "created": "2026-02-24",
+      "updated": "2026-02-24"
+    }
+  ],
+  "tags": {
+    "concept": "Core conceptual illustrations",
+    "introduction": "Introductory/foundational visuals",
+    "core": "Essential for understanding",
+    "data": "Data-related visualizations",
+    "connection": "Connectivity illustrations",
+    "real-time": "Real-time aspects",
+    "comparison": "Comparative diagrams",
+    "definitions": "Term definitions",
+    "taxonomy": "Classification/taxonomy",
+    "history": "Historical content",
+    "timeline": "Timeline visualizations",
+    "evolution": "Evolution/development"
+  }
+}

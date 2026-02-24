@@ -68,3 +68,6 @@ ENV/
 .env
 .env.local
 config.local.*
+
+# Build outputs
+dist/
