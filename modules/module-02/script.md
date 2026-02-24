@@ -19,7 +19,7 @@ In Module 1, we covered a lot of ground together. We talked about why digital tw
 
 Now, if you've been working in this industry for a while, you've probably noticed something. Everyone seems to be calling everything a "digital twin" these days. Your software vendor says they have a digital twin solution. The project down the street claims to be using digital twins. A conference presenter shows a 3D model and calls it a digital twin.
 
-[Visual M02_S02: Module overview graphic showing the five sections]
+[Visual M02_S02: Module overview showing what we'll cover today]
 
 So how do we cut through the noise? How do we know if something really is a digital twin, or if it's just marketing?
 
@@ -98,13 +98,13 @@ Level 5 is autonomy. The twin doesn't just recommend—it acts. With appropriate
 
 Most digital twins in AEC today operate somewhere between Level 1 and Level 3. Fully autonomous building operations are still pretty rare, though they're emerging.
 
-[Visual M02_S09: Steve Brown quote card]
+[Visual M02_S09: The power of connected data]
 
-I want to share something that stuck with me from a conversation with Steve Brown, who you'll hear more from later in this course. He said: "It's always about relationships of concepts and logical processes."
+**Why Relationships Matter**
 
-What he means is that the value of a digital twin isn't in any single data point. It's not knowing the temperature. It's knowing the temperature AND the occupancy AND the HVAC schedule AND the energy price AND the weather forecast, and understanding how they all relate to each other.
+Here's something important to understand: the value of a digital twin isn't in any single data point. It's not knowing the temperature. It's knowing the temperature AND the occupancy AND the HVAC schedule AND the energy price AND the weather forecast, and understanding how they all relate to each other.
 
-That's when a digital twin can do things that isolated systems can't. The relationships create the value.
+That's when a digital twin can do things that isolated systems can't. The relationships between data elements create the value—not the data points themselves.
 
 ---
 
@@ -466,14 +466,14 @@ Thank you for completing Module 2. The vocabulary and frameworks you've learned 
 | Slide Code | Section | Description |
 |------------|---------|-------------|
 | M02_S01 | 1. Module Introduction | Title slide - "Module 2: Understanding Digital Twin Concepts" |
-| M02_S02 | 1. Module Introduction | Module overview graphic showing five sections |
+| M02_S02 | 1. Module Introduction | Module overview showing what we'll cover: Terminology, DIN Criteria, Types, Lifecycle |
 | M02_S03 | 1. Module Introduction | Connection diagram Module 1 → Module 2 → Module 3 |
 | M02_S04 | 2. Terminology Primer | Terminology overview with icons for each term |
 | M02_S05 | 2. Terminology Primer | Diagram showing one-way data flow (digital shadow) |
 | M02_S06 | 2. Terminology Primer | Timeline showing synchronous vs. asynchronous updates |
 | M02_S07 | 2. Terminology Primer | Graph showing different temporal resolutions |
 | M02_S08 | 2. Terminology Primer | Pyramid diagram showing integration levels |
-| M02_S09 | 2. Terminology Primer | Steve Brown quote card |
+| M02_S09 | 2. Terminology Primer | The power of connected data - relationships between data elements |
 | M02_S10 | 3. Key Characteristics | DIN logo and standards reference |
 | M02_S11 | 3. Key Characteristics | Checklist graphic with five DIN criteria |
 | M02_S12 | 3. Key Characteristics | 3D model with data overlay |

@@ -25,7 +25,7 @@ By the end of this module, you will be able to:
 2. **Digital Twin Terminology Primer (5 min)**
    - Digital shadow, asynchronous, temporal resolution
    - Integration levels and classifications
-   - *📝 Steve Brown input: "It's always about relationships of concepts and logical processes"*
+   - Why relationships between data elements create value
 
 3. **Key Characteristics of Digital Twins (5 min)**
    - DIN standards qualification criteria
@@ -157,7 +157,7 @@ module-02/
 - Use the DIN criteria as a practical evaluation framework
 - Connect lifecycle phases to AEC project realities (buildings last 50+ years)
 - Highlight that "digital twin" is often misused—help learners become discerning
-- Steve Brown quote provides industry grounding for "relationships of concepts"
+- Emphasize that value comes from data relationships, not isolated measurements
 
 ---
 

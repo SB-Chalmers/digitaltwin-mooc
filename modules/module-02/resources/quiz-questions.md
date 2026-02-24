@@ -197,9 +197,9 @@ D) Archiving historical records
 
 ---
 
-### Question A3: Steve Brown Insight
+### Question A3: Data Relationships in Digital Twins
 
-**Industry expert Steve Brown emphasizes that digital twins are "always about relationships of concepts and logical processes." What does this insight imply for digital twin design?**
+**A key principle of effective digital twins is that "the value comes from relationships between data elements, not isolated measurements." What does this principle imply for digital twin design?**
 
 A) Digital twins should focus on collecting as much data as possible  
 B) The value of a digital twin comes from connecting related data elements to support processes  
@@ -208,7 +208,7 @@ D) Physical sensors are more important than data models
 
 **Correct Answer**: B
 
-**Explanation**: Brown's insight emphasizes that isolated data points have limited value—the real power of digital twins comes from understanding how data elements relate to each other and to operational processes. A digital twin that understands these relationships can provide insights that siloed systems cannot.
+**Explanation**: This principle emphasizes that isolated data points have limited value—the real power of digital twins comes from understanding how data elements relate to each other and to operational processes. A digital twin that understands these relationships can provide insights that siloed systems cannot.
 
 ---
 
