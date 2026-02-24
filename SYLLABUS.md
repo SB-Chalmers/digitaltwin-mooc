@@ -114,7 +114,7 @@ By the end of this course, participants will be able to:
 
 3. **Data Management & IoT Integration (5 min)**
    - Data requirements, types, quality
-   - EDL, GIS, GATE integration
+   - IoT architecture and data flow patterns
 
 4. **Platform Spotlight (6 min)**
    - Azure Digital Twins

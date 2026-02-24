@@ -121,7 +121,7 @@ Upon successful completion of this MOOC, participants will be able to:
 - Identify core enabling technologies for digital twins
 - Explain data management strategies and IoT integration approaches
 - Describe data requirements, types, and quality considerations
-- Understand EDL, GIS, and GATE integration concepts
+- Understand how sensing, data management, visualization, and integration technologies work together
 - Recognize platform capabilities: Azure Digital Twins, GIS, Unreal Engine, FME
 - Relate platform features back to digital twin component architecture
 - Explain integration strategies and cloud computing approaches
