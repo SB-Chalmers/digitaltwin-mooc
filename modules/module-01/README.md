@@ -20,40 +20,32 @@ By the end of this module, you will be able to:
 
 ### Video Lectures (~29 minutes total)
 
-1. **Course Overview (3 min)**
-   - Welcome to the course
-   - Motivation and intended learning outcomes
-   - Course format and evaluation approach
+1. **Course Overview (2 min)**
+   - Welcome and motivation
+   - Intended learning outcomes
+   - Course format and evaluation
 
 2. **The "Why" of Digital Twins in AEC (5 min)**
-   - Common problems in AEC: repetitive tasks, siloed data, single source of truth challenges
+   - Common problems in AEC: repetitive tasks, siloed data, single source of truth
    - Benefits: what-if analysis, predictive maintenance, faster decision making, improved collaboration
-   - When digital twins may NOT be the right solution
-   - Cost vs. value considerations and long-term utility
+   - When digital twins may not be the right solution
+   - Cost vs. value considerations
 
-3. **What Are Digital Twins? Fundamental Definition (6 min)**
-   - The three fundamental components (physical entity, virtual replica, information mechanism)
-   - DIN and ISO standard definitions
-   - Key figure illustrating the digital twin concept
+3. **What Are Digital Twins? (6 min)**
+   - Fundamental definition and components
+   - Physical entity, virtual replica, information mechanism
+   - Reference standards: DIN, ISO
 
 4. **Digital Models vs. Digital Twins (6 min)**
    - Data flow differences based on Kritzinger et al.
-   - Classification levels and integration types
-   - Key figure: Data Flow in a Digital Twin
+   - Classification and integration levels
 
 5. **History & Evolution in AEC (6 min)**
-   - Origins and development of the concept
-   - DIN ISO standards
-   - Contemporary examples in AEC
+   - Origins and contemporary examples
    - Link to industry expert perspectives
 
 6. **Course Objectives & Roadmap (5 min)**
-   - Overview of all six modules
-   - Course progression visualization
-
-7. **Module Recap & Reflection (3 min)**
-   - Summary of key concepts
-   - Preview of Module 2
+   - Module overview and progression
 
 ### Reading Materials (20-30 minutes)
 - DIN and ISO standards for digital twins
@@ -137,10 +129,10 @@ module-01/
 ## Next Module
 
 **Module 2: Understanding Digital Twin Concepts**
-- Deep dive into digital twin terminology and classifications
-- Explore integration levels and temporal resolution
-- Learn about federated digital twins and system interconnections
-- Apply DIN standards to qualify digital twin systems
+- Technical terminology overview
+- Digital shadow, asynchronous, temporal resolution
+- Key characteristics of digital twins (DIN standards)
+- Types of digital twins and federated systems
 
 ## Getting Help
 

@@ -44,7 +44,7 @@ By the end of this course, participants will be able to:
 **Duration:** ~29 minutes | **Week:** 1
 
 **Sections:**
-1. **Course Overview (3 min)**
+1. **Course Overview (2 min)**
    - Welcome and motivation
    - Intended learning outcomes
    - Course format and evaluation
