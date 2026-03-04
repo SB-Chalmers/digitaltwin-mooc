@@ -17,7 +17,7 @@
 
 
 /* Theme font */
-@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;600;700&display=swap');
 
 /* Material Symbols — clean vector icons (replaces emoji) */
 @import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0');
@@ -26,26 +26,26 @@
    CSS Variables - Brand Colors
    ============================================ */
 :root {
-  --color-primary: #0f9a76;
-  --color-primary-light: #22d3a5;
-  --color-primary-dark: #076b52;
-  --color-secondary: #d97706;
-  --color-accent: #0284c7;
-  --color-physical: #ea580c;
+  --color-primary: #E35A1D;
+  --color-primary-light: #F4845F;
+  --color-primary-dark: #B8451A;
+  --color-secondary: #78C8BE;
+  --color-accent: #FADA36;
+  --color-physical: #dc2626;
   --color-virtual: #7c3aed;
-  --color-data: #0f9a76;
-  --color-text: #0d1117;
-  --color-text-light: #475569;
-  --color-background: #ffffff;
-  --color-surface: #f4f7f6;
-  --font-size-scale: 0.95;
+  --color-data: #0891b2;
+  --color-text: #27252A;
+  --color-text-light: #54545A;
+  --color-background: #FAFAFA;
+  --color-surface: #ffffff;
+  --font-size-scale: 1.0;
 }
 
 /* ============================================
    Base Typography
    ============================================ */
 section {
-  font-family: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace;
+  font-family: 'Montserrat', system-ui, -apple-system, sans-serif;
   font-size: calc(29px * var(--font-size-scale, 1));
   color: var(--color-text);
   background-color: var(--color-background);
@@ -274,12 +274,12 @@ section.definition .source {
    Takeaways Slide
    ============================================ */
 section.takeaways {
-  background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+  background: linear-gradient(135deg, #C1F1E8 0%, #99E8D8 100%);
 }
 
 section.takeaways h1 {
-  color: #064e3b;
-  border-bottom-color: #0f9a76;
+  color: #0D5C4F;
+  border-bottom-color: #78C8BE;
 }
 
 section.takeaways h1::before {
@@ -312,12 +312,12 @@ section.takeaways li::before {
    Next Steps Slide
    ============================================ */
 section.next-steps {
-  background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+  background: linear-gradient(135deg, #FFF8D6 0%, #FAEDB0 100%);
 }
 
 section.next-steps h1 {
-  color: #78350f;
-  border-bottom-color: #d97706;
+  color: #7A6200;
+  border-bottom-color: #FADA36;
 }
 
 section.next-steps h1::before {
