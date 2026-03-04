@@ -1,0 +1,70 @@
+{
+  "_name": "DTCC Web",
+  "_description": "Warm orange & gold theme matching the Digital Twin Cities Centre website identity.",
+
+  "font": {
+    "slides": "'Montserrat', system-ui, -apple-system, sans-serif",
+    "illustrations": "'Montserrat', system-ui, -apple-system, sans-serif",
+    "google_import": "https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;600;700&display=swap",
+    "size_scale": 1.0
+  },
+
+  "slides": {
+    "primary":          "#E35A1D",
+    "primary-light":    "#F4845F",
+    "primary-dark":     "#B8451A",
+    "secondary":        "#78C8BE",
+    "accent":           "#FADA36",
+    "physical":         "#dc2626",
+    "virtual":          "#7c3aed",
+    "data":             "#0891b2",
+    "text":             "#27252A",
+    "text-light":       "#54545A",
+    "background":       "#FAFAFA",
+    "surface":          "#ffffff",
+    "takeaway-grad-start": "#C1F1E8",
+    "takeaway-grad-end":   "#99E8D8",
+    "takeaway-h1":         "#0D5C4F",
+    "takeaway-border":     "#78C8BE",
+    "nextstep-grad-start": "#FFF8D6",
+    "nextstep-grad-end":   "#FAEDB0",
+    "nextstep-h1":         "#7A6200",
+    "nextstep-border":     "#FADA36"
+  },
+
+  "illustrations": {
+    "colors": {
+      "physical":       "#dc2626",
+      "virtual":        "#7c3aed",
+      "data":           "#0891b2",
+      "sensor":         "#78C8BE",
+      "command":        "#FADA36",
+      "insight":        "#E35A1D",
+      "text":           "#27252A",
+      "text-secondary": "#54545A",
+      "text-muted":     "#7A7A80",
+      "text-body":      "#3D3D42",
+      "bg":             "#FAFAFA",
+      "card":           "#ffffff",
+      "surface":        "#F0F0F0",
+      "chart-fill":     "#F5F5F5",
+      "command-dark":   "#9A7000",
+      "primary-dark":   "#B8451A",
+      "text-inverse":   "#FAFAFA"
+    },
+    "derived": {
+      "physical-light-start": "#fef2f2",
+      "physical-light-end":   "#fee2e2",
+      "virtual-light-start":  "#f5f3ff",
+      "virtual-light-end":    "#ede9fe",
+      "data-light-start":     "#ecfeff",
+      "data-light-end":       "#cffafe",
+      "sensor-light-start":   "#E8FAF7",
+      "sensor-light-end":     "#C1F1E8",
+      "command-light-start":  "#FFFDF0",
+      "command-light-end":    "#FFF8D6",
+      "insight-light-start":  "#FFF0E8",
+      "insight-light-end":    "#FDDCCC"
+    }
+  }
+}
