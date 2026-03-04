@@ -56,9 +56,6 @@ ENV/
 *.ppt~
 *.pptx~
 
-# PDF outputs (if generated from markdown)
-*.pdf
-
 # Compressed files (usually not tracked)
 *.zip
 *.tar.gz
@@ -68,9 +65,6 @@ ENV/
 .env
 .env.local
 config.local.*
-
-# Build outputs
-dist/
 
 # Palette sync state (auto-generated)
 .palette-applied.json
