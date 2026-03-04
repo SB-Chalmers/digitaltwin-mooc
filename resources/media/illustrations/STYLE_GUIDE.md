@@ -130,10 +130,10 @@ The active theme controls which font is used — do **not** hardcode a font stac
 | Role | Size | Weight | Usage |
 |---|---|---|---|
 | Card title | `14–15px` | `700` | Section/component headings. |
-| Badge / tag | `10–11px` | `700` | Colour-coded labels (`SYNC`, `ASYNC`, `L1`, etc.). |
+| Badge / tag | `10–11px` | `700` | Colour-coded labels (`SYNC`, `ASYNC`, `L1`, etc.). Apply `letter-spacing: 0.05em`. |
 | Body / list items | `11–12px` | `400` | Descriptive text inside cards. |
 | Legend / axis | `10px` | `600` | Chart annotations, axis labels. |
-| Micro-labels | `8.5–9px` | `600` | Edge labels on SVG diagrams. |
+| Micro-labels | `8.5–9px` | `600` | Edge labels on SVG diagrams. Apply `letter-spacing: 0.05em`. |
 
 ---
 
@@ -165,13 +165,13 @@ Every illustration must look like it was drawn by the same pen.
 
 ### 4.3 Shadows
 
-All cards and floating nodes share one shadow token:
+All cards and floating nodes share one multi-layered ambient shadow token to create realistic "blueprint" depth:
 
 ```css
-box-shadow: 0 3px 16px rgba(0, 0, 0, 0.08);
+box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04), 0 8px 24px rgba(0, 0, 0, 0.06);
 ```
 
-Hovered nodes may intensify to `0 4px 18px rgba(0, 0, 0, 0.16)`.
+Hovered nodes may intensify to `0 4px 12px rgba(0, 0, 0, 0.08), 0 12px 32px rgba(0, 0, 0, 0.12)`.
 
 ### 4.4 Sizing & Viewbox
 
@@ -341,6 +341,9 @@ required for `switch_theme.py` to parse and rewrite the block correctly (see §1
       --font: 'JetBrains Mono', 'Fira Code', monospace;
       /* ── Local semantic aliases (optional) ── */
       /* --c-temp: var(--color-physical);          */
+      /* ── Motion & Easing Variables ── */
+      --ease-mech: cubic-bezier(0.87, 0, 0.13, 1);
+      --ease-data: cubic-bezier(0.2, 0.8, 0.2, 1);
     }
 
     /* ── Material Icons (self-hosted) ── */
@@ -418,21 +421,25 @@ Use section separators to keep long `<style>` blocks scannable:
 ## 7. Animation Syntax
 
 Motion represents the "Digital" part of the Digital Twin - the flow of time,
-electricity, and data.
+electricity, and data. We use distinct pacing and easing to create an "engineered" feel rather than a bouncy UI.
 
 ### 7.1 Entrance Animations
 
 Every element should "assemble" itself when the page loads. Four entrance types:
 
-| Animation | Keyframes | Duration | Easing |
+| Animation | Keyframes | Duration | Semantic Easing Curve |
 |---|---|---|---|
-| `fadeInUp` | `opacity 0→1`, `translateY(14px→0)` | `0.5s` | `ease-out` |
-| `fadeInLeft` | `opacity 0→1`, `translateX(-20px→0)` | `0.6s` | `ease-out` |
-| `fadeInRight` | `opacity 0→1`, `translateX(20px→0)` | `0.6s` | `ease-out` |
-| `popIn` | `opacity 0→1`, `scale(0.5→1)` | `0.4s` | `cubic-bezier(0.34, 1.56, 0.64, 1)` |
+| `fadeInUp` | `opacity 0→1`, `translateY(14px→0)` | `0.5s` | `var(--ease-mech)` |
+| `fadeInLeft` | `opacity 0→1`, `translateX(-20px→0)` | `0.6s` | `var(--ease-mech)` |
+| `fadeInRight` | `opacity 0→1`, `translateX(20px→0)` | `0.6s` | `var(--ease-mech)` |
+| `popIn` | `opacity 0→1`, `scale(0.5→1)` | `0.4s` | `var(--ease-mech)` or `ease-out` |
+
+**Easing Curves Context:**
+*   `--ease-mech` (`cubic-bezier(0.87, 0, 0.13, 1)`): Sharp, snappy robotic tension. Use for physical structure.
+*   `--ease-data` (`cubic-bezier(0.2, 0.8, 0.2, 1)`): Smooth, frictionless gliding. Use for data stream movement.
 
 **Stagger rule:** Apply `0.1–0.15s` incremental `animation-delay` per sibling element
-to create a "drawing" sequence.
+to create a sequenced "drawing" build-up. Progressive disclosure (e.g. Edge to Cloud) is preferred over simple left-to-right.
 
 ```css
 @keyframes fadeInUp {
@@ -458,7 +465,7 @@ technique:
   stroke-linecap: round;
   stroke-dasharray: 200;
   stroke-dashoffset: 200;
-  animation: drawEdge 0.6s ease-out forwards;
+  animation: drawEdge 0.6s var(--ease-mech) forwards;
 }
 
 @keyframes drawEdge {
@@ -468,16 +475,31 @@ technique:
 
 ### 7.3 Data Packet / Pulse Motion
 
-Data "packets" (small circles) move along paths to show bidirectional communication.
+Data "packets" or streams move along paths to show bidirectional communication.
+Pedagogically, **avoid continuous endless loops**. Use paced sequencing containing "holds" so the student's eye has time to rest and read labels.
 
-| Flow Type | Duration | Colour Token |
-|---|---|---|
-| Real-time (sync) | `2.0–3.0s` | `--color-sensor` (`#059669`) |
-| Latency (async) | `5.0s` | `--color-command` (`#f59e0b`) |
+| Flow Type | Active Duration | Hold Duration | Colour Token | Filter / Glow |
+|---|---|---|---|---|
+| Real-time (sync) | `1.5s` | `2.5s` hold | `--color-sensor` | `drop-shadow(0 0 4px var(--color-sensor))` |
+| Latency (async) | `3.0s` | `4.0s` hold | `--color-command` | `drop-shadow(0 0 4px var(--color-command))` |
 
-For SVG-based flows, use `<animateMotion>` on an invisible guide `<path>` (`stroke: none`).
-For CSS-based flows, use `@keyframes` with `left` or `transform: translateX()` on
-absolutely-positioned dot elements.
+**Modern Dash-Array Stream (Recommended):**
+Instead of moving a single dot, animate the `stroke-dashoffset` on a dotted path for a continuous multi-packet "stream".
+
+```css
+.data-stream {
+  stroke: var(--color-sensor);
+  stroke-dasharray: 4 8;
+  filter: drop-shadow(0 0 4px var(--color-sensor)); /* Glowing Flow */
+  animation: streamFlow 4s linear infinite; /* includes hold time */
+}
+
+/* Example with a pause/hold built into the keyframes */
+@keyframes streamFlow {
+  0%, 60% { stroke-dashoffset: 0; }
+  100%    { stroke-dashoffset: -48; } /* Move, then hold */
+}
+```
 
 ### 7.4 Ambient Loops
 
@@ -486,10 +508,25 @@ Persistent subtle animations convey "live" status:
 ```css
 /* Pulsing glow on insight nodes */
 @keyframes insightPulse {
-  0%, 100% { box-shadow: 0 6px 24px rgba(29, 78, 216, 0.3); }
-  50%      { box-shadow: 0 6px 36px rgba(29, 78, 216, 0.5); }
+  0%, 100% { box-shadow: 0 4px 16px rgba(29, 78, 216, 0.2); }
+  50%      { box-shadow: 0 4px 24px rgba(29, 78, 216, 0.4); }
 }
 /* Duration: 2s, ease-in-out, infinite */
+```
+
+### 7.5 Reaction Physics (Cause & Effect)
+
+When data streams reach a destination node, the node *must* react. This links cause and effect structurally in the student's mind. Synchronise a brief pulse on the receiving node with the end of the packet's travel time.
+
+```css
+.node-receive {
+  animation: pulseNode 4s infinite; /* same duration as data stream */
+}
+
+@keyframes pulseNode {
+  0%, 55%, 65%, 100% { transform: scale(1); border-color: var(--color-text); }
+  60% { transform: scale(1.05); border-color: var(--color-sensor); } /* Packet arrives */
+}
 ```
 
 ---
@@ -679,15 +716,15 @@ must always be copied from `palette.json` (see §6.2 and §10.3).
 >    Include the full 29-token `:root` block from §6.2. Never hardcode hex
 >    values outside `:root`.
 > 3. **Background:** Use `var(--color-bg)`. Card bg: `var(--color-card)` with
->    `box-shadow: 0 3px 16px rgba(0,0,0,0.08)`.
+>    `box-shadow: 0 2px 8px rgba(0,0,0,0.04), 0 8px 24px rgba(0,0,0,0.06)`.
 > 4. **Anti-Emoji:** No literal emoji characters anywhere. Use Material Icons
 >    (Rounded) per §5.1.
 > 5. **Typography:** Use `var(--font)` — the font stack is set by
 >    `palette.json`. Titles 14–15 px bold, body 11–12 px, badges 10–11 px
->    bold uppercase.
+>    bold uppercase with `letter-spacing: 0.05em`.
 > 6. **Corners:** 14 px on cards, 2 px on internal schematic shapes.
-> 7. **Animation:** Elements enter via `fadeInUp` / `popIn` with 0.1 s stagger.
->    Data flows via CSS keyframes or SVG `<animateMotion>`.
+> 7. **Animation:** Elements enter via `fadeInUp` / `popIn` with 0.1 s stagger (use `--ease-mech`).
+>    Data flows via `stroke-dashoffset` streams with holds (`--ease-data`) and glowing drop-shadows. Emphasize progressive disclosure and cause-effect node reactions.
 > 8. **Structure:** Single `index.html` with inlined `<style>`. The `:root`
 >    block must follow the ordering contract in §10.3 (`--font` is the last
 >    canonical token; local aliases go after). Material Icons `@font-face`
@@ -712,11 +749,12 @@ Before committing a new or modified illustration, verify:
 - [ ] All colours come from the Semantic Palette (§2). No ad-hoc hex values.
 - [ ] Stroke weight is `2px` on all paths/borders.
 - [ ] Card corner radius is `14px`; inner elements use `2px` or `50%` (circles).
-- [ ] Single `box-shadow` token: `0 3px 16px rgba(0,0,0,0.08)`.
+- [ ] Uses dual-layer `box-shadow`: `0 2px 8px rgba(0,0,0,0.04), 0 8px 24px rgba(0,0,0,0.06)`.
 - [ ] Background uses `var(--color-bg)`. No hardcoded page background hex.
-- [ ] Font uses `var(--font)`. No hardcoded font stacks.
-- [ ] Entrance animations use `ease-out` or the `popIn` cubic-bezier.
+- [ ] Font uses `var(--font)`. No hardcoded font stacks. Badges use `letter-spacing: 0.05em`.
+- [ ] Entrance animations use `--ease-mech` or the `popIn` cubic-bezier.
 - [ ] Stagger delay is `0.1–0.15s` per element.
+- [ ] Data flows are paced (holds between packets) and use cause-and-effect reaction animations on destination nodes.
 - [ ] File is a self-contained `index.html` - no external CSS/JS imports.
 - [ ] Entry added to `registry.json` with valid `id`, `modules`, and `tags`.
 - [ ] No JavaScript unless CSS-only is insufficient (document the reason).
