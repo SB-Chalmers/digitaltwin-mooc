@@ -16,7 +16,7 @@ and **BIM (Building Information Modeling)** tooling. We value the **Line** over 
 |---|---|
 | **No Emojis** | Emojis are culturally loaded and informal. Replace them with inline SVG or CSS-drawn symbols using the schematic metaphors defined in §5. |
 | **Vector Transparency** | Prioritise outlines (strokes) over solid fills to reinforce that Digital Twins are "transparent" data structures. |
-| **Blueprint Feel** | Backgrounds use `#f8fafc` (Tailwind `slate-50`) to reduce eye strain and evoke engineering drafts. |
+| **Blueprint Feel** | Backgrounds use the `--color-bg` token (see `palette.json`) to reduce eye strain and evoke engineering drafts. |
 | **Self-Contained** | Each illustration is a single `index.html` file - all CSS is inlined in a `<style>` block. No external stylesheets, no build step. |
 
 ---
@@ -28,41 +28,51 @@ data**, never on aesthetic preference alone.
 
 ### 2.1 Core Tokens
 
-| Token | CSS Variable | Hex | Semantic Meaning |
-|---|---|---|---|
-| **Physical Entity** | `--color-physical` | `#dc2626` | Hardware, assets, safety-critical items. |
-| **Virtual Entity** | `--color-virtual` | `#7c3aed` | Digital models, algorithms, logic layers. |
-| **High Frequency / Real-time** | `--color-sensor` or `--color-sync` | `#059669` | Real-time sync, high-resolution data, healthy status. |
-| **Standard Data / Connectivity** | `--color-data` | `#0891b2` | Metadata, 15-min intervals, connectivity, information mechanism. |
-| **Low Frequency / Alert** | `--color-command` or `--color-async` | `#f59e0b` | High latency (async), daily reports, commands, alerts. |
-| **Insight / Value** | `--color-insight` or `--color-primary` | `#1d4ed8` | Results, conclusions, optimisation, "the loop." |
-| **Structure** | `--color-text` | `#1e293b` | Borders, axis lines, primary labels, stationary nodes. |
+> **Hex values are theme-dependent.** The table below shows semantic roles only.
+> For current hex values, see [`palette.json`](./palette.json).
+
+| Token | CSS Variable | Semantic Meaning |
+|---|---|---|
+| **Physical Entity** | `--color-physical` | Hardware, assets, safety-critical items. |
+| **Virtual Entity** | `--color-virtual` | Digital models, algorithms, logic layers. |
+| **High Frequency / Real-time** | `--color-sensor` | Real-time sync, high-resolution data, healthy status. |
+| **Standard Data / Connectivity** | `--color-data` | Metadata, 15-min intervals, connectivity, information mechanism. |
+| **Low Frequency / Alert** | `--color-command` | High latency (async), daily reports, commands, alerts. |
+| **Insight / Value** | `--color-insight` | Results, conclusions, optimisation, "the loop." |
+| **Structure** | `--color-text` | Borders, axis lines, primary labels, stationary nodes. |
+| **Command Dark** | `--color-command-dark` | Darkened command variant for contrast. |
+| **Primary Dark** | `--color-primary-dark` | Darkened primary/data variant for contrast. |
 
 ### 2.2 Derived Tints (Backgrounds)
 
 Card and node backgrounds use the corresponding core colour at very low opacity via a
-`linear-gradient(135deg, ...)` pattern:
+`linear-gradient(135deg, ...)` pattern.
 
-| Domain | Light Start | Light End | Example |
-|---|---|---|---|
-| Physical | `#fef2f2` | `#fee2e2` | Card bg on physical entity cards. |
-| Virtual | `#f5f3ff` | `#ede9fe` | Card bg on virtual entity cards. |
-| Data | `#ecfeff` | `#cffafe` | Information mechanism panels. |
-| High Frequency | `#ecfdf5` | `#d1fae5` | Sensor / real-time indicators. |
-| Low Frequency | `#fffbeb` | `#fef3c7` | Async / alert indicators. |
-| Insight | `#dbeafe` | `#bfdbfe` | Insight / value nodes. |
+> **Hex values are theme-dependent.** For current values, see the `derived` section
+> of [`palette.json`](./palette.json).
+
+| Domain | CSS Variables | Example |
+|---|---|---|
+| Physical | `--color-physical-light-start` / `--color-physical-light-end` | Card bg on physical entity cards. |
+| Virtual | `--color-virtual-light-start` / `--color-virtual-light-end` | Card bg on virtual entity cards. |
+| Data | `--color-data-light-start` / `--color-data-light-end` | Information mechanism panels. |
+| High Frequency | `--color-sensor-light-start` / `--color-sensor-light-end` | Sensor / real-time indicators. |
+| Low Frequency | `--color-command-light-start` / `--color-command-light-end` | Async / alert indicators. |
+| Insight | `--color-insight-light-start` / `--color-insight-light-end` | Insight / value nodes. |
 
 ### 2.3 Text Colors
 
 All text colors must use CSS variables for theme compatibility. **Never hardcode hex values** for text — use the appropriate semantic variable instead.
 
-| Variable | Default Hex | Use Case |
-|---|---|---|
-| `--color-text` | `#1e293b` | Primary headings, main labels, axis titles. |
-| `--color-text-body` | `#475569` | Body copy, paragraph text. |
-| `--color-text-secondary` | `#64748b` | Secondary labels, captions. |
-| `--color-text-muted` | `#94a3b8` | Subdued text, descriptions, edge labels. |
-| `--color-text-inverse` | `#f8fafc` | Light text on colored backgrounds (e.g., badge titles). |
+| Variable | Use Case |
+|---|---|
+| `--color-text` | Primary headings, main labels, axis titles. |
+| `--color-text-body` | Body copy, paragraph text. |
+| `--color-text-secondary` | Secondary labels, captions. |
+| `--color-text-muted` | Subdued text, descriptions, edge labels. |
+| `--color-text-inverse` | Light text on colored backgrounds (e.g., badge titles). |
+
+> Current default hex values are in [`palette.json`](./palette.json) under `colors`.
 
 **Example usage:**
 
@@ -87,12 +97,14 @@ All text colors must use CSS variables for theme compatibility. **Never hardcode
 
 ### 2.4 Neutrals (Background/Surface)
 
-| Variable | Default Hex | Use |
-|---|---|---|
-| `--color-bg` | `#f8fafc` | Page background |
-| `--color-card` | `#ffffff` | Card background |
-| `--color-surface` | `#e2e8f0` | Track / rail bg, subtle borders |
-| `--color-chart-fill` | `#f1f5f9` | Subtle chart fill |
+| Variable | Use |
+|---|---|
+| `--color-bg` | Page background |
+| `--color-card` | Card background |
+| `--color-surface` | Track / rail bg, subtle borders |
+| `--color-chart-fill` | Subtle chart fill |
+
+> Current default hex values are in [`palette.json`](./palette.json) under `colors`.
 
 ---
 
@@ -100,13 +112,18 @@ All text colors must use CSS variables for theme compatibility. **Never hardcode
 
 ### 3.1 Font Stack
 
+The illustration font stack is defined in [`palette.json`](./palette.json) under the
+`font` key and injected as `--font` in each illustration's `:root` block.
+The active theme controls which font is used — do **not** hardcode a font stack.
+
 ```css
---font: system-ui, -apple-system, "Segoe UI", sans-serif;
+/* Set by palette.json — do not hardcode */
+--font: 'JetBrains Mono', 'Fira Code', monospace;   /* current default */
 ```
 
-System fonts load instantly and match the "tool" aesthetic. Never import web fonts
-inside illustrations (the `course-roadmap` illustration is a legacy exception - Material
-Symbols Outlined is used there because it acts as an icon font for navigation glyphs).
+> **Exception:** The Material Icons `@font-face` block (§5.1) is allowed because it
+> is an icon font, not a text font. It must appear **after** the `:root` block,
+> never inside it.
 
 ### 3.2 Scale
 
@@ -271,7 +288,9 @@ The illustration library uses a small vocabulary of reusable layout patterns.
 
 ### 6.2 Container Boilerplate
 
-Every illustration starts from this skeleton:
+Every illustration starts from this skeleton. The **`:root` block must include all
+29 canonical tokens** from `palette.json` in the exact order shown below — this is
+required for `switch_theme.py` to parse and rewrite the block correctly (see §10.3).
 
 ```html
 <!DOCTYPE html>
@@ -288,16 +307,67 @@ Every illustration starts from this skeleton:
        ============================================ */
 
     :root {
-      /* ── Import only the tokens you need ── */
-      --color-physical: #dc2626;
+      /* ── Canonical palette (from palette.json) ── */
+      --color-physical: #ea580c;
       --color-virtual:  #7c3aed;
-      --color-data:     #0891b2;
-      --color-sensor:   #059669;
-      --color-command:  #f59e0b;
-      --color-insight:  #1d4ed8;
-      --color-text:     #1e293b;
-      --color-bg:       #f8fafc;
-      --font: system-ui, -apple-system, "Segoe UI", sans-serif;
+      --color-data:     #0f9a76;
+      --color-sensor:   #0284c7;
+      --color-command:  #d97706;
+      --color-insight:  #c026d3;
+      --color-text:     #0d1117;
+      --color-text-secondary: #475569;
+      --color-text-muted: #94a3b8;
+      --color-text-body: #334155;
+      --color-text-inverse: #f8fafc;
+      --color-bg:       #f4f7f6;
+      --color-card:     #ffffff;
+      --color-surface:  #e2ede9;
+      --color-chart-fill: #f0faf6;
+      --color-command-dark: #92400e;
+      --color-primary-dark: #076b52;
+      /* ── Derived palette (from palette.json) ── */
+      --color-physical-light-start: #fff7ed;
+      --color-physical-light-end:   #ffedd5;
+      --color-virtual-light-start:  #f5f3ff;
+      --color-virtual-light-end:    #ede9fe;
+      --color-data-light-start:     #ecfdf5;
+      --color-data-light-end:       #d1fae5;
+      --color-sensor-light-start:   #e0f2fe;
+      --color-sensor-light-end:     #bae6fd;
+      --color-command-light-start:  #fffbeb;
+      --color-command-light-end:    #fef3c7;
+      --color-insight-light-start:  #fdf4ff;
+      --color-insight-light-end:    #fae8ff;
+      --font: 'JetBrains Mono', 'Fira Code', monospace;
+      /* ── Local semantic aliases (optional) ── */
+      /* --c-temp: var(--color-physical);          */
+    }
+
+    /* ── Material Icons (self-hosted) ── */
+    @font-face {
+      font-family: 'Material Icons Round';
+      font-style: normal;
+      font-weight: 400;
+      font-display: block;
+      src: url('../fonts/MaterialIconsRound.woff2') format('woff2');
+    }
+
+    .material-icon {
+      font-family: 'Material Icons Round';
+      font-weight: normal;
+      font-style: normal;
+      font-size: 22px;
+      line-height: 1;
+      letter-spacing: normal;
+      text-transform: none;
+      display: inline-block;
+      white-space: nowrap;
+      word-wrap: normal;
+      direction: ltr;
+      -webkit-font-feature-settings: 'liga';
+      font-feature-settings: 'liga';
+      -webkit-font-smoothing: antialiased;
+      color: currentColor;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -490,14 +560,21 @@ All illustration colours are governed by a single canonical file:
 resources/media/illustrations/palette.json
 ```
 
-### 10.1 Rebranding Workflow
+Two tools consume this file:
+
+| Tool | Purpose |
+|---|---|
+| `sync_illustration_palette.py` | Incremental hex find-and-replace when `palette.json` changes. |
+| `switch_theme.py` | Full theme switch — rewrites `palette.json`, slide `theme.css`, and all illustration `:root` blocks in one command. |
+
+### 10.1 Rebranding Workflow (palette only)
 
 1. **Edit** `palette.json` — change any hex value under `colors` or `derived`.
 2. **Preview** the impact:
    ```bash
    python tools/sync_illustration_palette.py --dry-run
    ```
-3. **Apply** changes to all 24 illustration files:
+3. **Apply** changes to all illustration files:
    ```bash
    python tools/sync_illustration_palette.py --sync
    ```
@@ -511,17 +588,82 @@ The script tracks state via `.palette-applied.json` (gitignored). It performs
 hex-level find-and-replace across entire files, so it handles `:root` variables,
 custom aliases, and inline SVG attributes alike.
 
-### 10.2 Adding a New Illustration
+### 10.2 Theme Switching Workflow
 
-When creating a new illustration, copy the `:root` block from the boilerplate
-in §6.2 — all values **must** come from `palette.json`. Run `--check` before
-committing to verify no ad-hoc colours have crept in.
+To switch slides **and** illustrations in one step, use `switch_theme.py`:
+
+```bash
+python tools/switch_theme.py                   # list available themes
+python tools/switch_theme.py blueprint          # apply the Blueprint theme
+python tools/switch_theme.py midnight --dry-run  # preview changes
+python tools/switch_theme.py --current           # show active theme
+```
+
+Theme presets live in `resources/themes/<name>.json` and contain colours for
+slides, illustrations, and font stacks. The tool:
+
+1. Updates `resources/templates/marp/theme.css` (slide `:root` + fonts).
+2. Rewrites every illustration's `:root` block with the new canonical palette.
+3. Performs hex find-and-replace across the rest of each file (inline SVG, etc.).
+4. Updates `palette.json` and `.palette-applied.json` to stay in sync.
+
+After switching, rebuild slides with `./build-slides.sh html`.
+
+### 10.3 `:root` Block Contract (CRITICAL)
+
+Both `sync_illustration_palette.py` and `switch_theme.py` rely on a **strict
+structural contract** for the `:root` block in every `index.html`:
+
+1. **All 29 canonical tokens must be present** — the 17 `colors` tokens and
+   12 `derived` tokens from `palette.json`, in the order shown in §6.2.
+2. **`--font` must be the LAST canonical variable.** The regex used by
+   `switch_theme.py` treats everything after `--font: ...;` as local aliases
+   to preserve.
+3. **Local semantic aliases go AFTER `--font`.** If your illustration defines
+   custom variables like `--c-temp: var(--color-physical)`, place them after
+   `--font` with a `/* ── Local semantic aliases ── */` comment.
+4. **No nested braces** inside `:root` — the parser uses `[^}]*` to match
+   the block content.
+5. **The Material Icons `@font-face` block must be OUTSIDE `:root`** — place
+   it immediately after the closing `}` of `:root`.
+
+```css
+:root {
+  /* ── Canonical palette (from palette.json) ── */
+  --color-physical: ...;
+  /* ... all canonical tokens ... */
+  --font: '...';
+  /* ── Local semantic aliases (optional) ── */
+  --c-temp: var(--color-physical);     /* ✓ OK here */
+}
+
+/* ── Material Icons ── */                      /* ✓ OUTSIDE :root */
+@font-face { ... }
+```
+
+> **Why this matters:** `switch_theme.py` replaces everything from `:root {`
+> through `--font: ...;` with the new canonical block, then appends any
+> remaining content (local aliases) before the closing `}`. If `--font` is not
+> the last canonical token, local aliases will be destroyed or canonical tokens
+> will be duplicated.
+
+### 10.4 Adding a New Illustration
+
+When creating a new illustration, copy the **full** `:root` block from the
+boilerplate in §6.2 — all 29 values **must** come from `palette.json`.
+Run `--check` before committing to verify no ad-hoc colours have crept in:
+
+```bash
+python tools/sync_illustration_palette.py --check
+```
 
 ---
 
 ## 11. Enrichment Prompt (For LLM Agents)
 
-Copy this block verbatim when asking an AI to generate or audit illustration code:
+Copy this block verbatim when asking an AI to generate or audit illustration code.
+Colour values below are **examples** from the current theme — the `:root` block
+must always be copied from `palette.json` (see §6.2 and §10.3).
 
 > **Role:** Expert Technical Illustrator for the Precision Digital Twin (PDT)
 > course illustration system.
@@ -533,23 +675,30 @@ Copy this block verbatim when asking an AI to generate or audit illustration cod
 >
 > 1. **Style:** Monolinear schematic. Constant `2px` stroke weight.
 >    `stroke-linecap="round"`, `stroke-linejoin="round"`.
-> 2. **Palette:** Physical = `#dc2626`, Virtual = `#7c3aed`,
->    Real-time = `#059669`, Data = `#0891b2`, Async = `#f59e0b`,
->    Insight = `#1d4ed8`, Structure = `#1e293b`.
-> 3. **Background:** `#f8fafc`. Card bg: `#ffffff` with
+> 2. **Palette:** All colours must come from `palette.json` via CSS variables.
+>    Include the full 29-token `:root` block from §6.2. Never hardcode hex
+>    values outside `:root`.
+> 3. **Background:** Use `var(--color-bg)`. Card bg: `var(--color-card)` with
 >    `box-shadow: 0 3px 16px rgba(0,0,0,0.08)`.
-> 4. **Anti-Emoji:** No literal emoji characters anywhere. Replace objects with
->    inline SVG geometric representations per the Rule of Three.
-> 5. **Typography:** `system-ui, -apple-system, "Segoe UI", sans-serif`.
->    Titles 14–15 px bold, body 11–12 px, badges 10–11 px bold uppercase.
+> 4. **Anti-Emoji:** No literal emoji characters anywhere. Use Material Icons
+>    (Rounded) per §5.1.
+> 5. **Typography:** Use `var(--font)` — the font stack is set by
+>    `palette.json`. Titles 14–15 px bold, body 11–12 px, badges 10–11 px
+>    bold uppercase.
 > 6. **Corners:** 14 px on cards, 2 px on internal schematic shapes.
 > 7. **Animation:** Elements enter via `fadeInUp` / `popIn` with 0.1 s stagger.
 >    Data flows via CSS keyframes or SVG `<animateMotion>`.
-> 8. **Structure:** Single `index.html` with inlined `<style>`. CSS custom
->    properties in `:root`. Logical `<g id="...">` groups in SVG sections.
->    Section separators using `/* ===== */` comment blocks.
-> 9. **Atmosphere:** Minimise fills. Use light tinted gradients
->    (`linear-gradient(135deg, ...)`) for subtle card backgrounds.
+> 8. **Structure:** Single `index.html` with inlined `<style>`. The `:root`
+>    block must follow the ordering contract in §10.3 (`--font` is the last
+>    canonical token; local aliases go after). Material Icons `@font-face`
+>    goes **outside** `:root`. Section separators using `/* ===== */`
+>    comment blocks.
+> 9. **Atmosphere:** Minimise fills. Use derived tint variables
+>    (`var(--color-physical-light-start)`, etc.) in
+>    `linear-gradient(135deg, ...)` for subtle card backgrounds.
+> 10. **Tool Compatibility:** The resulting file must pass
+>     `python tools/sync_illustration_palette.py --check` and be updatable
+>     by `python tools/switch_theme.py <theme>`.
 
 ---
 
@@ -557,15 +706,26 @@ Copy this block verbatim when asking an AI to generate or audit illustration cod
 
 Before committing a new or modified illustration, verify:
 
+**Visual & structural rules:**
+
 - [ ] No emoji characters in HTML or CSS (`content`, class names, text nodes).
 - [ ] All colours come from the Semantic Palette (§2). No ad-hoc hex values.
 - [ ] Stroke weight is `2px` on all paths/borders.
 - [ ] Card corner radius is `14px`; inner elements use `2px` or `50%` (circles).
 - [ ] Single `box-shadow` token: `0 3px 16px rgba(0,0,0,0.08)`.
-- [ ] Background is `#f8fafc`. No pure-white page backgrounds.
-- [ ] Font stack is `system-ui, -apple-system, "Segoe UI", sans-serif`.
+- [ ] Background uses `var(--color-bg)`. No hardcoded page background hex.
+- [ ] Font uses `var(--font)`. No hardcoded font stacks.
 - [ ] Entrance animations use `ease-out` or the `popIn` cubic-bezier.
 - [ ] Stagger delay is `0.1–0.15s` per element.
 - [ ] File is a self-contained `index.html` - no external CSS/JS imports.
 - [ ] Entry added to `registry.json` with valid `id`, `modules`, and `tags`.
 - [ ] No JavaScript unless CSS-only is insufficient (document the reason).
+
+**Tool compatibility (§10.3):**
+
+- [ ] `:root` contains all 29 canonical tokens from `palette.json`.
+- [ ] `--font` is the last canonical variable in `:root`.
+- [ ] Local semantic aliases (if any) appear **after** `--font`.
+- [ ] Material Icons `@font-face` is **outside** `:root`.
+- [ ] No nested braces inside `:root`.
+- [ ] `python tools/sync_illustration_palette.py --check` passes (no non-palette hex drift).
