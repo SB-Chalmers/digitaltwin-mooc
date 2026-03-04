@@ -38,7 +38,7 @@ By the end of this module, you will be able to:
 
 4. **Digital Models vs. Digital Twins (6 min)**
    - Data flow differences based on Kritzinger et al.
-   - Classification and integration levels
+   - Classification and maturity levels
 
 5. **History & Evolution in AEC (6 min)**
    - Origins and contemporary examples
@@ -49,7 +49,7 @@ By the end of this module, you will be able to:
 
 ### Reading Materials (20-30 minutes)
 - DIN and ISO standards for digital twins
-- Kritzinger et al. on digital twin integration levels
+- Kritzinger et al. on digital twin classification; Klar et al. on maturity levels
 - Contemporary AEC digital twin case studies
 - Industry examples and expert interviews
 
@@ -95,7 +95,8 @@ By the end of this module, you will be able to:
 - **AEC**: Architecture, Engineering, and Construction sector
 - **BIM**: Building Information Modeling
 - **DIN/ISO Standards**: German and international standards defining digital twin terminology
-- **Kritzinger et al.**: Research framework for classifying digital twin integration levels
+- **Kritzinger et al.**: Research framework for classifying digital twins by data flow (manufacturing context)
+- **Klar et al.**: Six-level maturity framework for digital twins (replication → interoperability)
 
 ## Resources
 

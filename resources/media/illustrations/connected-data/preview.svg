@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 400" width="780" height="400">
+  <defs>
+    <style>
+      text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect width="780" height="400" rx="14" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2"/>
+
+  <!-- Title -->
+  <text x="390" y="36" text-anchor="middle" font-size="15" font-weight="700" fill="#1e293b">Connected Data — Relationships Create Value</text>
+
+  <!-- Central Insight Node -->
+  <circle cx="390" cy="210" r="36" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <text x="390" y="215" text-anchor="middle" font-size="11" font-weight="700" fill="#1d4ed8">INSIGHT</text>
+
+  <!-- Surrounding data nodes -->
+  <!-- Temperature (top-left) -->
+  <circle cx="200" cy="120" r="28" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+  <line x1="200" y1="112" x2="200" y2="128" stroke="#dc2626" stroke-width="2" stroke-linecap="round"/>
+  <line x1="196" y1="124" x2="204" y2="124" stroke="#dc2626" stroke-width="2" stroke-linecap="round"/>
+  <text x="200" y="158" text-anchor="middle" font-size="10" font-weight="600" fill="#dc2626">TEMP</text>
+  <line x1="228" y1="134" x2="356" y2="196" stroke="#e2e8f0" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Occupancy (top-right) -->
+  <circle cx="580" cy="120" r="28" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+  <circle cx="580" cy="114" r="5" fill="none" stroke="#7c3aed" stroke-width="2"/>
+  <path d="M572 128 a12 8 0 0 1 16 0" fill="none" stroke="#7c3aed" stroke-width="2" stroke-linecap="round"/>
+  <text x="580" y="158" text-anchor="middle" font-size="10" font-weight="600" fill="#7c3aed">OCC</text>
+  <line x1="552" y1="134" x2="424" y2="196" stroke="#e2e8f0" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- HVAC (left) -->
+  <circle cx="150" cy="250" r="28" fill="#ecfeff" stroke="#0891b2" stroke-width="2"/>
+  <circle cx="150" cy="250" r="4" fill="#0891b2"/>
+  <path d="M150 242 Q158 250 150 258 Q142 250 150 242" fill="none" stroke="#0891b2" stroke-width="2"/>
+  <text x="150" y="288" text-anchor="middle" font-size="10" font-weight="600" fill="#0891b2">HVAC</text>
+  <line x1="178" y1="248" x2="354" y2="214" stroke="#e2e8f0" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Energy Price (right) -->
+  <circle cx="630" cy="250" r="28" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+  <polyline points="618,260 624,254 630,258 636,246 642,250" fill="none" stroke="#059669" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="630" y="288" text-anchor="middle" font-size="10" font-weight="600" fill="#059669">PRICE</text>
+  <line x1="602" y1="248" x2="426" y2="214" stroke="#e2e8f0" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Weather (bottom-left) -->
+  <circle cx="240" cy="340" r="28" fill="#fffbeb" stroke="#f59e0b" stroke-width="2"/>
+  <circle cx="240" cy="340" r="8" fill="none" stroke="#f59e0b" stroke-width="2"/>
+  <line x1="240" y1="328" x2="240" y2="324" stroke="#f59e0b" stroke-width="2" stroke-linecap="round"/>
+  <line x1="248" y1="332" x2="252" y2="328" stroke="#f59e0b" stroke-width="2" stroke-linecap="round"/>
+  <line x1="252" y1="340" x2="256" y2="340" stroke="#f59e0b" stroke-width="2" stroke-linecap="round"/>
+  <text x="240" y="378" text-anchor="middle" font-size="10" font-weight="600" fill="#f59e0b">WEATHER</text>
+  <line x1="260" y1="320" x2="370" y2="236" stroke="#e2e8f0" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Time (bottom-right) -->
+  <circle cx="540" cy="340" r="28" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <circle cx="540" cy="340" r="10" fill="none" stroke="#1d4ed8" stroke-width="2"/>
+  <line x1="540" y1="340" x2="540" y2="333" stroke="#1d4ed8" stroke-width="2" stroke-linecap="round"/>
+  <line x1="540" y1="340" x2="546" y2="343" stroke="#1d4ed8" stroke-width="2" stroke-linecap="round"/>
+  <text x="540" y="378" text-anchor="middle" font-size="10" font-weight="600" fill="#1d4ed8">TIME</text>
+  <line x1="520" y1="320" x2="410" y2="236" stroke="#e2e8f0" stroke-width="2" stroke-linecap="round"/>
+</svg>

@@ -11,30 +11,44 @@
 /* Inherit Marp's default base theme (padding, typography, code, lists, etc.) */
 @import 'default';
 
+
+
+
+
+
+/* Theme font */
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&display=swap');
+
+/* Material Symbols — clean vector icons (replaces emoji) */
+@import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0');
+
 /* ============================================
    CSS Variables - Brand Colors
    ============================================ */
 :root {
-  --color-primary: #1d4ed8;
-  --color-primary-light: #3b82f6;
-  --color-primary-dark: #1e40af;
-  --color-secondary: #059669;
-  --color-accent: #f59e0b;
-  --color-physical: #dc2626;
+  --color-primary: #0f9a76;
+  --color-primary-light: #22d3a5;
+  --color-primary-dark: #076b52;
+  --color-secondary: #d97706;
+  --color-accent: #0284c7;
+  --color-physical: #ea580c;
   --color-virtual: #7c3aed;
-  --color-data: #0891b2;
-  --color-text: #1f2937;
-  --color-text-light: #6b7280;
+  --color-data: #0f9a76;
+  --color-text: #0d1117;
+  --color-text-light: #475569;
   --color-background: #ffffff;
-  --color-surface: #f3f4f6;
+  --color-surface: #f4f7f6;
+  --font-size-scale: 0.95;
 }
 
 /* ============================================
    Base Typography
    ============================================ */
 section {
-  font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+  font-family: 'JetBrains Mono', 'Fira Code', 'Courier New', monospace;
+  font-size: calc(29px * var(--font-size-scale, 1));
   color: var(--color-text);
+  background-color: var(--color-background);
 }
 
 h1 {
@@ -93,10 +107,37 @@ section.title-module h2 {
 
 section.title-module .course-info {
   position: absolute;
-  bottom: 2rem;
+  bottom: calc(2rem + 50px);
   font-size: 0.8em;
   opacity: 0;
   animation: fadeIn 0.8s ease-out 0.9s forwards;
+}
+
+section.title-module .partner-logos {
+  position: absolute;
+  bottom: 0.9rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  opacity: 0;
+  animation: fadeIn 0.8s ease-out 1s forwards;
+}
+
+section.title-module .partner-logos img,
+section.end .partner-logos img {
+  width: 160px;
+  height: 40px;
+  object-fit: contain;
+  padding: 0.25rem 0.6rem;
+  background: transparent;
+}
+
+section.title-module .partner-logos img:last-child,
+section.end .partner-logos img:last-child {
+  width: 200px;
+  height: 50px;
 }
 
 /* Title slide light header/footer */
@@ -237,8 +278,8 @@ section.takeaways {
 }
 
 section.takeaways h1 {
-  color: #065f46;
-  border-bottom-color: #059669;
+  color: #064e3b;
+  border-bottom-color: #0f9a76;
 }
 
 section.takeaways h1::before {
@@ -252,12 +293,13 @@ section.takeaways ul {
 }
 
 section.takeaways li {
-  background: white;
-  padding: 0.8em 1em;
-  margin-bottom: 0.5em;
-  border-radius: 8px;
+  background: var(--color-surface);
+  padding: 0.45em 0.8em;
+  margin-bottom: 0.3em;
+  border-radius: 6px;
   border-left: 4px solid var(--color-secondary);
-  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  font-size: 0.92em;
 }
 
 section.takeaways li::before {
@@ -270,12 +312,12 @@ section.takeaways li::before {
    Next Steps Slide
    ============================================ */
 section.next-steps {
-  background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+  background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
 }
 
 section.next-steps h1 {
-  color: #1e40af;
-  border-bottom-color: #3b82f6;
+  color: #78350f;
+  border-bottom-color: #d97706;
 }
 
 section.next-steps h1::before {
@@ -289,24 +331,17 @@ section.next-steps ul {
 }
 
 section.next-steps li {
-  background: white;
-  padding: 0.8em 1em;
-  margin-bottom: 0.5em;
-  border-radius: 8px;
-  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  background: var(--color-surface);
+  padding: 0.45em 0.8em;
+  margin-bottom: 0.3em;
+  border-radius: 6px;
+  border-left: 4px solid var(--color-primary-light);
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  font-size: 0.92em;
 }
 
-section.next-steps .icon {
-  width: 40px;
-  height: 40px;
-  background: #3b82f6;
-  color: white;
-  border-radius: 8px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.2em;
-  flex-shrink: 0;
+section.next-steps li::before {
+  content: '';
 }
 
 /* ============================================
@@ -354,6 +389,18 @@ section.end .contact {
   animation: fadeIn 0.8s ease-out 0.9s forwards;
 }
 
+section.end .partner-logos {
+  position: absolute;
+  bottom: 0.9rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  opacity: 0;
+  animation: fadeIn 0.8s ease-out 1s forwards;
+}
+
 /* End slide light header/footer */
 section.end header,
 section.end footer {
@@ -373,17 +420,17 @@ section.end footer {
 
 .callout.warning {
   border-left-color: var(--color-accent);
-  background: #fffbeb;
+  background: var(--color-surface);
 }
 
 .callout.info {
   border-left-color: var(--color-data);
-  background: #f0fdfa;
+  background: var(--color-surface);
 }
 
 .callout.success {
   border-left-color: var(--color-secondary);
-  background: #f0fdf4;
+  background: var(--color-surface);
 }
 
 .illustration {
@@ -401,14 +448,15 @@ section.end footer {
   height: auto;
 }
 
-/* Source reference - small text bottom-left */
+/* Source reference - small text bottom-right inside illustration */
 .source {
   position: absolute;
-  bottom: 1.5rem;
-  left: 2rem;
-  font-size: 0.7em;
+  bottom: 0.8rem;
+  right: 1.5rem;
+  font-size: 0.55em;
   color: var(--color-text-light);
   font-style: italic;
+  opacity: 0.7;
 }
 
 .caption {
@@ -434,8 +482,14 @@ section.end footer {
 .cols-3 {
   display: grid;
   grid-template-columns: 1fr 1fr 1fr;
-  gap: 1.5rem;
-  align-items: start;
+  gap: 1rem;
+  align-items: stretch;
+  font-size: 0.88em;
+}
+
+.cols-3 .callout {
+  padding: 0.6em 0.8em;
+  margin: 0;
 }
 
 /* Content-heavy left + small right (e.g. icon) */
@@ -454,19 +508,53 @@ section.end footer {
   align-items: center;
 }
 
-/* 2×2 card grid (smaller text) */
+/* 2×2 card grid (smaller text, tighter spacing) */
 .cols-2x2 {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 1rem;
-  font-size: 0.9em;
+  gap: 0.6rem;
+  font-size: 0.85em;
 }
 
-/* Large centred icon / emoji */
+.cols-2x2 .callout {
+  padding: 0.6em 0.8em;
+  margin: 0;
+}
+
+.cols-2x2 h3 {
+  margin: 0 0 0.2em 0;
+  font-size: 1em;
+}
+
+/* Large centred icon */
 .icon-lg {
   font-size: 5em;
   text-align: center;
   line-height: 1;
+}
+
+/* Material Symbols icon (inline or block) */
+.icon {
+  font-family: 'Material Symbols Outlined';
+  font-weight: normal;
+  font-style: normal;
+  font-size: 1em;
+  display: inline-block;
+  line-height: 1;
+  text-transform: none;
+  letter-spacing: normal;
+  word-wrap: normal;
+  white-space: nowrap;
+  direction: ltr;
+  -webkit-font-smoothing: antialiased;
+  vertical-align: middle;
+  color: var(--color-primary);
+}
+
+/* Icon in headings — slightly larger, aligned */
+h3 > .icon:first-child {
+  font-size: 1.1em;
+  margin-right: 0.3em;
 }
 
 /* Rounded iframe (illustrations) */
@@ -511,7 +599,7 @@ section.end footer {
 .stat-card {
   text-align: center;
   padding: 1.5em;
-  background: white;
+  background: var(--color-surface);
   border-radius: 12px;
   box-shadow: 0 4px 6px rgba(0,0,0,0.1);
 }

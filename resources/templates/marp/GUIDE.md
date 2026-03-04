@@ -51,8 +51,8 @@ marp modules/module-04/slides/slides.md -o dist/slides/module-04-slides.html
 
 # Learning Objectives
 
-- **Verb + outcome** — explanation
-- **Verb + outcome** — explanation
+- **Verb + outcome** - explanation
+- **Verb + outcome** - explanation
 ```
 
 ### Section Divider
@@ -73,7 +73,7 @@ marp modules/module-04/slides/slides.md -o dist/slides/module-04-slides.html
 
 <div class="term">Term</div>
 <div class="meaning">Definition text here.</div>
-<div class="source">— Citation</div>
+<div class="source">- Citation</div>
 ```
 
 ### Takeaways
@@ -82,8 +82,8 @@ marp modules/module-04/slides/slides.md -o dist/slides/module-04-slides.html
 
 # Key Takeaways
 
-- **Point** — explanation
-- **Point** — explanation
+- **Point** - explanation
+- **Point** - explanation
 ```
 
 ### Next Steps
@@ -92,9 +92,9 @@ marp modules/module-04/slides/slides.md -o dist/slides/module-04-slides.html
 
 # Next Steps
 
-- **Readings** — description
-- **Quiz** — description
-- **Next Module** — Module XX: Title
+- **Readings** - description
+- **Quiz** - description
+- **Next Module** - Module XX: Title
 ```
 
 ### End Slide (Outro)
@@ -106,7 +106,7 @@ marp modules/module-04/slides/slides.md -o dist/slides/module-04-slides.html
 
 ## Questions?
 
-<div class="next-module">Next: Module XX — Title</div>
+<div class="next-module">Next: Module XX - Title</div>
 <div class="contact">Digital Twin Cities Centre | Chalmers</div>
 ```
 
@@ -211,9 +211,46 @@ Key statistic or important number
 ```markdown
 <div class="quote">
 "Quote text here."
-<cite>— Author Name</cite>
+<cite>- Author Name</cite>
 </div>
 ```
+
+---
+
+## Icons & Illustrations
+
+### Inline Icons (Material Symbols)
+
+Use `<span class="icon">name</span>` with any [Material Symbols](https://fonts.google.com/icons?icon.set=Material+Symbols) name:
+
+```markdown
+### <span class="icon">sync</span> Repetitive Tasks
+### <span class="icon">inventory_2</span> Siloed Data
+```
+
+Common icon names: `sync`, `inventory_2`, `help`, `construction`, `computer`,
+`rocket_launch`, `menu_book`, `forum`, `quiz`, `arrow_forward`, `sensors`,
+`analytics`, `cloud`, `hub`, `architecture`.
+
+### Large Illustrations (SVG)
+
+For hero visuals, use SVG files from `resources/media/icons/`:
+
+```markdown
+<div class="cols-2-1">
+<div>
+
+Bullet content ...
+
+</div>
+<div>
+<img src="../../resources/media/icons/physical-entity.svg" alt="..." />
+</div>
+</div>
+```
+
+Available: `physical-entity.svg`, `virtual-replica.svg`, `origins-rocket.svg`.
+Create new SVGs using the brand colour palette.
 
 ---
 
@@ -238,8 +275,8 @@ Key statistic or important number
 ### Layout Guidelines
 - **Max 6 bullets** per slide
 - **One concept** per slide
-- **Large visuals** — 60%+ of slide area when possible
-- **Consistent margins** — use grid layouts
+- **Large visuals** - 60%+ of slide area when possible
+- **Consistent margins** - use grid layouts
 
 ### Image Best Practices
 - Use **SVG** for diagrams (scales perfectly)
@@ -257,7 +294,7 @@ build-slides.sh                    ← Build all/one module(s)
 
 modules/module-XX/
 └── slides/
-    └── slides.md                  ← Your slides (just content — no CSS)
+    └── slides.md                  ← Your slides (just content - no CSS)
 
 resources/
 ├── templates/marp/

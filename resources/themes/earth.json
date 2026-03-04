@@ -1,0 +1,70 @@
+{
+  "_name": "Earth",
+  "_description": "Warm terracotta and forest greens — grounded, organic, sustainability-conscious.",
+
+  "font": {
+    "slides": "'Source Sans 3', 'Segoe UI', system-ui, sans-serif",
+    "illustrations": "'Source Sans 3', system-ui, -apple-system, sans-serif",
+    "google_import": "https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&display=swap",
+    "size_scale": 1.0
+  },
+
+  "slides": {
+    "primary":          "#92400e",
+    "primary-light":    "#d97706",
+    "primary-dark":     "#78350f",
+    "secondary":        "#15803d",
+    "accent":           "#0369a1",
+    "physical":         "#b91c1c",
+    "virtual":          "#7e22ce",
+    "data":             "#0e7490",
+    "text":             "#1c1917",
+    "text-light":       "#78716c",
+    "background":       "#fffbf5",
+    "surface":          "#f5f0eb",
+    "takeaway-grad-start": "#dcfce7",
+    "takeaway-grad-end":   "#bbf7d0",
+    "takeaway-h1":         "#14532d",
+    "takeaway-border":     "#15803d",
+    "nextstep-grad-start": "#fef3c7",
+    "nextstep-grad-end":   "#fde68a",
+    "nextstep-h1":         "#78350f",
+    "nextstep-border":     "#d97706"
+  },
+
+  "illustrations": {
+    "colors": {
+      "physical":       "#b91c1c",
+      "virtual":        "#7e22ce",
+      "data":           "#0e7490",
+      "sensor":         "#15803d",
+      "command":        "#d97706",
+      "insight":        "#92400e",
+      "text":           "#1c1917",
+      "text-secondary": "#78716c",
+      "text-muted":     "#a8a29e",
+      "text-body":      "#57534e",
+      "bg":             "#faf8f5",
+      "card":           "#fffbf5",
+      "surface":        "#e7e5e4",
+      "chart-fill":     "#f5f5f4",
+      "command-dark":   "#78350f",
+      "primary-dark":   "#78350f",
+      "text-inverse":   "#faf8f5"
+    },
+    "derived": {
+      "physical-light-start": "#fef2f2",
+      "physical-light-end":   "#fee2e2",
+      "virtual-light-start":  "#faf5ff",
+      "virtual-light-end":    "#f3e8ff",
+      "data-light-start":     "#ecfeff",
+      "data-light-end":       "#cffafe",
+      "sensor-light-start":   "#f0fdf4",
+      "sensor-light-end":     "#dcfce7",
+      "command-light-start":  "#fffbeb",
+      "command-light-end":    "#fef3c7",
+      "insight-light-start":  "#fef3c7",
+      "insight-light-end":    "#fde68a"
+    }
+  }
+}

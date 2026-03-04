@@ -7,7 +7,7 @@ Building on the foundational knowledge from Module 1, this module dives deeper i
 ## Learning Objectives
 
 By the end of this module, you will be able to:
-- Define key digital twin terminology accurately (digital shadow, asynchronous, temporal resolution, integration levels)
+- Define key digital twin terminology accurately (digital shadow, asynchronous, temporal resolution, maturity levels)
 - Apply DIN standards criteria to evaluate whether a system qualifies as a digital twin
 - Describe the different types of digital twins (federated, interconnected, component-to-urban scale)
 - Explain the four phases of the digital twin lifecycle (creation, operation, evolution, retirement)
@@ -24,7 +24,7 @@ By the end of this module, you will be able to:
 
 2. **Digital Twin Terminology Primer (5 min)**
    - Digital shadow, asynchronous, temporal resolution
-   - Integration levels and classifications
+   - Maturity levels and classifications
    - Why relationships between data elements create value
 
 3. **Key Characteristics of Digital Twins (5 min)**
@@ -49,7 +49,9 @@ By the end of this module, you will be able to:
    - Preparation for technology deep-dive in Module 3
 
 ### Reading Materials (25-35 minutes)
-- DIN 91357: Reference Architecture for Digital Twins
+- DIN SPEC 91607: Digital Twins for Cities and Municipalities
+- DIN SPEC 91357: Reference Architecture Model Open Urban Platform
+- ISO/IEC 30173:2023: Digital Twin - Concepts and Terminology
 - Temporal resolution and synchronization in digital twins
 - Digital twin classification frameworks
 - Lifecycle management in the built environment
@@ -90,9 +92,11 @@ By the end of this module, you will be able to:
 - **Digital Shadow**: A digital representation with one-way automated data flow (physical → digital only)
 - **Asynchronous**: Data updates that occur at intervals rather than continuously
 - **Temporal Resolution**: The frequency at which data is captured and synchronized
-- **Integration Level**: The depth of connection between physical and digital entities
+- **Maturity Level**: The degree to which a digital twin is embedded in operations (Klar et al.: Replication through Interoperability)
 - **Federated Digital Twin**: Multiple connected digital twins working together
-- **DIN 91357**: German standard defining digital twin reference architecture
+- **DIN SPEC 91607**: German specification for urban digital twins
+- **DIN SPEC 91357**: Reference architecture model for open urban platforms
+- **ISO/IEC 30173**: International standard for digital twin concepts and terminology
 - **Lifecycle Phase**: Distinct stages in the existence of a digital twin (creation, operation, evolution, retirement)
 - **Synchronization**: The process of keeping physical and virtual entities aligned
 - **Instance Digital Twin**: A twin representing a specific physical asset
@@ -128,13 +132,13 @@ module-02/
 
 ### Building on Module 1
 - Module 1 introduced the three-component model → Module 2 explores the data flow in detail
-- Module 1 distinguished digital model/shadow/twin → Module 2 adds integration levels and temporal resolution
+- Module 1 distinguished digital model/shadow/twin → Module 2 adds maturity levels and temporal resolution
 - Module 1 mentioned DIN/ISO standards → Module 2 applies DIN criteria practically
 
 ### Preparing for Module 3
 - Understanding terminology prepares you for technical platform discussions
 - Lifecycle knowledge helps evaluate technology choices
-- Integration levels connect to data management requirements
+- Maturity levels connect to data management requirements
 
 ## Next Module
 
@@ -156,7 +160,7 @@ module-02/
 - Emphasize that terminology matters for stakeholder communication
 - Use the DIN criteria as a practical evaluation framework
 - Connect lifecycle phases to AEC project realities (buildings last 50+ years)
-- Highlight that "digital twin" is often misused—help learners become discerning
+- Highlight that "digital twin" is often misused-help learners become discerning
 - Emphasize that value comes from data relationships, not isolated measurements
 
 ---

@@ -37,9 +37,9 @@ Animated illustration showing the three core components of a digital twin.
 
 ## Files
 
-- `index.html` — Interactive animation (self-contained)
-- `preview.png` — Static fallback for PDF export
-- `README.md` — This documentation
+- `index.html` - Interactive animation (self-contained)
+- `preview.png` - Static fallback for PDF export
+- `README.md` - This documentation
 
 ## Customization
 

@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" width="720" height="340">
+  <defs>
+    <style>
+      text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect width="720" height="340" rx="14" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2"/>
+
+  <!-- Title -->
+  <text x="360" y="36" text-anchor="middle" font-size="15" font-weight="700" fill="#1e293b">Digital Twin Lifecycle</text>
+
+  <!-- Circular ring (guide) -->
+  <circle cx="360" cy="190" r="100" fill="none" stroke="#e2e8f0" stroke-width="2"/>
+
+  <!-- Arc segments -->
+  <path d="M360 90 A100 100 0 0 1 460 190" fill="none" stroke="#1d4ed8" stroke-width="2" stroke-linecap="round"/>
+  <path d="M460 190 A100 100 0 0 1 360 290" fill="none" stroke="#059669" stroke-width="2" stroke-linecap="round"/>
+  <path d="M360 290 A100 100 0 0 1 260 190" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round"/>
+  <path d="M260 190 A100 100 0 0 1 360 90" fill="none" stroke="#7c3aed" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Center icon (building) -->
+  <circle cx="360" cy="190" r="30" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+  <path d="M350 197 L360 187 L370 197 M352 197 L352 205 L368 205 L368 197" fill="none" stroke="#1e293b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Creation (top-right) -->
+  <circle cx="430" cy="110" r="26" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>
+  <line x1="430" y1="100" x2="430" y2="118" stroke="#1d4ed8" stroke-width="2" stroke-linecap="round"/>
+  <line x1="425" y1="100" x2="435" y2="100" stroke="#1d4ed8" stroke-width="2" stroke-linecap="round"/>
+  <text x="500" y="108" font-size="12" font-weight="700" fill="#1d4ed8">Creation</text>
+  <text x="500" y="122" font-size="10" fill="#64748b">Design &amp; build</text>
+
+  <!-- Operation (bottom-right) -->
+  <circle cx="430" cy="270" r="26" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+  <rect x="420" y="262" width="5" height="14" rx="1" fill="none" stroke="#059669" stroke-width="2"/>
+  <rect x="428" y="258" width="5" height="18" rx="1" fill="none" stroke="#059669" stroke-width="2"/>
+  <rect x="436" y="266" width="5" height="10" rx="1" fill="none" stroke="#059669" stroke-width="2"/>
+  <text x="500" y="268" font-size="12" font-weight="700" fill="#059669">Operation</text>
+  <text x="500" y="282" font-size="10" fill="#64748b">Monitor &amp; optimise</text>
+
+  <!-- Evolution (bottom-left) -->
+  <circle cx="290" cy="270" r="26" fill="#fffbeb" stroke="#f59e0b" stroke-width="2"/>
+  <path d="M282 270 A10 10 0 0 1 298 270" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round"/>
+  <polyline points="296,265 298,270 293,270" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="218" y="268" text-anchor="end" font-size="12" font-weight="700" fill="#f59e0b">Evolution</text>
+  <text x="218" y="282" text-anchor="end" font-size="10" fill="#64748b">Adapt &amp; upgrade</text>
+
+  <!-- Retirement (top-left) -->
+  <circle cx="290" cy="110" r="26" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+  <rect x="280" y="102" width="20" height="16" rx="2" fill="none" stroke="#7c3aed" stroke-width="2"/>
+  <line x1="283" y1="106" x2="297" y2="118" stroke="#7c3aed" stroke-width="2" stroke-linecap="round"/>
+  <line x1="297" y1="106" x2="283" y2="118" stroke="#7c3aed" stroke-width="2" stroke-linecap="round"/>
+  <text x="218" y="108" text-anchor="end" font-size="12" font-weight="700" fill="#7c3aed">Retirement</text>
+  <text x="218" y="122" text-anchor="end" font-size="10" fill="#64748b">Archive &amp; close</text>
+</svg>

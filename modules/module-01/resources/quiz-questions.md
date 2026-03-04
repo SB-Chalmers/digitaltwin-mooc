@@ -18,13 +18,13 @@
 **What is the most accurate definition of a digital twin?**
 
 A) A 3D computer model of a physical object  
-B) A virtual representation of a physical object with bidirectional real-time data flow  
+B) A digital representation of a target entity with bidirectional data connections at an appropriate rate of synchronization  
 C) A simulation that predicts future behavior  
 D) A database that stores information about a product  
 
 **Correct Answer**: B
 
-**Explanation**: A digital twin is specifically characterized by the bidirectional data connection between the physical and virtual entities, enabling real-time synchronization and feedback. While it may include 3D models and simulations, those alone don't make it a digital twin.
+**Explanation**: A digital twin is characterised by the bidirectional data connection between the physical and digital entities, enabling convergence at an appropriate rate of synchronization (ISO/IEC 30173). The synchronization rate does not have to be real-time — it depends entirely on the use case. While it may include 3D models and simulations, those alone don't make it a digital twin.
 
 ---
 
@@ -78,14 +78,14 @@ D) Digital shadows are newer technology
 
 **Which of the following is NOT a key characteristic of a digital twin?**
 
-A) Real-time or near-real-time synchronization  
+A) Systematic data synchronization at an appropriate rate  
 B) Lifecycle perspective  
 C) Offline-only operation  
 D) Integration of multiple data sources  
 
 **Correct Answer**: C
 
-**Explanation**: Digital twins are characterized by connectivity and real-time or near-real-time data exchange. Offline-only operation contradicts the fundamental concept of a digital twin, which requires data connection between physical and virtual entities.
+**Explanation**: Digital twins are characterised by connectivity and systematic data synchronization. Offline-only operation contradicts the fundamental concept of a digital twin, which requires a data connection between physical and digital entities. The synchronization rate can vary from real-time to periodic, depending on the use case.
 
 ---
 
@@ -106,16 +106,16 @@ D) None of the above
 
 ### Question 7: Applications
 
-**Which of the following is a primary benefit of digital twins in manufacturing?**
+**Which of the following is a primary benefit of digital twins for building operations?**
 
-A) Eliminating the need for physical products  
-B) Predictive maintenance and reduced downtime  
-C) Replacing human workers entirely  
-D) Making products more expensive  
+A) Eliminating the need for physical inspections entirely  
+B) Predicting equipment failures and optimizing energy use before problems occur  
+C) Replacing facility managers with AI  
+D) Making building construction faster  
 
 **Correct Answer**: B
 
-**Explanation**: One of the major benefits of digital twins in manufacturing is predictive maintenance - detecting issues before they cause failures, thereby reducing unexpected downtime and maintenance costs. Digital twins complement, not replace, physical products and human expertise.
+**Explanation**: A key benefit of digital twins in building operations is predictive maintenance - detecting HVAC or equipment issues before they cause failures - and running what-if analyses to optimize energy consumption. Digital twins complement, not replace, human expertise and physical systems.
 
 ---
 
@@ -218,16 +218,18 @@ D) To slow down processing speed
 
 ---
 
-### Question 15: Future Trends
+### Question 15: Technology Enablers
 
-**Which emerging trend is closely related to digital twin evolution?**
+**Which combination of technologies enabled the current digital twin moment in AEC?**
 
-A) Typewriters  
-B) Fax machines  
-C) Digital twin ecosystems and interconnected twins  
-D) Analog computing  
+A) Blockchain, augmented reality, and 5G  
+B) Affordable IoT sensors, cloud computing, AI/ML, and open standards  
+C) Virtual reality, social media, and mobile apps  
+D) 3D printing, drones, and robotics  
 
-**Correct Answer**: C
+**Correct Answer**: B
+
+**Explanation**: The convergence of affordable IoT sensors (for data collection), cloud computing (for storage and processing), AI/machine learning (for pattern extraction), and open standards like IFC and CityGML (for interoperability) is what made practical digital twins feasible in AEC. Each thread was necessary - together they created the tipping point.
 
 ---
 

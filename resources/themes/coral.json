@@ -1,0 +1,70 @@
+{
+  "_name": "Coral",
+  "_description": "Warm coral and ocean blue — fresh, modern, approachable presentation style.",
+
+  "font": {
+    "slides": "'DM Sans', 'Segoe UI', system-ui, sans-serif",
+    "illustrations": "'DM Sans', system-ui, -apple-system, sans-serif",
+    "google_import": "https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap",
+    "size_scale": 1.0
+  },
+
+  "slides": {
+    "primary":          "#e11d48",
+    "primary-light":    "#fb7185",
+    "primary-dark":     "#be123c",
+    "secondary":        "#0d9488",
+    "accent":           "#8b5cf6",
+    "physical":         "#ea580c",
+    "virtual":          "#7c3aed",
+    "data":             "#0891b2",
+    "text":             "#18181b",
+    "text-light":       "#71717a",
+    "background":       "#ffffff",
+    "surface":          "#fafafa",
+    "takeaway-grad-start": "#ccfbf1",
+    "takeaway-grad-end":   "#99f6e4",
+    "takeaway-h1":         "#134e4a",
+    "takeaway-border":     "#0d9488",
+    "nextstep-grad-start": "#ffe4e6",
+    "nextstep-grad-end":   "#fecdd3",
+    "nextstep-h1":         "#9f1239",
+    "nextstep-border":     "#fb7185"
+  },
+
+  "illustrations": {
+    "colors": {
+      "physical":       "#ea580c",
+      "virtual":        "#7c3aed",
+      "data":           "#0891b2",
+      "sensor":         "#0d9488",
+      "command":        "#8b5cf6",
+      "insight":        "#e11d48",
+      "text":           "#18181b",
+      "text-secondary": "#71717a",
+      "text-muted":     "#a1a1aa",
+      "text-body":      "#52525b",
+      "bg":             "#fafafa",
+      "card":           "#ffffff",
+      "surface":        "#e4e4e7",
+      "chart-fill":     "#f4f4f5",
+      "command-dark":   "#5b21b6",
+      "primary-dark":   "#be123c",
+      "text-inverse":   "#fafafa"
+    },
+    "derived": {
+      "physical-light-start": "#fff7ed",
+      "physical-light-end":   "#ffedd5",
+      "virtual-light-start":  "#f5f3ff",
+      "virtual-light-end":    "#ede9fe",
+      "data-light-start":     "#ecfeff",
+      "data-light-end":       "#cffafe",
+      "sensor-light-start":   "#f0fdfa",
+      "sensor-light-end":     "#ccfbf1",
+      "command-light-start":  "#f5f3ff",
+      "command-light-end":    "#ede9fe",
+      "insight-light-start":  "#fff1f2",
+      "insight-light-end":    "#ffe4e6"
+    }
+  }
+}

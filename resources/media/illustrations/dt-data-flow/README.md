@@ -23,9 +23,9 @@ Animated illustration showing real-time bidirectional data flow between physical
 
 ## Files
 
-- `index.html` — Interactive animation
-- `preview.png` — Static fallback (TODO: add)
-- `README.md` — This documentation
+- `index.html` - Interactive animation
+- `preview.png` - Static fallback (TODO: add)
+- `README.md` - This documentation
 
 ## Author
 

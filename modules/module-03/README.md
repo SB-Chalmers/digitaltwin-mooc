@@ -86,7 +86,7 @@ By the end of this module, you will be able to:
 ## Prerequisites
 
 - Module 1: Introduction & Context (digital twin definitions, three-component model, AEC motivation)
-- Module 2: Understanding Digital Twin Concepts (classifications, types, integration levels, terminology)
+- Module 2: Understanding Digital Twin Concepts (classifications, types, maturity levels, terminology)
 
 ## Key Terms
 

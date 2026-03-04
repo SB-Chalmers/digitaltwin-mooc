@@ -307,10 +307,16 @@ section.next-steps ul {
 
 section.next-steps li {
   background: white;
-  padding: 0.8em 1em;
-  margin-bottom: 0.5em;
-  border-radius: 8px;
+  padding: 0.45em 0.8em;
+  margin-bottom: 0.3em;
+  border-radius: 6px;
+  border-left: 4px solid #3b82f6;
   box-shadow: var(--shadow-sm);
+  font-size: 0.92em;
+}
+
+section.next-steps li::before {
+  content: '';
 }
 
 /* ============================================

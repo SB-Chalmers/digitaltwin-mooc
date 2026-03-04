@@ -14,6 +14,27 @@ This MOOC provides an introduction on digital twin technology with a specific fo
 
 For questions or suggestions, please open an issue in this repository.
 
+## 🎨 Theming
+
+Switch the entire visual identity — slides, illustrations, and fonts — with one command:
+
+```bash
+python tools/switch_theme.py              # list available themes
+python tools/switch_theme.py nordic       # apply a theme
+python tools/switch_theme.py --current    # show active theme
+./build-slides.sh html                    # rebuild slides after switching
+```
+
+| Theme | Vibe | Font |
+|---|---|---|
+| `blueprint` | Clean technical blue (default) | Inter |
+| `nordic` | Cool Scandinavian teal | IBM Plex Sans |
+| `earth` | Warm terracotta & forest green | Source Sans 3 |
+| `midnight` | Dark mode with neon accents | JetBrains Mono |
+| `coral` | Fresh coral & ocean blue | DM Sans |
+
+Theme presets live in `resources/themes/`. Add a new JSON file to create your own.
+
 
 ---
 

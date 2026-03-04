@@ -24,7 +24,7 @@ D) The expected lifespan of the digital twin
 
 **Correct Answer**: B
 
-**Explanation**: Temporal resolution refers to the granularity of time in your data—how frequently measurements are taken and synchronized between physical and digital entities. High temporal resolution means more frequent updates (seconds), while low resolution means less frequent updates (hours or days).
+**Explanation**: Temporal resolution refers to the granularity of time in your data-how frequently measurements are taken and synchronized between physical and digital entities. High temporal resolution means more frequent updates (seconds), while low resolution means less frequent updates (hours or days).
 
 ---
 
@@ -43,18 +43,18 @@ D) A federated twin
 
 ---
 
-### Question U3: Integration Levels
+### Question U3: Maturity Levels
 
-**At which integration level does a digital twin provide recommendations but require human approval before taking action?**
+**According to Klar et al.'s maturity framework, at which level does a digital twin begin to act autonomously on the physical system without requiring human approval?**
 
-A) Level 1 - Visualization  
-B) Level 2 - Analysis  
-C) Level 4 - Optimization  
-D) Level 5 - Autonomy  
+A) Level 3 - Synchronization  
+B) Level 4 - Interaction  
+C) Level 5 - Automation  
+D) Level 6 - Interoperability  
 
 **Correct Answer**: C
 
-**Explanation**: Level 4 (Optimization) is where the digital twin analyzes data and suggests optimal actions, but a human makes the final decision. Level 5 (Autonomy) would involve automatic action without human approval. Level 2 provides insights but not specific recommendations.
+**Explanation**: Level 5 (Automation) is where the digital twin makes autonomous decisions and acts on the physical system without human intervention. Level 4 (Interaction) involves bidirectional exchange but still requires human decision-making. Level 6 (Interoperability) extends automation across multiple collaborating digital twins.
 
 ---
 
@@ -208,7 +208,7 @@ D) Physical sensors are more important than data models
 
 **Correct Answer**: B
 
-**Explanation**: This principle emphasizes that isolated data points have limited value—the real power of digital twins comes from understanding how data elements relate to each other and to operational processes. A digital twin that understands these relationships can provide insights that siloed systems cannot.
+**Explanation**: This principle emphasizes that isolated data points have limited value-the real power of digital twins comes from understanding how data elements relate to each other and to operational processes. A digital twin that understands these relationships can provide insights that siloed systems cannot.
 
 ---
 
@@ -238,7 +238,7 @@ D) Synchronized
 
 **Correct Answer**: B
 
-**Explanation**: Interconnected twins exchange data but maintain separate data models—they communicate through interfaces like APIs. Integrated twins share a common data model or ontology. Federation is an organizational arrangement that could use either approach.
+**Explanation**: Interconnected twins exchange data but maintain separate data models-they communicate through interfaces like APIs. Integrated twins share a common data model or ontology. Federation is an organizational arrangement that could use either approach.
 
 ---
 

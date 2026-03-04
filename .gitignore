@@ -71,3 +71,9 @@ config.local.*
 
 # Build outputs
 dist/
+
+# Palette sync state (auto-generated)
+.palette-applied.json
+
+# Theme state (auto-generated)
+.active-theme

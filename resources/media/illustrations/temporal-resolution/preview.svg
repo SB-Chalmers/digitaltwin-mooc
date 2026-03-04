@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 380" width="820" height="380">
+  <defs>
+    <style>
+      text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect width="820" height="380" rx="14" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2"/>
+
+  <!-- Title -->
+  <text x="410" y="36" text-anchor="middle" font-size="15" font-weight="700" fill="#1e293b">Temporal Resolution — Data Granularity</text>
+
+  <!-- Card 1: Per-Second (High) -->
+  <rect x="30" y="60" width="240" height="290" rx="14" fill="#ffffff" stroke="#059669" stroke-width="2"/>
+  <rect x="30" y="60" width="240" height="2" fill="#059669"/>
+  <text x="150" y="95" text-anchor="middle" font-size="14" font-weight="700" fill="#059669">Per-Second</text>
+  <rect x="100" y="108" width="100" height="22" rx="10" fill="#ecfdf5"/>
+  <text x="150" y="123" text-anchor="middle" font-size="10" font-weight="700" fill="#059669">HIGH FREQ</text>
+
+  <!-- Mini bar chart -->
+  <g>
+    <rect x="60" y="180" width="12" height="40" rx="2" fill="#059669" opacity="0.8"/>
+    <rect x="80" y="170" width="12" height="50" rx="2" fill="#059669" opacity="0.8"/>
+    <rect x="100" y="185" width="12" height="35" rx="2" fill="#059669" opacity="0.8"/>
+    <rect x="120" y="175" width="12" height="45" rx="2" fill="#059669" opacity="0.8"/>
+    <rect x="140" y="165" width="12" height="55" rx="2" fill="#059669" opacity="0.8"/>
+    <rect x="160" y="178" width="12" height="42" rx="2" fill="#059669" opacity="0.8"/>
+    <rect x="180" y="188" width="12" height="32" rx="2" fill="#059669" opacity="0.8"/>
+    <rect x="200" y="172" width="12" height="48" rx="2" fill="#059669" opacity="0.8"/>
+    <rect x="220" y="183" width="12" height="37" rx="2" fill="#059669" opacity="0.8"/>
+    <line x1="55" y1="220" x2="238" y2="220" stroke="#e2e8f0" stroke-width="2" stroke-linecap="round"/>
+  </g>
+
+  <!-- Tradeoff -->
+  <text x="150" y="260" text-anchor="middle" font-size="10" fill="#059669">Maximum insight,</text>
+  <text x="150" y="274" text-anchor="middle" font-size="10" fill="#059669">maximum cost</text>
+
+  <text x="150" y="320" text-anchor="middle" font-size="11" fill="#475569">Energy trading</text>
+  <text x="150" y="336" text-anchor="middle" font-size="11" fill="#475569">Safety systems</text>
+
+  <!-- Card 2: 15-Minute (Medium) -->
+  <rect x="290" y="60" width="240" height="290" rx="14" fill="#ffffff" stroke="#0891b2" stroke-width="2"/>
+  <rect x="290" y="60" width="240" height="2" fill="#0891b2"/>
+  <text x="410" y="95" text-anchor="middle" font-size="14" font-weight="700" fill="#0891b2">15-Minute</text>
+  <rect x="360" y="108" width="100" height="22" rx="10" fill="#ecfeff"/>
+  <text x="410" y="123" text-anchor="middle" font-size="10" font-weight="700" fill="#0891b2">MED FREQ</text>
+
+  <!-- Mini bar chart -->
+  <g>
+    <rect x="320" y="180" width="20" height="40" rx="2" fill="#0891b2" opacity="0.8"/>
+    <rect x="355" y="170" width="20" height="50" rx="2" fill="#0891b2" opacity="0.8"/>
+    <rect x="390" y="185" width="20" height="35" rx="2" fill="#0891b2" opacity="0.8"/>
+    <rect x="425" y="175" width="20" height="45" rx="2" fill="#0891b2" opacity="0.8"/>
+    <rect x="460" y="190" width="20" height="30" rx="2" fill="#0891b2" opacity="0.8"/>
+    <line x1="315" y1="220" x2="498" y2="220" stroke="#e2e8f0" stroke-width="2" stroke-linecap="round"/>
+  </g>
+
+  <!-- Tradeoff -->
+  <text x="410" y="260" text-anchor="middle" font-size="10" fill="#0891b2">Sweet spot for</text>
+  <text x="410" y="274" text-anchor="middle" font-size="10" fill="#0891b2">most buildings</text>
+
+  <text x="410" y="320" text-anchor="middle" font-size="11" fill="#475569">HVAC monitoring</text>
+  <text x="410" y="336" text-anchor="middle" font-size="11" fill="#475569">Utility billing</text>
+
+  <!-- Card 3: Daily (Low) -->
+  <rect x="550" y="60" width="240" height="290" rx="14" fill="#ffffff" stroke="#f59e0b" stroke-width="2"/>
+  <rect x="550" y="60" width="240" height="2" fill="#f59e0b"/>
+  <text x="670" y="95" text-anchor="middle" font-size="14" font-weight="700" fill="#f59e0b">Daily</text>
+  <rect x="620" y="108" width="100" height="22" rx="10" fill="#fffbeb"/>
+  <text x="670" y="123" text-anchor="middle" font-size="10" font-weight="700" fill="#f59e0b">LOW FREQ</text>
+
+  <!-- Mini bar chart -->
+  <g>
+    <rect x="610" y="185" width="35" height="35" rx="2" fill="#f59e0b" opacity="0.8"/>
+    <rect x="660" y="178" width="35" height="42" rx="2" fill="#f59e0b" opacity="0.8"/>
+    <rect x="710" y="192" width="35" height="28" rx="2" fill="#f59e0b" opacity="0.8"/>
+    <line x1="605" y1="220" x2="758" y2="220" stroke="#e2e8f0" stroke-width="2" stroke-linecap="round"/>
+  </g>
+
+  <!-- Tradeoff -->
+  <text x="670" y="260" text-anchor="middle" font-size="10" fill="#1e293b">Cheapest,</text>
+  <text x="670" y="274" text-anchor="middle" font-size="10" fill="#1e293b">least actionable</text>
+
+  <text x="670" y="320" text-anchor="middle" font-size="11" fill="#475569">Monthly reports</text>
+  <text x="670" y="336" text-anchor="middle" font-size="11" fill="#475569">Structural health</text>
+</svg>

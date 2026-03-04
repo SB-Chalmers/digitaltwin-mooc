@@ -112,7 +112,7 @@ By the end of this course, participants will be able to:
 
 **Deliverables:** 
 - Ungraded quiz (5 multiple choice questions)
-- Module quiz (graded, 5 multiple choice questions) — assesses MLO1.1, MLO1.2, MLO1.3
+- Module quiz (graded, 5 multiple choice questions) - assesses MLO1.1, MLO1.2, MLO1.3
 
 ---
 
@@ -161,7 +161,7 @@ By the end of this course, participants will be able to:
 
 **Deliverables:**
 - Ungraded quiz (5 multiple choice questions)
-- Module quiz (graded, 5 multiple choice questions) — assesses MLO2.1, MLO2.2, MLO2.3
+- Module quiz (graded, 5 multiple choice questions) - assesses MLO2.1, MLO2.2, MLO2.3
 
 ---
 
@@ -206,7 +206,7 @@ By the end of this course, participants will be able to:
 
 **Deliverables:**
 - Ungraded quiz (5 multiple choice questions)
-- Module quiz (graded, 5 multiple choice questions) — assesses MLO3.1, MLO3.2, MLO3.3
+- Module quiz (graded, 5 multiple choice questions) - assesses MLO3.1, MLO3.2, MLO3.3
 
 ---
 
@@ -255,7 +255,7 @@ By the end of this course, participants will be able to:
 
 **Deliverables:**
 - Ungraded quiz (5 multiple choice questions)
-- Module quiz (graded, 5 multiple choice questions) — assesses MLO4.1, MLO4.2, MLO4.3
+- Module quiz (graded, 5 multiple choice questions) - assesses MLO4.1, MLO4.2, MLO4.3
 
 ---
 
@@ -304,7 +304,7 @@ By the end of this course, participants will be able to:
 
 **Deliverables:**
 - Ungraded quiz (5 multiple choice questions)
-- Module quiz (graded, 5 multiple choice questions) — assesses MLO5.1, MLO5.2, MLO5.3
+- Module quiz (graded, 5 multiple choice questions) - assesses MLO5.1, MLO5.2, MLO5.3
 - **Capstone Project 1 released** (due Week 6)
 
 ---
@@ -397,7 +397,7 @@ By the end of this course, participants will be able to:
 
 **Deliverables:**
 - Ungraded quiz (5 multiple choice questions)
-- Module quiz (graded, 5 multiple choice questions) — assesses MLO7.1, MLO7.2
+- Module quiz (graded, 5 multiple choice questions) - assesses MLO7.1, MLO7.2
 - **Capstone Project 2 due**
 
 ---

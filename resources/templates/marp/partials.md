@@ -34,10 +34,10 @@ Copy these sections into your module's `slides.md` file. They use the slide mast
 
 # Learning Objectives
 
-- **Objective 1** — what students will be able to do
-- **Objective 2** — measurable outcome
-- **Objective 3** — key skill or knowledge
-- **Objective 4** — application ability
+- **Objective 1** - what students will be able to do
+- **Objective 2** - measurable outcome
+- **Objective 3** - key skill or knowledge
+- **Objective 4** - application ability
 ```
 
 ---
@@ -82,10 +82,10 @@ Copy these sections into your module's `slides.md` file. They use the slide mast
 
 # Key Takeaways
 
-- **Takeaway 1** — the most important point
-- **Takeaway 2** — second key insight
-- **Takeaway 3** — practical application
-- **Takeaway 4** — connection to broader context
+- **Takeaway 1** - the most important point
+- **Takeaway 2** - second key insight
+- **Takeaway 3** - practical application
+- **Takeaway 4** - connection to broader context
 ```
 
 ---
@@ -134,24 +134,10 @@ Brief explanation of fourth concept.
 
 # Next Steps
 
-<ul>
-<li>
-  <div class="activity-icon">📖</div>
-  <div><strong>Readings</strong> — Complete the assigned articles (30 min)</div>
-</li>
-<li>
-  <div class="activity-icon">💬</div>
-  <div><strong>Discussion</strong> — Post in the forum (15 min)</div>
-</li>
-<li>
-  <div class="activity-icon">✅</div>
-  <div><strong>Quiz</strong> — Test your understanding (10 min)</div>
-</li>
-<li>
-  <div class="activity-icon">➡️</div>
-  <div><strong>Next Module</strong> — Topic of next module</div>
-</li>
-</ul>
+- 📖 **Readings** - Complete the assigned articles (30 min)
+- 💬 **Discussion** - Post in the forum (15 min)
+- ✅ **Quiz** - Test your understanding (10 min)
+- ➡️ **Next Module** - Topic of next module
 ```
 
 ---
@@ -205,7 +191,7 @@ Consider:
 
 > The Digital Twin is a virtual representation of what has been produced... its uses extend to every phase of the lifecycle.
 
-<cite>— Dr. Michael Grieves, 2002</cite>
+<cite>- Dr. Michael Grieves, 2002</cite>
 ```
 
 ---
@@ -282,7 +268,7 @@ A virtual representation that serves as the real-time digital counterpart of a p
 ## Questions?
 
 <div class="next-module">
-Next: Module XX+1 — Topic Title
+Next: Module XX+1 - Topic Title
 </div>
 
 <div class="contact">

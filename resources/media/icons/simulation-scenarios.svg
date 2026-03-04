@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 220" fill="none">
+  <!-- Starting point -->
+  <circle cx="40" cy="110" r="12" fill="#1d4ed8" opacity="0.2"/>
+  <circle cx="40" cy="110" r="12" stroke="#1d4ed8" stroke-width="2" fill="none"/>
+  <circle cx="40" cy="110" r="4" fill="#1d4ed8"/>
+
+  <!-- Main trunk -->
+  <line x1="52" y1="110" x2="100" y2="110" stroke="#1d4ed8" stroke-width="3" stroke-linecap="round"/>
+
+  <!-- Branch point -->
+  <circle cx="100" cy="110" r="6" fill="#1d4ed8"/>
+
+  <!-- Branch 1 (top) - optimistic -->
+  <path d="M106 107 C130 90, 160 60, 200 45" fill="none" stroke="#059669" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="200" cy="45" r="10" fill="#059669" opacity="0.2"/>
+  <circle cx="200" cy="45" r="10" stroke="#059669" stroke-width="2" fill="none"/>
+  <text x="200" y="49" text-anchor="middle" font-family="sans-serif" font-size="8" font-weight="bold" fill="#059669">A</text>
+
+  <!-- Branch 2 (middle) - neutral -->
+  <path d="M106 110 C140 112, 170 115, 210 110" fill="none" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="210" cy="110" r="10" fill="#f59e0b" opacity="0.2"/>
+  <circle cx="210" cy="110" r="10" stroke="#f59e0b" stroke-width="2" fill="none"/>
+  <text x="210" y="114" text-anchor="middle" font-family="sans-serif" font-size="8" font-weight="bold" fill="#f59e0b">B</text>
+
+  <!-- Branch 3 (bottom) - risk -->
+  <path d="M106 113 C130 130, 160 160, 200 175" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="200" cy="175" r="10" fill="#dc2626" opacity="0.2"/>
+  <circle cx="200" cy="175" r="10" stroke="#dc2626" stroke-width="2" fill="none"/>
+  <text x="200" y="179" text-anchor="middle" font-family="sans-serif" font-size="8" font-weight="bold" fill="#dc2626">C</text>
+
+  <!-- Labels -->
+  <text x="230" y="48" font-family="sans-serif" font-size="8" fill="#059669" opacity="0.7">best</text>
+  <text x="230" y="113" font-family="sans-serif" font-size="8" fill="#f59e0b" opacity="0.7">likely</text>
+  <text x="230" y="178" font-family="sans-serif" font-size="8" fill="#dc2626" opacity="0.7">worst</text>
+
+  <!-- "what if?" label -->
+  <text x="100" y="200" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#1d4ed8" opacity="0.5" font-style="italic">what if?</text>
+</svg>

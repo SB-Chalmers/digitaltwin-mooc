@@ -40,6 +40,11 @@ Elements animate in sequence:
 
 <div class="course-info">Digital Twin MOOC | Template Guide</div>
 
+<div class="partner-logos">
+  <img src="../../media/logo/chalmers_logo.png" alt="Chalmers logo">
+  <img src="../../media/logo/dtcc_logo.png" alt="DTCC logo">
+</div>
+
 ---
 
 ## How to Use This Demo
@@ -74,10 +79,10 @@ Features:
 
 # Learning Objectives
 
-- **Understand slide masters** — the 8 available layout classes
-- **Use callout components** — info, warning, success variants
-- **Apply animations** — how they work in HTML vs PDF
-- **Embed illustrations** — iframe for animated, img for static
+- **Understand slide masters** - the 8 available layout classes
+- **Use callout components** - info, warning, success variants
+- **Apply animations** - how they work in HTML vs PDF
+- **Embed illustrations** - iframe for animated, img for static
 
 ---
 
@@ -128,7 +133,7 @@ Usage:
   _class: definition
   <div class="term">Word</div>
   <div class="meaning">Definition text</div>
-  <div class="source">— Citation</div>
+  <div class="source">- Citation</div>
 -->
 <!-- _class: definition sec-1 -->
 
@@ -138,7 +143,7 @@ Usage:
 A virtual representation of a physical asset synchronized through bidirectional data flow, enabling real-time monitoring, simulation, and optimization across the asset lifecycle.
 </div>
 
-<div class="source">— Adapted from Grieves & Vickers, 2017</div>
+<div class="source">- Adapted from Grieves & Vickers, 2017</div>
 
 ---
 
@@ -345,13 +350,13 @@ For key statistics or important numbers:
 
 <div class="quote">
 "The Digital Twin is the virtual representation of a physical product that contains information about the product."
-<cite>— Dr. Michael Grieves, 2002</cite>
+<cite>- Dr. Michael Grieves, 2002</cite>
 </div>
 
 ```html
 <div class="quote">
 "Quote text here."
-<cite>— Author, Year</cite>
+<cite>- Author, Year</cite>
 </div>
 ```
 
@@ -389,19 +394,19 @@ For key statistics or important numbers:
 <div class="timeline">
 
 <div class="timeline-item">
-<span class="year">2002</span> — Grieves introduces Digital Twin concept
+<span class="year">2002</span> - Grieves introduces Digital Twin concept
 </div>
 
 <div class="timeline-item">
-<span class="year">2010</span> — NASA adopts for spacecraft lifecycle
+<span class="year">2010</span> - NASA adopts for spacecraft lifecycle
 </div>
 
 <div class="timeline-item">
-<span class="year">2017</span> — Gartner names it top strategic trend
+<span class="year">2017</span> - Gartner names it top strategic trend
 </div>
 
 <div class="timeline-item">
-<span class="year">2024</span> — AEC industry adoption accelerates
+<span class="year">2024</span> - AEC industry adoption accelerates
 </div>
 
 </div>
@@ -459,10 +464,10 @@ Features:
 
 # Key Takeaways
 
-- **8 slide masters** — title, objectives, section-divider, definition, takeaways, next-steps, end
-- **4 callout types** — default, info, warning, success
-- **Animations work in HTML** — PDF captures static first frame
-- **Serve locally for iframes** — use `python3 -m http.server`
+- **8 slide masters** - title, objectives, section-divider, definition, takeaways, next-steps, end
+- **4 callout types** - default, info, warning, success
+- **Animations work in HTML** - PDF captures static first frame
+- **Serve locally for iframes** - use `python3 -m http.server`
 
 ---
 
@@ -480,10 +485,10 @@ Features:
 
 # Next Steps
 
-- **Copy template** — Start from `slide-template.md`
-- **Update frontmatter** — Change header, module number
-- **Add content** — Use slide masters and components
-- **Build slides** — `marp --html slides.md -o slides.html`
+- **Copy template** - Start from `slide-template.md`
+- **Update frontmatter** - Change header, module number
+- **Add content** - Use slide masters and components
+- **Build slides** - `marp --html slides.md -o slides.html`
 
 ---
 
@@ -513,4 +518,9 @@ Template: resources/templates/marp/slide-template.md
 
 <div class="contact">
 Digital Twin Cities Centre | Chalmers University
+</div>
+
+<div class="partner-logos">
+  <img src="../../media/logo/chalmers_logo.png" alt="Chalmers logo">
+  <img src="../../media/logo/dtcc_logo.png" alt="DTCC logo">
 </div>

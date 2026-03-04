@@ -22,6 +22,11 @@ footer: '© 2026'
 
 <div class="course-info">Digital Twin MOOC | Instructor Name</div>
 
+<div class="partner-logos">
+     <img src="../../media/logo/chalmers_logo.png" alt="Chalmers logo">
+     <img src="../../media/logo/dtcc_logo.png" alt="DTCC logo">
+</div>
+
 ---
 
 <!-- ============================================
@@ -31,10 +36,10 @@ footer: '© 2026'
 
 # Learning Objectives
 
-- **Objective 1** — what students will be able to do
-- **Objective 2** — measurable outcome  
-- **Objective 3** — key skill or knowledge
-- **Objective 4** — application ability
+- **Objective 1** - what students will be able to do
+- **Objective 2** - measurable outcome  
+- **Objective 3** - key skill or knowledge
+- **Objective 4** - application ability
 
 ---
 
@@ -99,7 +104,7 @@ Main point introduction:
 A virtual representation of a physical asset that is synchronized through bidirectional data flow, enabling simulation, monitoring, and optimization.
 </div>
 
-<div class="source">— Adapted from Grieves & Vickers, 2017</div>
+<div class="source">- Adapted from Grieves & Vickers, 2017</div>
 
 ---
 
@@ -120,10 +125,10 @@ A virtual representation of a physical asset that is synchronized through bidire
 
 # Key Takeaways
 
-- **First key point** — brief explanation
-- **Second key point** — brief explanation  
-- **Third key point** — brief explanation
-- **Fourth key point** — brief explanation
+- **First key point** - brief explanation
+- **Second key point** - brief explanation  
+- **Third key point** - brief explanation
+- **Fourth key point** - brief explanation
 
 ---
 
@@ -134,10 +139,10 @@ A virtual representation of a physical asset that is synchronized through bidire
 
 # Next Steps
 
-- **Readings** — Complete the assigned articles
-- **Discussion** — Post in the forum
-- **Quiz** — Test your understanding
-- **Next Module** — Module XX+1: Topic Title
+- **Readings** - Complete the assigned articles
+- **Discussion** - Post in the forum
+- **Quiz** - Test your understanding
+- **Next Module** - Module XX+1: Topic Title
 
 ---
 
@@ -152,9 +157,14 @@ A virtual representation of a physical asset that is synchronized through bidire
 ## Questions?
 
 <div class="next-module">
-Next: Module XX+1 — Topic Title
+Next: Module XX+1 - Topic Title
 </div>
 
 <div class="contact">
 Digital Twin Cities Centre | Chalmers University
+</div>
+
+<div class="partner-logos">
+     <img src="../../media/logo/chalmers_logo.png" alt="Chalmers logo">
+     <img src="../../media/logo/dtcc_logo.png" alt="DTCC logo">
 </div>

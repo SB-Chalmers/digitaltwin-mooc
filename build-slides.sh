@@ -39,6 +39,22 @@ if [ -z "$SLIDE_FILES" ]; then
     exit 1
 fi
 
+# ── Sync presenter notes from script.md → slides.md ──
+SYNC_SCRIPT="$PROJECT_ROOT/tools/sync_notes.py"
+if [[ -f "$SYNC_SCRIPT" ]]; then
+    if [[ -n "$MODULE_FILTER" ]]; then
+        echo "🔄 Syncing presenter notes for module-$MODULE_FILTER …"
+        python3 "$SYNC_SCRIPT" "$MODULE_FILTER"
+    else
+        echo "🔄 Syncing presenter notes for all modules …"
+        python3 "$SYNC_SCRIPT" --all
+    fi
+    echo ""
+else
+    echo "⚠️  sync_notes.py not found — skipping note injection"
+    echo ""
+fi
+
 build_slides() {
     local input_file="$1"
     local format="$2"

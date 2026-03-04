@@ -1,0 +1,70 @@
+{
+  "_name": "Midnight",
+  "_description": "Dark mode with vibrant neon accents — high contrast, modern, developer-friendly.",
+
+  "font": {
+    "slides": "'JetBrains Mono', 'Fira Code', 'Consolas', monospace",
+    "illustrations": "'JetBrains Mono', 'Fira Code', monospace",
+    "google_import": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&display=swap",
+    "size_scale": 0.95
+  },
+
+  "slides": {
+    "primary":          "#818cf8",
+    "primary-light":    "#a5b4fc",
+    "primary-dark":     "#6366f1",
+    "secondary":        "#34d399",
+    "accent":           "#fbbf24",
+    "physical":         "#f87171",
+    "virtual":          "#c084fc",
+    "data":             "#22d3ee",
+    "text":             "#f1f5f9",
+    "text-light":       "#94a3b8",
+    "background":       "#0f172a",
+    "surface":          "#1e293b",
+    "takeaway-grad-start": "#064e3b",
+    "takeaway-grad-end":   "#065f46",
+    "takeaway-h1":         "#6ee7b7",
+    "takeaway-border":     "#34d399",
+    "nextstep-grad-start": "#1e1b4b",
+    "nextstep-grad-end":   "#312e81",
+    "nextstep-h1":         "#a5b4fc",
+    "nextstep-border":     "#818cf8"
+  },
+
+  "illustrations": {
+    "colors": {
+      "physical":       "#f87171",
+      "virtual":        "#c084fc",
+      "data":           "#22d3ee",
+      "sensor":         "#34d399",
+      "command":        "#fbbf24",
+      "insight":        "#818cf8",
+      "text":           "#e2e8f0",
+      "text-secondary": "#94a3b8",
+      "text-muted":     "#64748b",
+      "text-body":      "#cbd5e1",
+      "bg":             "#0f172a",
+      "card":           "#1e293b",
+      "surface":        "#334155",
+      "chart-fill":     "#1e293b",
+      "command-dark":   "#b45309",
+      "primary-dark":   "#6366f1",
+      "text-inverse":   "#0f172a"
+    },
+    "derived": {
+      "physical-light-start": "#3b1320",
+      "physical-light-end":   "#4c1d2e",
+      "virtual-light-start":  "#2e1065",
+      "virtual-light-end":    "#3b0764",
+      "data-light-start":     "#083344",
+      "data-light-end":       "#164e63",
+      "sensor-light-start":   "#022c22",
+      "sensor-light-end":     "#064e3b",
+      "command-light-start":  "#422006",
+      "command-light-end":    "#713f12",
+      "insight-light-start":  "#1e1b4b",
+      "insight-light-end":    "#312e81"
+    }
+  }
+}

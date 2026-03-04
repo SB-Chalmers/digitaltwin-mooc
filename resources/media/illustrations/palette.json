@@ -1,0 +1,37 @@
+{
+  "_comment": "Canonical colour palette for all illustrations. Edit values here, then run: python tools/sync_illustration_palette.py --sync",
+  "colors": {
+    "physical": "#ea580c",
+    "virtual": "#7c3aed",
+    "data": "#0f9a76",
+    "sensor": "#0284c7",
+    "command": "#d97706",
+    "insight": "#c026d3",
+    "text": "#0d1117",
+    "text-secondary": "#475569",
+    "text-muted": "#94a3b8",
+    "text-body": "#334155",
+    "bg": "#f4f7f6",
+    "card": "#ffffff",
+    "surface": "#e2ede9",
+    "chart-fill": "#f0faf6",
+    "command-dark": "#92400e",
+    "primary-dark": "#076b52",
+    "text-inverse": "#f8fafc"
+  },
+  "derived": {
+    "physical-light-start": "#fff7ed",
+    "physical-light-end": "#ffedd5",
+    "virtual-light-start": "#f5f3ff",
+    "virtual-light-end": "#ede9fe",
+    "data-light-start": "#ecfdf5",
+    "data-light-end": "#d1fae5",
+    "sensor-light-start": "#e0f2fe",
+    "sensor-light-end": "#bae6fd",
+    "command-light-start": "#fffbeb",
+    "command-light-end": "#fef3c7",
+    "insight-light-start": "#fdf4ff",
+    "insight-light-end": "#fae8ff"
+  },
+  "font": "'JetBrains Mono', 'Fira Code', monospace"
+}

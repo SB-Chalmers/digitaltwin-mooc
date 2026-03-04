@@ -4,8 +4,8 @@ This folder contains static diagrams (SVG, PNG) that don't require animation.
 
 ## Naming Convention
 
-- `m01-diagram-name.svg` — Module-specific diagrams
-- `common-diagram-name.svg` — Shared across modules
+- `m01-diagram-name.svg` - Module-specific diagrams
+- `common-diagram-name.svg` - Shared across modules
 
 ## Recommended Formats
 

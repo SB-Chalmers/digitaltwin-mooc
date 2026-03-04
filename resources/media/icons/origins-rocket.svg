@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 220" fill="none">
+  <defs>
+    <style>
+      /* Rocket hover / float */
+      @keyframes rocketFloat {
+        0%, 100% { transform: translate(140px, 110px); }
+        50%      { transform: translate(140px, 105px); }
+      }
+      .rocket { animation: rocketFloat 3s ease-in-out infinite; }
+
+      /* Exhaust flicker - three layers at different speeds */
+      @keyframes flickerA {
+        0%, 100% { opacity: 0.6; rx: 14; ry: 5; }
+        50%      { opacity: 0.8; rx: 15; ry: 6; }
+      }
+      @keyframes flickerB {
+        0%, 100% { opacity: 0.4; rx: 10; ry: 4; }
+        50%      { opacity: 0.6; rx: 12; ry: 5; }
+      }
+      @keyframes flickerC {
+        0%, 100% { opacity: 0.2; rx: 6;  ry: 3; }
+        50%      { opacity: 0.45; rx: 8;  ry: 4; }
+      }
+      .exhaust-a { animation: flickerA 0.6s ease-in-out infinite; }
+      .exhaust-b { animation: flickerB 0.5s ease-in-out infinite; }
+      .exhaust-c { animation: flickerC 0.4s ease-in-out infinite; }
+
+      /* Star twinkle - staggered */
+      @keyframes twinkle {
+        0%, 100% { opacity: 0.15; }
+        50%      { opacity: 0.7; }
+      }
+      .star { animation: twinkle 3s ease-in-out infinite; }
+      .star:nth-child(1) { animation-delay: 0s; }
+      .star:nth-child(2) { animation-delay: 0.7s; }
+      .star:nth-child(3) { animation-delay: 1.4s; }
+      .star:nth-child(4) { animation-delay: 2.1s; }
+      .star:nth-child(5) { animation-delay: 0.4s; }
+      .star:nth-child(6) { animation-delay: 1.8s; }
+
+      /* Orbit arc dash march */
+      @keyframes dashMarch {
+        to { stroke-dashoffset: -20; }
+      }
+      .orbit { animation: dashMarch 2s linear infinite; }
+
+      /* Timeline dot pulse */
+      @keyframes dotPulse {
+        0%, 100% { r: 4; opacity: 0.3; }
+        50%      { r: 5.5; opacity: 0.65; }
+      }
+      .dot { animation: dotPulse 2.5s ease-in-out infinite; }
+      .dot-center { animation: dotPulse 2.5s ease-in-out infinite; }
+      .dot-center { --base-opacity: 0.5; }
+      @keyframes dotPulseCenter {
+        0%, 100% { r: 4; opacity: 0.5; }
+        50%      { r: 5.5; opacity: 0.8; }
+      }
+      .dot-center { animation-name: dotPulseCenter; }
+
+      /* Window glint sweep */
+      @keyframes glint {
+        0%, 70%, 100% { opacity: 0.6; }
+        85%            { opacity: 1; }
+      }
+      .window-glint { animation: glint 4s ease-in-out infinite; }
+    </style>
+  </defs>
+
+  <!-- Rocket body (floats) -->
+  <g class="rocket">
+    <!-- Main body -->
+    <path d="M0,-70 C18,-70 24,-30 24,10 L24,35 L-24,35 L-24,10 C-24,-30 -18,-70 0,-70Z" fill="#1d4ed8" opacity="0.85"/>
+    
+    <!-- Nose cone highlight -->
+    <path d="M0,-70 C10,-70 16,-45 18,-20 L-18,-20 C-16,-45 -10,-70 0,-70Z" fill="#3b82f6" opacity="0.4"/>
+    
+    <!-- Window -->
+    <circle cx="0" cy="-15" r="10" fill="#1e40af"/>
+    <circle cx="0" cy="-15" r="7" fill="#bfdbfe"/>
+    <circle class="window-glint" cx="-2" cy="-17" r="2.5" fill="white" opacity="0.6"/>
+    
+    <!-- Body stripe -->
+    <rect x="-24" y="15" width="48" height="4" fill="#1e40af"/>
+    
+    <!-- Fins -->
+    <path d="M-24,20 L-40,45 L-24,38Z" fill="#dc2626" opacity="0.7"/>
+    <path d="M24,20 L40,45 L24,38Z" fill="#dc2626" opacity="0.7"/>
+    
+    <!-- Exhaust (flickers) -->
+    <ellipse class="exhaust-a" cx="0" cy="42" rx="14" ry="5" fill="#f59e0b" opacity="0.6"/>
+    <ellipse class="exhaust-b" cx="0" cy="48" rx="10" ry="4" fill="#f59e0b" opacity="0.4"/>
+    <ellipse class="exhaust-c" cx="0" cy="53" rx="6"  ry="3" fill="#f59e0b" opacity="0.2"/>
+  </g>
+  
+  <!-- Stars (twinkle) -->
+  <g class="stars">
+    <circle class="star" cx="40"  cy="40"  r="2"   fill="#6b7280" opacity="0.4"/>
+    <circle class="star" cx="70"  cy="70"  r="1.5" fill="#6b7280" opacity="0.3"/>
+    <circle class="star" cx="230" cy="50"  r="2"   fill="#6b7280" opacity="0.4"/>
+    <circle class="star" cx="250" cy="90"  r="1.5" fill="#6b7280" opacity="0.3"/>
+    <circle class="star" cx="50"  cy="150" r="1.5" fill="#6b7280" opacity="0.3"/>
+    <circle class="star" cx="220" cy="170" r="2"   fill="#6b7280" opacity="0.35"/>
+  </g>
+  
+  <!-- Orbit arc (dashes march) -->
+  <path class="orbit" d="M30,190 Q140,140 250,190" stroke="#0891b2" stroke-width="1.5" fill="none" stroke-dasharray="6 4" opacity="0.4"/>
+  
+  <!-- Timeline dots (pulse) -->
+  <circle class="dot"        cx="60"  cy="182" r="4" fill="#0891b2" opacity="0.3"/>
+  <circle class="dot-center" cx="140" cy="162" r="4" fill="#0891b2" opacity="0.5"/>
+  <circle class="dot"        cx="220" cy="182" r="4" fill="#0891b2" opacity="0.3"/>
+  
+  <!-- Year labels -->
+  <text x="60"  y="210" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="9" fill="#6b7280">1960s</text>
+  <text x="140" y="210" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="9" fill="#6b7280" font-weight="600">2002</text>
+  <text x="220" y="210" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="9" fill="#6b7280">2020s</text>
+</svg>
