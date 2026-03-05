@@ -1,0 +1,781 @@
+/**
+ * DTCC Dark Theme for Reveal.js
+ * Ported from Marp digitaltwin theme (resources/templates/marp/theme.css)
+ * Colors from resources/themes/dtcc-web.json
+ */
+
+/* ============================================
+   Fonts
+   ============================================ */
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;600;700&display=swap');
+
+/* ============================================
+   CSS Variables
+   ============================================ */
+:root {
+  --color-primary: #78C8BE;
+  --color-primary-light: #9DD8D0;
+  --color-primary-dark: #5BA89F;
+  --color-secondary: #FADA36;
+  --color-accent: #FADA36;
+  --color-physical: #FF644E;
+  --color-virtual: #EF5FA7;
+  --color-data: #00A2FF;
+  --color-text: #FFFFFF;
+  --color-text-light: #D5D5D5;
+  --color-background: #27252A;
+  --color-surface: #35333A;
+
+  --color-takeaway-grad-start: #2A3D3A;
+  --color-takeaway-grad-end: #1E302D;
+  --color-takeaway-h1: #78C8BE;
+  --color-takeaway-border: #78C8BE;
+  --color-nextstep-grad-start: #3A3520;
+  --color-nextstep-grad-end: #2E2A18;
+  --color-nextstep-h1: #FADA36;
+  --color-nextstep-border: #FADA36;
+}
+
+/* ============================================
+   Base Reveal.js overrides
+   ============================================ */
+.reveal {
+  font-family: 'Montserrat', system-ui, -apple-system, sans-serif;
+  font-size: 29px;
+  color: var(--color-text);
+}
+
+.reveal .slides {
+  text-align: left;
+}
+
+.reveal .slides section {
+  background-color: var(--color-background);
+  padding: 60px 60px 40px;
+  box-sizing: border-box;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+.reveal h1 {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: 2.2em;
+  color: var(--color-primary);
+  margin: 0 0 0.3em 0;
+  text-transform: none;
+}
+
+.reveal h2 {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 600;
+  font-size: 1.5em;
+  color: var(--color-text);
+  margin: 0 0 0.5em 0;
+  text-transform: none;
+}
+
+.reveal h3 {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 600;
+  font-size: 1.1em;
+  color: var(--color-primary-light);
+  text-transform: none;
+}
+
+.reveal p,
+.reveal li {
+  color: var(--color-text-light);
+  line-height: 1.6;
+  font-weight: 300;
+}
+
+.reveal strong {
+  color: var(--color-text);
+  font-weight: 600;
+}
+
+.reveal a {
+  color: var(--color-primary);
+}
+
+.reveal hr {
+  border: none;
+  border-top: 2px solid var(--color-primary);
+  margin: 0.5em 0 1em;
+}
+
+/* ============================================
+   Persistent Header & Footer
+   ============================================ */
+.dtcc-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 24px;
+  background: linear-gradient(180deg, rgba(8,8,12,0.86) 0%, rgba(10,10,14,0.83) 100%);
+  backdrop-filter: saturate(140%) blur(6px);
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  box-shadow: 0 2px 12px rgba(0,0,0,0.35);
+  z-index: 100;
+  transition: opacity 0.3s ease;
+}
+
+.dtcc-header .header-logo {
+  height: 34px;
+  width: auto;
+}
+
+.dtcc-header .header-brand {
+  display: grid;
+  font-family: 'Montserrat', system-ui, -apple-system, sans-serif;
+  font-size: 10px;
+  line-height: 1.2;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: rgba(255,255,255,0.85);
+}
+
+.dtcc-header .header-brand strong {
+  font-weight: 700;
+  margin-left: -0.06em;
+}
+
+.dtcc-footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 8px 24px;
+  font-size: 11px;
+  color: rgba(255,255,255,0.4);
+  z-index: 100;
+  transition: opacity 0.3s ease;
+}
+
+/* ============================================
+   SLIDE MASTER: title-module
+   ============================================ */
+.reveal .slides section.title-module {
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 40px;
+  background: transparent;
+}
+
+.reveal section.title-module .module-number {
+  display: inline-block;
+  background: rgba(255,255,255,0.15);
+  color: var(--color-text);
+  font-weight: 700;
+  font-size: 0.7em;
+  padding: 0.25em 1.2em;
+  border-radius: 2em;
+  margin-bottom: 0.8em;
+  letter-spacing: 0.1em;
+}
+
+.reveal section.title-module h1 {
+  color: var(--color-text);
+  font-size: 2.8em;
+  text-shadow: 0 2px 20px rgba(0,0,0,0.3);
+}
+
+.reveal section.title-module h2 {
+  color: rgba(255,255,255,0.85);
+  font-weight: 300;
+  font-size: 1.3em;
+}
+
+.reveal section.title-module .course-info {
+  margin-top: 1.5em;
+  font-size: 0.65em;
+  color: rgba(255,255,255,0.7);
+  letter-spacing: 0.05em;
+}
+
+/* ============================================
+   SLIDE MASTER: objectives
+   ============================================ */
+.reveal section.objectives h1 {
+  font-size: 1.8em;
+  border-bottom: 2px solid var(--color-primary);
+  padding-bottom: 0.3em;
+}
+
+.reveal section.objectives ul {
+  list-style: none;
+  padding: 0;
+  counter-reset: obj-counter;
+}
+
+.reveal section.objectives li {
+  counter-increment: obj-counter;
+  display: flex;
+  align-items: center;
+  gap: 0.8em;
+  padding: 0.6em 0;
+  font-size: 0.9em;
+}
+
+.reveal section.objectives li::before {
+  content: counter(obj-counter);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2em;
+  height: 2em;
+  border-radius: 50%;
+  background: var(--color-primary);
+  color: var(--color-background);
+  font-weight: 700;
+  font-size: 0.85em;
+}
+
+/* ============================================
+   SLIDE MASTER: section-divider
+   ============================================ */
+.reveal section.section-divider {
+  justify-content: center;
+  border-left: 6px solid var(--color-primary);
+  padding-left: 80px;
+  background-color: var(--color-surface);
+}
+
+.reveal section.section-divider .section-number {
+  font-size: 3em;
+  font-weight: 700;
+  color: rgba(255,255,255,0.15);
+  line-height: 1;
+}
+
+.reveal section.section-divider h1 {
+  font-size: 2.5em;
+  margin: 0.1em 0;
+}
+
+.reveal section.section-divider h2 {
+  color: var(--color-text-light);
+  font-weight: 300;
+  font-size: 1.1em;
+}
+
+/* ============================================
+   SLIDE MASTER: definition
+   ============================================ */
+.reveal section.definition {
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 60px 100px;
+}
+
+.reveal section.definition .term {
+  font-size: 2.4em;
+  font-weight: 700;
+  color: var(--color-primary);
+  margin-bottom: 0.5em;
+}
+
+.reveal section.definition .meaning {
+  font-size: 0.95em;
+  line-height: 1.7;
+  color: var(--color-text-light);
+  max-width: 800px;
+}
+
+.reveal section.definition .source {
+  margin-top: 1.5em;
+  font-size: 0.6em;
+  color: rgba(255,255,255,0.4);
+}
+
+/* ============================================
+   SLIDE MASTER: quote-highlight
+   ============================================ */
+.reveal section.quote-highlight {
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 60px 80px;
+}
+
+.reveal section.quote-highlight blockquote {
+  border: none;
+  background: none;
+  font-size: 1.4em;
+  font-weight: 300;
+  font-style: italic;
+  color: var(--color-text);
+  line-height: 1.5;
+  padding: 0;
+  margin: 0;
+  max-width: 900px;
+}
+
+.reveal section.quote-highlight blockquote::before {
+  content: '\201C';
+  font-size: 3em;
+  color: var(--color-primary);
+  display: block;
+  line-height: 0.5;
+  margin-bottom: 0.2em;
+}
+
+.reveal section.quote-highlight cite {
+  display: block;
+  margin-top: 1em;
+  font-size: 0.5em;
+  font-style: normal;
+  color: var(--color-primary);
+}
+
+/* ============================================
+   SLIDE MASTER: image-caption
+   ============================================ */
+.reveal section.image-caption {
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 40px;
+}
+
+.reveal section.image-caption img {
+  max-height: 70vh;
+  max-width: 90%;
+  object-fit: contain;
+  border-radius: 8px;
+}
+
+.reveal section.image-caption .caption {
+  font-size: 0.55em;
+  color: rgba(255,255,255,0.5);
+  margin-top: 0.8em;
+}
+
+/* ============================================
+   SLIDE MASTER: comparison
+   ============================================ */
+.reveal section.comparison h1 {
+  text-align: center;
+  font-size: 1.5em;
+  margin-bottom: 0.8em;
+}
+
+.reveal section.comparison .compare-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2em;
+  flex: 1;
+}
+
+.reveal section.comparison .compare-item {
+  background: var(--color-surface);
+  border-radius: 12px;
+  padding: 1.5em;
+  border-top: 3px solid var(--color-physical);
+}
+
+.reveal section.comparison .compare-item.alt {
+  border-top-color: var(--color-primary);
+}
+
+/* ============================================
+   SLIDE MASTER: summary
+   ============================================ */
+.reveal section.summary {
+  padding-top: 50px;
+}
+
+.reveal section.summary .summary-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.2em;
+  flex: 1;
+}
+
+.reveal section.summary .summary-item {
+  background: var(--color-surface);
+  border-radius: 10px;
+  padding: 1.2em;
+  border-left: 3px solid var(--color-primary);
+}
+
+.reveal section.summary .summary-item h3 {
+  margin: 0 0 0.3em;
+  font-size: 0.9em;
+}
+
+.reveal section.summary .summary-item p,
+.reveal section.summary .summary-item {
+  font-size: 0.7em;
+}
+
+/* ============================================
+   SLIDE MASTER: recap
+   ============================================ */
+.reveal section.recap {
+  background: linear-gradient(135deg, var(--color-takeaway-grad-start), var(--color-takeaway-grad-end));
+}
+
+.reveal section.recap .recap-box {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid var(--color-takeaway-border);
+  border-radius: 12px;
+  padding: 1.5em 2em;
+}
+
+.reveal section.recap .module-ref {
+  font-size: 0.6em;
+  font-weight: 600;
+  color: var(--color-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin-bottom: 0.8em;
+}
+
+/* ============================================
+   SLIDE MASTER: takeaways
+   ============================================ */
+.reveal section.takeaways {
+  background: linear-gradient(135deg, var(--color-takeaway-grad-start), var(--color-takeaway-grad-end));
+  border-left: 5px solid var(--color-takeaway-border);
+}
+
+.reveal section.takeaways h1 {
+  color: var(--color-takeaway-h1);
+}
+
+.reveal section.takeaways li::before {
+  content: '✓';
+  color: var(--color-primary);
+  font-weight: 700;
+  margin-right: 0.5em;
+}
+
+.reveal section.takeaways ul {
+  list-style: none;
+  padding: 0;
+}
+
+.reveal section.takeaways li {
+  padding: 0.4em 0;
+  font-size: 0.85em;
+}
+
+/* ============================================
+   SLIDE MASTER: next-steps
+   ============================================ */
+.reveal section.next-steps {
+  background: linear-gradient(135deg, var(--color-nextstep-grad-start), var(--color-nextstep-grad-end));
+  border-left: 5px solid var(--color-nextstep-border);
+}
+
+.reveal section.next-steps h1 {
+  color: var(--color-nextstep-h1);
+}
+
+.reveal section.next-steps ul {
+  list-style: none;
+  padding: 0;
+}
+
+.reveal section.next-steps li {
+  padding: 0.5em 0;
+  font-size: 0.9em;
+}
+
+/* ============================================
+   SLIDE MASTER: quiz
+   ============================================ */
+.reveal section.quiz {
+  background: linear-gradient(135deg, #2D2340, #1E1830);
+  border-left: 5px solid var(--color-virtual);
+}
+
+.reveal section.quiz h1 {
+  color: var(--color-virtual);
+}
+
+.reveal section.quiz .question {
+  font-size: 1.1em;
+  color: var(--color-text);
+  margin: 0.8em 0;
+}
+
+.reveal section.quiz .options {
+  list-style: none;
+  padding: 0;
+}
+
+.reveal section.quiz .options li {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 8px;
+  padding: 0.6em 1em;
+  margin: 0.4em 0;
+  font-size: 0.8em;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.reveal section.quiz .options li:hover {
+  background: rgba(124,58,237,0.15);
+  border-color: var(--color-virtual);
+}
+
+/* ============================================
+   SLIDE MASTER: discussion
+   ============================================ */
+.reveal section.discussion {
+  background: linear-gradient(135deg, #35222E, #2A1A24);
+  border-left: 5px solid var(--color-virtual);
+}
+
+.reveal section.discussion h1 {
+  color: var(--color-virtual);
+}
+
+.reveal section.discussion blockquote {
+  border-left: 3px solid var(--color-virtual);
+  padding: 0.5em 1em;
+  background: rgba(255,255,255,0.03);
+  border-radius: 0 8px 8px 0;
+  font-style: italic;
+}
+
+.reveal section.discussion .prompts {
+  font-size: 0.75em;
+  color: var(--color-text-light);
+}
+
+/* ============================================
+   SLIDE MASTER: end
+   ============================================ */
+.reveal section.end {
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  background: transparent;
+}
+
+.reveal section.end h1 {
+  color: var(--color-text);
+  font-size: 3em;
+}
+
+.reveal section.end h2 {
+  color: rgba(255,255,255,0.85);
+  font-weight: 300;
+}
+
+.reveal section.end .next-module {
+  margin-top: 2em;
+  font-size: 0.6em;
+  color: rgba(255,255,255,0.6);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.reveal section.end .contact {
+  margin-top: 0.5em;
+  font-size: 0.55em;
+  color: rgba(255,255,255,0.5);
+}
+
+/* ============================================
+   COMPONENT: callout
+   ============================================ */
+.reveal .callout {
+  background: var(--color-surface);
+  border-left: 4px solid var(--color-primary);
+  border-radius: 0 8px 8px 0;
+  padding: 0.8em 1.2em;
+  margin: 0.6em 0;
+  font-size: 0.75em;
+}
+
+.reveal .callout.info {
+  border-left-color: var(--color-data);
+}
+
+.reveal .callout.warning {
+  border-left-color: var(--color-accent);
+}
+
+.reveal .callout.success {
+  border-left-color: var(--color-primary);
+}
+
+/* ============================================
+   COMPONENT: column layouts
+   ============================================ */
+.reveal .cols-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2em;
+  flex: 1;
+}
+
+.reveal .cols-3 {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 1.5em;
+  flex: 1;
+}
+
+/* ============================================
+   Reveal.js control overrides
+   ============================================ */
+.reveal .controls {
+  color: var(--color-primary);
+}
+
+.reveal .progress {
+  color: var(--color-primary);
+  height: 3px;
+}
+
+.reveal .slide-number {
+  color: rgba(255,255,255,0.4);
+  font-size: 11px;
+  right: 24px;
+  bottom: 8px;
+}
+
+/* ============================================
+   Entrance Animations
+   ============================================ */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* Animate elements when slide becomes current */
+.reveal .slides section.present h1 {
+  animation: fadeInUp 0.6s ease both;
+}
+
+.reveal .slides section.present h2 {
+  animation: fadeInUp 0.6s ease 0.1s both;
+}
+
+.reveal .slides section.present h3 {
+  animation: fadeInUp 0.5s ease 0.15s both;
+}
+
+.reveal .slides section.present p {
+  animation: fadeInUp 0.5s ease 0.2s both;
+}
+
+.reveal .slides section.present li {
+  animation: fadeInUp 0.5s ease both;
+}
+
+/* Stagger list items */
+.reveal .slides section.present li:nth-child(1) { animation-delay: 0.15s; }
+.reveal .slides section.present li:nth-child(2) { animation-delay: 0.25s; }
+.reveal .slides section.present li:nth-child(3) { animation-delay: 0.35s; }
+.reveal .slides section.present li:nth-child(4) { animation-delay: 0.45s; }
+.reveal .slides section.present li:nth-child(5) { animation-delay: 0.55s; }
+.reveal .slides section.present li:nth-child(6) { animation-delay: 0.65s; }
+
+/* Callouts */
+.reveal .slides section.present .callout {
+  animation: fadeInUp 0.5s ease both;
+}
+
+.reveal .slides section.present .callout:nth-of-type(1) { animation-delay: 0.2s; }
+.reveal .slides section.present .callout:nth-of-type(2) { animation-delay: 0.35s; }
+.reveal .slides section.present .callout:nth-of-type(3) { animation-delay: 0.5s; }
+
+/* Grid items (summary, comparison) */
+.reveal .slides section.present .summary-item,
+.reveal .slides section.present .compare-item {
+  animation: fadeInUp 0.5s ease both;
+}
+
+.reveal .slides section.present .summary-item:nth-child(1),
+.reveal .slides section.present .compare-item:nth-child(1) { animation-delay: 0.15s; }
+.reveal .slides section.present .summary-item:nth-child(2),
+.reveal .slides section.present .compare-item:nth-child(2) { animation-delay: 0.25s; }
+.reveal .slides section.present .summary-item:nth-child(3),
+.reveal .slides section.present .compare-item:nth-child(3) { animation-delay: 0.35s; }
+.reveal .slides section.present .summary-item:nth-child(4),
+.reveal .slides section.present .compare-item:nth-child(4) { animation-delay: 0.45s; }
+
+/* Columns */
+.reveal .slides section.present .cols-2 > div {
+  animation: fadeInUp 0.5s ease both;
+}
+.reveal .slides section.present .cols-2 > div:nth-child(1) { animation-delay: 0.15s; }
+.reveal .slides section.present .cols-2 > div:nth-child(2) { animation-delay: 0.3s; }
+
+/* Section divider number */
+.reveal .slides section.section-divider.present .section-number {
+  animation: fadeIn 0.4s ease 0.05s both;
+}
+
+/* Definition term */
+.reveal .slides section.definition.present .term {
+  animation: fadeInUp 0.7s ease both;
+}
+
+.reveal .slides section.definition.present .meaning {
+  animation: fadeInUp 0.6s ease 0.2s both;
+}
+
+.reveal .slides section.definition.present .source {
+  animation: fadeIn 0.5s ease 0.5s both;
+}
+
+/* Quote */
+.reveal .slides section.quote-highlight.present blockquote {
+  animation: fadeInUp 0.7s ease 0.1s both;
+}
+
+.reveal .slides section.quote-highlight.present cite {
+  animation: fadeIn 0.5s ease 0.5s both;
+}
+
+/* Image */
+.reveal .slides section.image-caption.present img {
+  animation: fadeInUp 0.6s ease 0.1s both;
+}
+
+.reveal .slides section.image-caption.present .caption {
+  animation: fadeIn 0.5s ease 0.4s both;
+}
+
+/* Recap box */
+.reveal .slides section.recap.present .recap-box {
+  animation: fadeInUp 0.6s ease 0.15s both;
+}
+
+/* ============================================
+   Print / PDF overrides
+   ============================================ */
+@media print {
+  .dtcc-header,
+  .dtcc-footer {
+    display: none !important;
+  }
+}

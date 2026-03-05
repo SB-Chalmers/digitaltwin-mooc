@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Digital Twin Cities Centre</title>
+
+  <!-- Reveal.js core -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/reset.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/reveal.css">
+
+  <!-- Syntax highlighting -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5/plugin/highlight/monokai.css">
+
+  <!-- Custom DTCC theme -->
+  <link rel="stylesheet" href="theme/dtcc-dark.css">
+</head>
+<body>
+  <!-- Persistent header overlay -->
+  <div class="dtcc-header">
+    <img src="assets/dtcc-logo.png" alt="DTCC" class="header-logo">
+    <span class="header-brand">
+      <strong>Digital Twin</strong>
+      <strong>Cities Centre</strong>
+    </span>
+  </div>
+
+  <!-- Persistent footer overlay -->
+  <div class="dtcc-footer">© 2026 DTCC</div>
+
+  <div class="reveal">
+    <div class="slides">
+
+      <!-- Title slide: interactive Three.js background -->
+      <section data-background-iframe="js/interactive/particles.html"
+               data-background-interactive
+               class="title-module"
+               data-state="no-header">
+        <div class="module-number">DTCC</div>
+        <h1>Digital Twin Cities Centre</h1>
+        <h2>Transforming Urban Environments Through Digital Twins</h2>
+        <div class="course-info">Chalmers University of Technology</div>
+      </section>
+
+      <!-- Content slides from Markdown -->
+      <section data-markdown="slides.md"
+               data-separator="^---$"
+               data-separator-vertical="^--$"
+               data-separator-notes="^Notes:">
+      </section>
+
+      <!-- End slide: interactive background (reuse particles) -->
+      <section data-background-iframe="js/interactive/particles.html"
+               class="end"
+               data-state="no-header">
+        <h1>Thank You</h1>
+        <h2>Questions?</h2>
+        <div class="next-module">Digital Twin Cities Centre</div>
+        <div class="contact">dtcc.chalmers.se</div>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- Reveal.js + plugins from CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5/dist/reveal.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5/plugin/markdown/markdown.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5/plugin/highlight/highlight.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/reveal.js@5/plugin/notes/notes.js"></script>
+
+  <script>
+    Reveal.initialize({
+      hash: true,
+      center: false,
+      width: 1280,
+      height: 720,
+      margin: 0,
+      transition: 'fade',
+      transitionSpeed: 'default',
+      backgroundTransition: 'fade',
+      plugins: [RevealMarkdown, RevealHighlight, RevealNotes]
+    });
+
+    // Hide header on title/end slides
+    Reveal.on('slidechanged', event => {
+      const header = document.querySelector('.dtcc-header');
+      const footer = document.querySelector('.dtcc-footer');
+      const state = event.currentSlide.dataset.state;
+      if (state === 'no-header') {
+        header.style.display = 'none';
+        footer.style.display = 'none';
+      } else {
+        header.style.display = 'flex';
+        footer.style.display = 'block';
+      }
+    });
+
+    // Initial check for first slide
+    Reveal.on('ready', event => {
+      const state = event.currentSlide.dataset.state;
+      const header = document.querySelector('.dtcc-header');
+      const footer = document.querySelector('.dtcc-footer');
+      if (state === 'no-header') {
+        header.style.display = 'none';
+        footer.style.display = 'none';
+      }
+    });
+  </script>
+</body>
+</html>

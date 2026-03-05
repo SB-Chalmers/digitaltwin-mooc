@@ -1,0 +1,193 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  * { margin: 0; padding: 0; }
+  body { overflow: hidden; background: #27252A; }
+  canvas { display: block; }
+</style>
+</head>
+<body>
+<script src="https://cdn.jsdelivr.net/npm/three@0.160/build/three.min.js"></script>
+<script>
+(() => {
+  // --- Config ---
+  const PARTICLE_COUNT = 8000;
+  const SPREAD_X = 28;
+  const SPREAD_Z = 28;
+  const WAVE_SPEED = 0.4;
+  const WAVE_HEIGHT = 1.2;
+  const WAVE_FREQ = 0.3;
+  const BASE_Y = -2;
+  const COLORS = {
+    primary:   new THREE.Color('#78C8BE'),
+    secondary: new THREE.Color('#FADA36'),
+    accent:    new THREE.Color('#EF5FA7'),
+    data:      new THREE.Color('#00A2FF'),
+  };
+  const colorKeys = Object.values(COLORS);
+
+  // --- Setup ---
+  const scene = new THREE.Scene();
+  scene.fog = new THREE.FogExp2(0x27252A, 0.04);
+
+  const camera = new THREE.PerspectiveCamera(55, innerWidth / innerHeight, 0.1, 100);
+  camera.position.set(0, 6, 14);
+  camera.lookAt(0, 0, 0);
+
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
+  renderer.setSize(innerWidth, innerHeight);
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.setClearColor(0x27252A);
+  document.body.appendChild(renderer.domElement);
+
+  // --- Particles ---
+  const geometry = new THREE.BufferGeometry();
+  const positions = new Float32Array(PARTICLE_COUNT * 3);
+  const colors = new Float32Array(PARTICLE_COUNT * 3);
+  const sizes = new Float32Array(PARTICLE_COUNT);
+
+  for (let i = 0; i < PARTICLE_COUNT; i++) {
+    const x = (Math.random() - 0.5) * SPREAD_X;
+    const z = (Math.random() - 0.5) * SPREAD_Z;
+    positions[i * 3]     = x;
+    positions[i * 3 + 1] = BASE_Y;
+    positions[i * 3 + 2] = z;
+
+    const c = colorKeys[Math.floor(Math.random() * colorKeys.length)];
+    colors[i * 3]     = c.r;
+    colors[i * 3 + 1] = c.g;
+    colors[i * 3 + 2] = c.b;
+
+    sizes[i] = 1.5 + Math.random() * 2.5;
+  }
+
+  geometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+  geometry.setAttribute('color',    new THREE.BufferAttribute(colors, 3));
+  geometry.setAttribute('size',     new THREE.BufferAttribute(sizes, 1));
+
+  // Custom shader for soft round particles
+  const material = new THREE.ShaderMaterial({
+    uniforms: {
+      uTime: { value: 0 },
+    },
+    vertexShader: `
+      attribute float size;
+      varying vec3 vColor;
+      void main() {
+        vColor = color;
+        vec4 mvPosition = modelViewMatrix * vec4(position, 1.0);
+        gl_PointSize = size * (200.0 / -mvPosition.z);
+        gl_Position = projectionMatrix * mvPosition;
+      }
+    `,
+    fragmentShader: `
+      varying vec3 vColor;
+      void main() {
+        float d = length(gl_PointCoord - vec2(0.5));
+        if (d > 0.5) discard;
+        float alpha = smoothstep(0.5, 0.1, d) * 0.7;
+        gl_FragColor = vec4(vColor, alpha);
+      }
+    `,
+    vertexColors: true,
+    transparent: true,
+    depthWrite: false,
+  });
+
+  const points = new THREE.Points(geometry, material);
+  scene.add(points);
+
+  // --- Subtle connecting lines (nearest neighbors) ---
+  const lineGeo = new THREE.BufferGeometry();
+  const MAX_LINES = 2000;
+  const linePositions = new Float32Array(MAX_LINES * 6);
+  const lineColors = new Float32Array(MAX_LINES * 6);
+  lineGeo.setAttribute('position', new THREE.BufferAttribute(linePositions, 3));
+  lineGeo.setAttribute('color', new THREE.BufferAttribute(lineColors, 3));
+  const lineMat = new THREE.LineBasicMaterial({
+    vertexColors: true,
+    transparent: true,
+    opacity: 0.12,
+    depthWrite: false,
+  });
+  const lines = new THREE.LineSegments(lineGeo, lineMat);
+  scene.add(lines);
+
+  // --- Mouse interaction ---
+  const mouse = { x: 0, y: 0, active: false };
+  window.addEventListener('mousemove', e => {
+    mouse.x = (e.clientX / innerWidth) * 2 - 1;
+    mouse.y = -(e.clientY / innerHeight) * 2 + 1;
+    mouse.active = true;
+  });
+
+  // --- Animation loop ---
+  let time = 0;
+  function animate() {
+    requestAnimationFrame(animate);
+    time += 0.016;
+
+    const pos = geometry.attributes.position.array;
+
+    // Wave animation
+    for (let i = 0; i < PARTICLE_COUNT; i++) {
+      const x = pos[i * 3];
+      const z = pos[i * 3 + 2];
+      const dist = Math.sqrt(x * x + z * z);
+      pos[i * 3 + 1] = BASE_Y +
+        Math.sin(dist * WAVE_FREQ - time * WAVE_SPEED) * WAVE_HEIGHT *
+        (1 - dist / (SPREAD_X * 0.7));
+    }
+    geometry.attributes.position.needsUpdate = true;
+
+    // Update connecting lines
+    let lineIdx = 0;
+    const threshold = 1.8;
+    const lp = lineGeo.attributes.position.array;
+    const lc = lineGeo.attributes.color.array;
+
+    for (let i = 0; i < PARTICLE_COUNT && lineIdx < MAX_LINES; i += 4) {
+      for (let j = i + 4; j < PARTICLE_COUNT && lineIdx < MAX_LINES; j += 4) {
+        const dx = pos[i*3] - pos[j*3];
+        const dy = pos[i*3+1] - pos[j*3+1];
+        const dz = pos[i*3+2] - pos[j*3+2];
+        const d = dx*dx + dy*dy + dz*dz;
+        if (d < threshold * threshold) {
+          const k = lineIdx * 6;
+          lp[k]   = pos[i*3]; lp[k+1] = pos[i*3+1]; lp[k+2] = pos[i*3+2];
+          lp[k+3] = pos[j*3]; lp[k+4] = pos[j*3+1]; lp[k+5] = pos[j*3+2];
+          lc[k] = colors[i*3]; lc[k+1] = colors[i*3+1]; lc[k+2] = colors[i*3+2];
+          lc[k+3] = colors[j*3]; lc[k+4] = colors[j*3+1]; lc[k+5] = colors[j*3+2];
+          lineIdx++;
+        }
+      }
+    }
+    lineGeo.setDrawRange(0, lineIdx * 2);
+    lineGeo.attributes.position.needsUpdate = true;
+    lineGeo.attributes.color.needsUpdate = true;
+
+    // Gentle camera sway
+    if (mouse.active) {
+      camera.position.x += (mouse.x * 2 - camera.position.x) * 0.02;
+      camera.position.y += (6 + mouse.y * 1.5 - camera.position.y) * 0.02;
+    }
+    camera.lookAt(0, 0, 0);
+
+    material.uniforms.uTime.value = time;
+    renderer.render(scene, camera);
+  }
+
+  animate();
+
+  // --- Resize ---
+  window.addEventListener('resize', () => {
+    camera.aspect = innerWidth / innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(innerWidth, innerHeight);
+  });
+})();
+</script>
+</body>
+</html>
