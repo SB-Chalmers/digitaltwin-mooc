@@ -24,7 +24,7 @@ D) A database that stores information about a product
 
 **Correct Answer**: B
 
-**Explanation**: A digital twin is characterised by the bidirectional data connection between the physical and digital entities, enabling convergence at an appropriate rate of synchronization (ISO/IEC 30173). The synchronization rate does not have to be real-time — it depends entirely on the use case. While it may include 3D models and simulations, those alone don't make it a digital twin.
+**Explanation**: A digital twin is characterised by the bidirectional data connection between the physical and digital entities, enabling convergence at an appropriate rate of synchronization (ISO/IEC 30173). The synchronization rate does not have to be real-time – it depends entirely on the use case. While it may include 3D models and simulations, those alone don't make it a digital twin.
 
 ---
 

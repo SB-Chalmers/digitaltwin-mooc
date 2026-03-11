@@ -62,7 +62,7 @@ Card and node backgrounds use the corresponding core colour at very low opacity 
 
 ### 2.3 Text Colors
 
-All text colors must use CSS variables for theme compatibility. **Never hardcode hex values** for text — use the appropriate semantic variable instead.
+All text colors must use CSS variables for theme compatibility. **Never hardcode hex values** for text – use the appropriate semantic variable instead.
 
 | Variable | Use Case |
 |---|---|
@@ -114,10 +114,10 @@ All text colors must use CSS variables for theme compatibility. **Never hardcode
 
 The illustration font stack is defined in [`palette.json`](./palette.json) under the
 `font` key and injected as `--font` in each illustration's `:root` block.
-The active theme controls which font is used — do **not** hardcode a font stack.
+The active theme controls which font is used – do **not** hardcode a font stack.
 
 ```css
-/* Set by palette.json — do not hardcode */
+/* Set by palette.json – do not hardcode */
 --font: 'JetBrains Mono', 'Fira Code', monospace;   /* current default */
 ```
 
@@ -289,7 +289,7 @@ The illustration library uses a small vocabulary of reusable layout patterns.
 ### 6.2 Container Boilerplate
 
 Every illustration starts from this skeleton. The **`:root` block must include all
-29 canonical tokens** from `palette.json` in the exact order shown below — this is
+29 canonical tokens** from `palette.json` in the exact order shown below – this is
 required for `switch_theme.py` to parse and rewrite the block correctly (see §10.3).
 
 ```html
@@ -602,11 +602,11 @@ Two tools consume this file:
 | Tool | Purpose |
 |---|---|
 | `sync_illustration_palette.py` | Incremental hex find-and-replace when `palette.json` changes. |
-| `switch_theme.py` | Full theme switch — rewrites `palette.json`, slide `theme.css`, and all illustration `:root` blocks in one command. |
+| `switch_theme.py` | Full theme switch – rewrites `palette.json`, slide `theme.css`, and all illustration `:root` blocks in one command. |
 
 ### 10.1 Rebranding Workflow (palette only)
 
-1. **Edit** `palette.json` — change any hex value under `colors` or `derived`.
+1. **Edit** `palette.json` – change any hex value under `colors` or `derived`.
 2. **Preview** the impact:
    ```bash
    python tools/sync_illustration_palette.py --dry-run
@@ -651,7 +651,7 @@ After switching, rebuild slides with `./build-slides.sh html`.
 Both `sync_illustration_palette.py` and `switch_theme.py` rely on a **strict
 structural contract** for the `:root` block in every `index.html`:
 
-1. **All 29 canonical tokens must be present** — the 17 `colors` tokens and
+1. **All 29 canonical tokens must be present** – the 17 `colors` tokens and
    12 `derived` tokens from `palette.json`, in the order shown in §6.2.
 2. **`--font` must be the LAST canonical variable.** The regex used by
    `switch_theme.py` treats everything after `--font: ...;` as local aliases
@@ -659,9 +659,9 @@ structural contract** for the `:root` block in every `index.html`:
 3. **Local semantic aliases go AFTER `--font`.** If your illustration defines
    custom variables like `--c-temp: var(--color-physical)`, place them after
    `--font` with a `/* ── Local semantic aliases ── */` comment.
-4. **No nested braces** inside `:root` — the parser uses `[^}]*` to match
+4. **No nested braces** inside `:root` – the parser uses `[^}]*` to match
    the block content.
-5. **The Material Icons `@font-face` block must be OUTSIDE `:root`** — place
+5. **The Material Icons `@font-face` block must be OUTSIDE `:root`** – place
    it immediately after the closing `}` of `:root`.
 
 ```css
@@ -687,7 +687,7 @@ structural contract** for the `:root` block in every `index.html`:
 ### 10.4 Adding a New Illustration
 
 When creating a new illustration, copy the **full** `:root` block from the
-boilerplate in §6.2 — all 29 values **must** come from `palette.json`.
+boilerplate in §6.2 – all 29 values **must** come from `palette.json`.
 Run `--check` before committing to verify no ad-hoc colours have crept in:
 
 ```bash
@@ -699,7 +699,7 @@ python tools/sync_illustration_palette.py --check
 ## 11. Enrichment Prompt (For LLM Agents)
 
 Copy this block verbatim when asking an AI to generate or audit illustration code.
-Colour values below are **examples** from the current theme — the `:root` block
+Colour values below are **examples** from the current theme – the `:root` block
 must always be copied from `palette.json` (see §6.2 and §10.3).
 
 > **Role:** Expert Technical Illustrator for the Precision Digital Twin (PDT)
@@ -719,7 +719,7 @@ must always be copied from `palette.json` (see §6.2 and §10.3).
 >    `box-shadow: 0 2px 8px rgba(0,0,0,0.04), 0 8px 24px rgba(0,0,0,0.06)`.
 > 4. **Anti-Emoji:** No literal emoji characters anywhere. Use Material Icons
 >    (Rounded) per §5.1.
-> 5. **Typography:** Use `var(--font)` — the font stack is set by
+> 5. **Typography:** Use `var(--font)` – the font stack is set by
 >    `palette.json`. Titles 14–15 px bold, body 11–12 px, badges 10–11 px
 >    bold uppercase with `letter-spacing: 0.05em`.
 > 6. **Corners:** 14 px on cards, 2 px on internal schematic shapes.

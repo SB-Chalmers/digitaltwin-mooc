@@ -9,7 +9,7 @@
   <rect width="780" height="400" rx="14" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2"/>
 
   <!-- Title -->
-  <text x="390" y="36" text-anchor="middle" font-size="15" font-weight="700" fill="#1e293b">Connected Data — Relationships Create Value</text>
+  <text x="390" y="36" text-anchor="middle" font-size="15" font-weight="700" fill="#1e293b">Connected Data – Relationships Create Value</text>
 
   <!-- Central Insight Node -->
   <circle cx="390" cy="210" r="36" fill="#dbeafe" stroke="#1d4ed8" stroke-width="2"/>

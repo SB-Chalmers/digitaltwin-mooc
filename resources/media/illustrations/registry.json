@@ -114,7 +114,7 @@
     },
     {
       "id": "gps-analogy",
-      "title": "GPS Navigation — Digital Twin Analogy",
+      "title": "GPS Navigation – Digital Twin Analogy",
       "description": "Animated illustration showing a GPS navigation analogy for digital twins: physical car, virtual map dot, and the bidirectional information loop (physical → digital → analysis → action)",
       "path": "gps-analogy/",
       "modules": ["01"],
@@ -197,7 +197,7 @@
     {
       "id": "din-criteria",
       "title": "Five DIN Evaluation Criteria",
-      "description": "Numbered five-point checklist with connecting progress bar, icons, and hover effects — synthesised from ISO/IEC 30173, DIN SPEC 91607 & DIN SPEC 91357",
+      "description": "Numbered five-point checklist with connecting progress bar, icons, and hover effects – synthesised from ISO/IEC 30173, DIN SPEC 91607 & DIN SPEC 91357",
       "path": "din-criteria/",
       "modules": ["02"],
       "tags": ["standards", "evaluation", "core"],
@@ -258,7 +258,7 @@
     {
       "id": "dt-lifecycle",
       "title": "Digital Twin Lifecycle",
-      "description": "Circular four-phase lifecycle diagram — Creation, Operation, Evolution, Retirement — with central building icon and animated arc arrows",
+      "description": "Circular four-phase lifecycle diagram – Creation, Operation, Evolution, Retirement – with central building icon and animated arc arrows",
       "path": "dt-lifecycle/",
       "modules": ["02"],
       "tags": ["lifecycle", "concept", "core"],
@@ -277,7 +277,7 @@
     },
     {
       "id": "building-twin-loop",
-      "title": "Commercial Building — Digital Twin Loop",
+      "title": "Commercial Building – Digital Twin Loop",
       "description": "Four-step loop showing how a commercial office building digital twin operates: Sensors Report → Twin Simulates → Results Evaluated → Action Sent, with animated data packets and a thermal simulation panel showing predicted indoor temperature curve, frost safety, restart schedule, and energy savings",
       "path": "building-twin-loop/",
       "modules": ["01"],
@@ -297,7 +297,7 @@
     },
     {
       "id": "connected-data",
-      "title": "Connected Data — Relationships Create Value",
+      "title": "Connected Data – Relationships Create Value",
       "description": "Six outer data nodes (Temperature, Occupancy, HVAC Schedule, Energy Price, Weather, Time of Day) connected to a central Insight node with SVG lines and animated pulses",
       "path": "connected-data/",
       "modules": ["02"],
@@ -339,7 +339,7 @@
     },
     {
       "id": "etl-pipeline",
-      "title": "ETL Pipeline — Data Integration for Digital Twins",
+      "title": "ETL Pipeline – Data Integration for Digital Twins",
       "description": "Flow-channel layout showing five data sources (BMS, BIM/IFC, IoT Sensors, Weather API, Maintenance) flowing through an ontology-mapping Transform stage into a Digital Twin data store (Graph DB, Time-Series DB, Platform Store), with animated data packets and data quality badges",
       "path": "etl-pipeline/",
       "modules": ["05"],
@@ -360,7 +360,7 @@
     },
     {
       "id": "ontology-building-erd",
-      "title": "Energy Optimisation Ontology — ERD",
+      "title": "Energy Optimisation Ontology – ERD",
       "description": "Entity-Relationship Diagram for the Module 05 worked example: Building → Storey → Zone → AHU → HVACSystem, with sensor points (TempSensor, OccSensor, EnergyMeter), WeatherStation, and OccupancySchedule. Animated edge drawing and data pulses show relationships flowing through the ontology",
       "path": "ontology-building-erd/",
       "modules": ["05"],
@@ -381,7 +381,7 @@
     },
     {
       "id": "ontology-city-erd",
-      "title": "Urban Traffic Management Ontology — ERD",
+      "title": "Urban Traffic Management Ontology – ERD",
       "description": "Entity-Relationship Diagram for a city-scale worked example: City → District → Intersection → TrafficSignal → SignalController, with sensor points (LoopDetector, Camera, EmissionsMonitor), WeatherStation, and TransitSchedule. Mirrors the building ERD pattern at urban scale with animated edge drawing and data pulses",
       "path": "ontology-city-erd/",
       "modules": ["05"],
@@ -402,7 +402,7 @@
     },
     {
       "id": "takeaway-integration",
-      "title": "Takeaway — Ontology-Driven Integration",
+      "title": "Takeaway – Ontology-Driven Integration",
       "description": "Dual-panel comparison of point-to-point (n² connections) vs ontology-mediated hub-and-spoke (n connections) integration patterns",
       "path": "takeaway-integration/",
       "modules": ["05"],
@@ -422,7 +422,7 @@
     },
     {
       "id": "takeaway-process-design",
-      "title": "Takeaway — Process-First Design",
+      "title": "Takeaway – Process-First Design",
       "description": "Four-step linear flow showing the process-driven ontology design methodology: Use Cases → Entities → Relationships → ERD, with reusable ontology badges",
       "path": "takeaway-process-design/",
       "modules": ["05"],
@@ -442,7 +442,7 @@
     },
     {
       "id": "takeaway-data-integration",
-      "title": "Takeaway — Data Integration (ETL + Quality)",
+      "title": "Takeaway – Data Integration (ETL + Quality)",
       "description": "Compact ETL pipeline from source systems through Extract, Transform, Load to Digital Twin, with quality badges and batch/streaming indicators",
       "path": "takeaway-data-integration/",
       "modules": ["05"],
@@ -462,7 +462,7 @@
     },
     {
       "id": "takeaway-creative",
-      "title": "Takeaway — Think Creatively",
+      "title": "Takeaway – Think Creatively",
       "description": "Dual-panel comparison of asset-centric inventory (static list) vs creative process/service-centric modelling (interconnected question-driven nodes)",
       "path": "takeaway-creative/",
       "modules": ["05"],
@@ -483,7 +483,7 @@
     {
       "id": "course-roadmap",
       "title": "Course Roadmap",
-      "description": "Seven-week bar chart roadmap showing course modules: Intro & Context, Concepts & Standards, Technology Stack, Spatial Data, Ontologies & Integration, Industry Voices, Future & Capstone — with animated growing bars and weekly time commitment note",
+      "description": "Seven-week bar chart roadmap showing course modules: Intro & Context, Concepts & Standards, Technology Stack, Spatial Data, Ontologies & Integration, Industry Voices, Future & Capstone – with animated growing bars and weekly time commitment note",
       "path": "course-roadmap/",
       "modules": ["01"],
       "tags": ["introduction", "core", "timeline"],

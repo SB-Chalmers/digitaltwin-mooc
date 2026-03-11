@@ -25,31 +25,32 @@ By the end of this module, you will be able to:
    - Intended learning outcomes
    - Course format and evaluation
 
-2. **The "Why" of Digital Twins in AEC (5 min)**
+2. **History & Evolution in AEC (6 min)**
+   - Origins: NASA Apollo program and Dr. Michael Grieves
+   - AEC parallel evolution: CAD → BIM → IoT → convergence
+   - Contemporary examples and industry expert perspectives
+
+3. **The "Why" of Digital Twins in AEC (5 min)**
    - Common problems in AEC: repetitive tasks, siloed data, single source of truth
    - Benefits: what-if analysis, predictive maintenance, faster decision making, improved collaboration
    - When digital twins may not be the right solution
    - Cost vs. value considerations
 
-3. **What Are Digital Twins? (6 min)**
+4. **What Are Digital Twins? (6 min)**
    - Fundamental definition and components
    - Physical entity, virtual replica, information mechanism
    - Reference standards: DIN, ISO
 
-4. **Digital Models vs. Digital Twins (6 min)**
+5. **Digital Models vs. Digital Twins (6 min)**
    - Data flow differences based on Kritzinger et al.
-   - Classification and maturity levels
+   - Digital model, digital shadow, digital twin classification
 
-5. **History & Evolution in AEC (6 min)**
-   - Origins and contemporary examples
-   - Link to industry expert perspectives
-
-6. **Course Objectives & Roadmap (5 min)**
+6. **Course Objectives & Roadmap (4 min)**
    - Module overview and progression
 
 ### Reading Materials (20-30 minutes)
 - DIN and ISO standards for digital twins
-- Kritzinger et al. on digital twin classification; Klar et al. on maturity levels
+- Kritzinger et al. on digital twin classification
 - Contemporary AEC digital twin case studies
 - Industry examples and expert interviews
 
@@ -96,7 +97,6 @@ By the end of this module, you will be able to:
 - **BIM**: Building Information Modeling
 - **DIN/ISO Standards**: German and international standards defining digital twin terminology
 - **Kritzinger et al.**: Research framework for classifying digital twins by data flow (manufacturing context)
-- **Klar et al.**: Six-level maturity framework for digital twins (replication → interoperability)
 
 ## Resources
 

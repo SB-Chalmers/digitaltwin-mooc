@@ -24,7 +24,7 @@ D) It only works with one data source at a time
 
 **Correct Answer**: B
 
-**Explanation**: Point-to-point integration scales quadratically — every new system requires adapters to every existing system. Ontology-mediated integration requires each system to map to the shared vocabulary once, scaling linearly (O(n) instead of O(n²)). Data transformation is still needed (the mapping), but it's done once per system rather than once per pair.
+**Explanation**: Point-to-point integration scales quadratically – every new system requires adapters to every existing system. Ontology-mediated integration requires each system to map to the shared vocabulary once, scaling linearly (O(n) instead of O(n²)). Data transformation is still needed (the mapping), but it's done once per system rather than once per pair.
 
 ---
 
@@ -32,14 +32,14 @@ D) It only works with one data source at a time
 
 **An ontology defines three core elements. Which of the following is NOT one of them?**
 
-A) Classes — categories of things (e.g., Room, Sensor)  
-B) Properties — attributes and relationships (e.g., hasArea, locatedIn)  
-C) Constraints — rules about valid relationships  
-D) Algorithms — computational methods for analysing data  
+A) Classes – categories of things (e.g., Room, Sensor)  
+B) Properties – attributes and relationships (e.g., hasArea, locatedIn)  
+C) Constraints – rules about valid relationships  
+D) Algorithms – computational methods for analysing data  
 
 **Correct Answer**: D
 
-**Explanation**: An ontology defines Classes (categories), Properties (attributes and relationships), and Constraints (rules about what is valid). Algorithms are part of the application layer that uses the ontology — they are not part of the ontology itself.
+**Explanation**: An ontology defines Classes (categories), Properties (attributes and relationships), and Constraints (rules about what is valid). Algorithms are part of the application layer that uses the ontology – they are not part of the ontology itself.
 
 ---
 
@@ -54,13 +54,13 @@ D) The naming conventions used by the facility management team
 
 **Correct Answer**: B
 
-**Explanation**: Starting from processes ensures the ontology captures what the twin needs to *do* — the concepts and relationships required by its use cases. Starting from existing data structures (A, C, D) risks mirroring one system's structure rather than modelling the domain.
+**Explanation**: Starting from processes ensures the ontology captures what the twin needs to *do* – the concepts and relationships required by its use cases. Starting from existing data structures (A, C, D) risks mirroring one system's structure rather than modelling the domain.
 
 ---
 
 ### Question U4: Existing AEC Ontologies
 
-**Which ontology is specifically designed for building topology — defining spatial containment relationships like Building → Storey → Space?**
+**Which ontology is specifically designed for building topology – defining spatial containment relationships like Building → Storey → Space?**
 
 A) Brick Schema  
 B) RealEstateCore  
@@ -84,7 +84,7 @@ D) Provenance
 
 **Correct Answer**: C
 
-**Explanation**: Timeliness refers to whether data is arriving when expected. A sensor that silently stops reporting creates a gap that can be misinterpreted — "no data" looks like "value is zero." Completeness is also relevant (the data is missing), but the core issue is that the system failed to detect the stale data and distinguish absence from a zero reading.
+**Explanation**: Timeliness refers to whether data is arriving when expected. A sensor that silently stops reporting creates a gap that can be misinterpreted – "no data" looks like "value is zero." Completeness is also relevant (the data is missing), but the core issue is that the system failed to detect the stale data and distinguish absence from a zero reading.
 
 ---
 
@@ -116,7 +116,7 @@ D) The ontology cannot handle equipment changes without a new version
 
 **Correct Answer**: B
 
-**Explanation**: This illustrates the extensibility benefit of ontologies. The class `Chiller` and its relationships (`partOf` HVACSystem, `serves` Zones) remain unchanged. Only the instance data is updated — the old chiller is archived, the new one is registered. The ontology structure is stable; only instances change.
+**Explanation**: This illustrates the extensibility benefit of ontologies. The class `Chiller` and its relationships (`partOf` HVACSystem, `serves` Zones) remain unchanged. Only the instance data is updated – the old chiller is archived, the new one is registered. The ontology structure is stable; only instances change.
 
 ---
 
@@ -146,7 +146,7 @@ D) "When was sensor AHU-3A last calibrated?"
 
 **Correct Answer**: B
 
-**Explanation**: A process-centric ontology captures the functional purpose of equipment and how components work together to deliver outcomes. This enables reasoning about the impact of changes — "if the chiller goes offline, which CoolingProcesses are affected, and which zones lose comfort?" An asset-centric model can answer questions about individual assets (A, C, D) but lacks the functional relationships to reason about process-level impacts.
+**Explanation**: A process-centric ontology captures the functional purpose of equipment and how components work together to deliver outcomes. This enables reasoning about the impact of changes – "if the chiller goes offline, which CoolingProcesses are affected, and which zones lose comfort?" An asset-centric model can answer questions about individual assets (A, C, D) but lacks the functional relationships to reason about process-level impacts.
 
 ---
 
@@ -178,7 +178,7 @@ D) Urban planning and zoning compliance
 
 **Correct Answer**: B
 
-**Explanation**: Brick Schema is an open-source ontology for describing buildings, their subsystems, and the points (sensors, setpoints, commands) that connect them. It was developed for building operations — energy management, fault detection, and occupant comfort — not for visualisation, structural analysis, or urban planning.
+**Explanation**: Brick Schema is an open-source ontology for describing buildings, their subsystems, and the points (sensors, setpoints, commands) that connect them. It was developed for building operations – energy management, fault detection, and occupant comfort – not for visualisation, structural analysis, or urban planning.
 
 ---
 
@@ -208,7 +208,7 @@ D) Version 1 must be deleted before Version 2 can be created
 
 **Correct Answer**: B
 
-**Explanation**: Incremental versioning manages complexity by building the ontology progressively. Each version adds concepts for new use cases (fault detection, IAQ) while keeping existing classes and relationships intact. No existing functionality breaks — the ontology is extended, not rewritten. This mirrors how real buildings add capabilities over time.
+**Explanation**: Incremental versioning manages complexity by building the ontology progressively. Each version adds concepts for new use cases (fault detection, IAQ) while keeping existing classes and relationships intact. No existing functionality breaks – the ontology is extended, not rewritten. This mirrors how real buildings add capabilities over time.
 
 ---
 
@@ -238,4 +238,4 @@ D) The construction contractor who installed the ductwork
 
 **Correct Answer**: B
 
-**Explanation**: Service-oriented modelling aligns with the building owner or facility manager's perspective — they care about outcomes (comfort, cost per m², satisfaction) rather than individual equipment details. It enables questions like "How much does comfort cost?" which are strategic decisions. Engineers (A) benefit from asset-centric views; architects (C) and contractors (D) typically need design-time rather than operations-time models.
+**Explanation**: Service-oriented modelling aligns with the building owner or facility manager's perspective – they care about outcomes (comfort, cost per m², satisfaction) rather than individual equipment details. It enables questions like "How much does comfort cost?" which are strategic decisions. Engineers (A) benefit from asset-centric views; architects (C) and contractors (D) typically need design-time rather than operations-time models.

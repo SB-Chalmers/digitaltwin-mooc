@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 360" width="980" height="360">
+  <defs>
+    <style>
+      text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+      .title { font-size: 14px; font-weight: 700; fill: #1f2937; }
+      .sub { font-size: 12px; font-weight: 700; fill: #374151; }
+      .small { font-size: 10px; font-weight: 600; fill: #4b5563; }
+      .panel { fill: #f8fafc; stroke: #e2e8f0; }
+      .left-badge { fill: #fee2e2; stroke: #dc2626; }
+      .right-badge { fill: #ede9fe; stroke: #7c3aed; }
+      .chip-a { fill: #ffffff; stroke: #94a3b8; }
+      .chip-b { fill: #f5f3ff; stroke: #7c3aed; }
+      .edge { stroke: #7c3aed; stroke-width: 1.8; opacity: 0.7; }
+    </style>
+  </defs>
+
+  <rect x="1" y="1" width="978" height="358" rx="14" fill="#ffffff" stroke="#e5e7eb"/>
+  <rect class="panel" x="30" y="44" width="430" height="284" rx="12"/>
+  <rect class="panel" x="520" y="44" width="430" height="284" rx="12"/>
+
+  <rect class="left-badge" x="50" y="60" width="110" height="26" rx="8"/>
+  <text class="sub" x="105" y="78" text-anchor="middle">Typical</text>
+  <text class="title" x="225" y="78">Asset-Centric</text>
+
+  <rect class="right-badge" x="540" y="60" width="120" height="26" rx="8"/>
+  <text class="sub" x="600" y="78" text-anchor="middle">Creative</text>
+  <text class="title" x="745" y="78">Process and Service</text>
+
+  <rect class="chip-a" x="64" y="104" width="360" height="30" rx="8"/>
+  <rect class="chip-a" x="64" y="142" width="360" height="30" rx="8"/>
+  <rect class="chip-a" x="64" y="180" width="360" height="30" rx="8"/>
+  <rect class="chip-a" x="64" y="218" width="360" height="30" rx="8"/>
+  <rect class="chip-a" x="64" y="256" width="360" height="30" rx="8"/>
+
+  <text class="small" x="80" y="123">AHU-01</text>
+  <text class="small" x="80" y="161">Chiller-A</text>
+  <text class="small" x="80" y="199">VAV-3F-01</text>
+  <text class="small" x="80" y="237">Pump-02</text>
+  <text class="small" x="80" y="275">Sensor-T1</text>
+  <text class="small" x="360" y="123">Asset</text>
+  <text class="small" x="360" y="161">Asset</text>
+  <text class="small" x="360" y="199">Asset</text>
+  <text class="small" x="360" y="237">Asset</text>
+  <text class="small" x="360" y="275">Asset</text>
+
+  <line class="edge" x1="610" y1="116" x2="720" y2="150"/>
+  <line class="edge" x1="820" y1="116" x2="720" y2="150"/>
+  <line class="edge" x1="590" y1="220" x2="720" y2="150"/>
+  <line class="edge" x1="850" y1="220" x2="720" y2="150"/>
+  <line class="edge" x1="710" y1="270" x2="720" y2="150"/>
+
+  <rect class="chip-b" x="560" y="98" width="110" height="34" rx="10"/>
+  <rect class="chip-b" x="770" y="98" width="120" height="34" rx="10"/>
+  <rect class="chip-b" x="544" y="206" width="130" height="34" rx="10"/>
+  <rect class="chip-b" x="790" y="206" width="126" height="34" rx="10"/>
+  <rect class="chip-b" x="664" y="254" width="116" height="34" rx="10"/>
+  <rect class="chip-b" x="664" y="134" width="116" height="34" rx="10"/>
+
+  <text class="small" x="615" y="120" text-anchor="middle">Energy flow</text>
+  <text class="small" x="830" y="120" text-anchor="middle">Comfort</text>
+  <text class="small" x="609" y="228" text-anchor="middle">Grid + weather</text>
+  <text class="small" x="853" y="228" text-anchor="middle">Predictive maint.</text>
+  <text class="small" x="722" y="276" text-anchor="middle">Peak shaving</text>
+  <text class="small" x="722" y="154" text-anchor="middle">Why overcooling?</text>
+
+  <circle cx="490" cy="186" r="17" fill="#ffffff" stroke="#cbd5e1"/>
+  <text class="small" x="490" y="190" text-anchor="middle">vs</text>
+</svg>

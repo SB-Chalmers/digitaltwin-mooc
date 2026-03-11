@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-sync_notes.py — Synchronise presenter notes from script.md into slides.md
+sync_notes.py – Synchronise presenter notes from script.md into slides.md
 
 Convention
 ----------
@@ -149,10 +149,10 @@ def process_module(module_num: str, *, dry_run: bool = False) -> None:
     slides_path = module_dir / "slides" / "slides.md"
 
     if not script_path.exists():
-        print(f"WARNING: {script_path} not found — skipping", file=sys.stderr)
+        print(f"WARNING: {script_path} not found – skipping", file=sys.stderr)
         return
     if not slides_path.exists():
-        print(f"WARNING: {slides_path} not found — skipping", file=sys.stderr)
+        print(f"WARNING: {slides_path} not found – skipping", file=sys.stderr)
         return
 
     print(f"\n{'='*60}")

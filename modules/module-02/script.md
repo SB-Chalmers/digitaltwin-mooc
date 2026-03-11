@@ -47,19 +47,11 @@ Alright, let's build your vocabulary. And I don't mean this in an academic way-t
 
 [SLIDE: M02_S04]
 
-**Digital Shadow - Let's Revisit This**
+In Module 1, we established the core framework: the difference between a digital model, a digital shadow, and a digital twin comes down to data flow. Now let's go deeper into the nuances that matter in practice.
+
+**Synchronous vs. Asynchronous**
 
 [SLIDE: M02_S05]
-
-We touched on digital shadows in Module 1, but it's worth spending another moment here because this is where a lot of confusion happens.
-
-A digital shadow is a digital representation that receives data from the physical world automatically-sensors sending temperature readings, occupancy counts, energy consumption-but it doesn't send anything back. It's watching, but it's not acting.
-
-Think about most building management systems today. They have dashboards showing you what's happening in the building. Temperatures, air quality, equipment status. But when something needs to change? A human looks at that dashboard and manually adjusts a setpoint, or sends someone to fix a problem.
-
-That's a digital shadow. And honestly? Digital shadows are really useful! They give you visibility you didn't have before. But they're not digital twins. Not yet.
-
-**So What's the Difference Between Synchronous and Asynchronous?**
 
 [SLIDE: M02_S06]
 
@@ -102,7 +94,11 @@ Level 5 is **automation**. The twin makes autonomous decisions-adjusting operati
 
 Level 6 is **interoperability**. This is the frontier. Multiple digital twins collaborate across system boundaries-a building twin sharing energy demand with a grid twin, a port twin coordinating with a supply chain twin. This enables system-of-systems optimization.
 
-Most digital twins in AEC today operate somewhere between Level 1 and Level 3. Full automation is still rare, and true interoperability across independent twins remains largely aspirational-but it's where the field is heading.
+Now, I want to flag something important here. Notice that bidirectional data flow-which is one of our five evaluation criteria for a digital twin-doesn't appear until Level 4. That means systems at Levels 1 through 3 are technically precursors: digital models or digital shadows, depending on whether they have one-way data flow. They're on the *journey* toward becoming a digital twin, but they haven't crossed the threshold yet.
+
+This is a useful distinction. The maturity levels describe the full spectrum from a static replica to an autonomous, interoperable system. The five criteria we'll discuss shortly establish where on that spectrum the label "digital twin" actually begins. Think of Levels 1-3 as the runway and Level 4 as takeoff.
+
+Most systems in AEC today operate somewhere between Level 1 and Level 3-which means most are not yet true digital twins by the DIN-synthesised criteria. Full automation is still rare, and true interoperability across independent twins remains largely aspirational-but it's where the field is heading.
 
 [SLIDE: M02_S09]
 
@@ -111,6 +107,8 @@ Most digital twins in AEC today operate somewhere between Level 1 and Level 3. F
 Here's something important to understand: the value of a digital twin isn't in any single data point. It's not knowing the temperature. It's knowing the temperature AND the occupancy AND the HVAC schedule AND the energy price AND the weather forecast, and understanding how they all relate to each other.
 
 That's when a digital twin can do things that isolated systems can't. The relationships between data elements create the value-not the data points themselves.
+
+And those relationships are not only technical. They can include who is responsible, who can act, and what competence is required to make a decision.
 
 ---
 
@@ -122,7 +120,7 @@ Okay, so we've got the vocabulary. Now let's talk about how we actually evaluate
 
 [SLIDE: M02_S10]
 
-This is where international standards come in. There are several relevant ones: ISO/IEC 30173 provides the global terminology and concepts, DIN SPEC 91607 focuses specifically on urban digital twins, and DIN SPEC 91357 provides a reference architecture for open urban platforms. 
+In Module 1, we introduced the ISO/IEC 30173 definition and the three-component model. Now let's put those to work. Several standards provide evaluation criteria: ISO/IEC 30173 for global terminology, DIN SPEC 91607 for urban digital twins, and DIN SPEC 91357 for reference architectures.
 
 Drawing on these standards, we can synthesize five evaluation criteria that help you assess whether something truly qualifies as a digital twin. These aren't taken verbatim from any single standard-they're a practical synthesis that captures the essential requirements across the standards landscape.
 
@@ -168,6 +166,10 @@ This one is particularly important for AEC. The digital twin should span the rel
 
 Think about buildings. They're designed, constructed, operated, renovated, maybe repurposed, and eventually demolished-all over a span of 50, 80, maybe 100 years. A digital twin that only covers the design phase, then gets archived when construction is complete? That's not living up to the lifecycle promise.
 
+But let me be precise here: lifecycle perspective doesn't mean every twin must cover every phase. It means you've been intentional about which phases your twin serves, and how data transitions between them. An HVAC operations twin legitimately covers just the operational phase-that's its relevant scope. The archived BIM fails not because it only covers design, but because no lifecycle transition was planned. It was abandoned, not scoped.
+
+This matters especially when we get to federated twins. A federation could consist of phase-specific twins-a design twin, a construction twin, an operations twin-each covering only its relevant phase. Individually, each twin has lifecycle awareness because it defines how it hands off data to the next phase. Collectively, the federation covers the full lifecycle. So skipping a phase isn't grounds for disqualification, as long as you've deliberately scoped which phases are relevant and planned the transitions.
+
 **Fifth: Fit for Purpose**
 
 [SLIDE: M02_S16]
@@ -196,7 +198,7 @@ Verdict? This qualifies as a digital twin for HVAC operations.
 
 Now you have a framework. When someone shows you their "digital twin," you can evaluate it systematically.
 
-And if you want to go further-to understand *how mature* a particular digital twin is-you can map it against the maturity levels we discussed earlier. A system might pass the five criteria at a basic level but only be at Level 2 or 3 in maturity. Passing the test is the starting line, not the finish.
+And if you want to go further-to understand *how mature* a particular digital twin is-you can map it against the maturity levels we discussed earlier. Remember, the five criteria establish the threshold-a system needs to reach at least Level 4, where bidirectional exchange begins, to qualify. But a Level 4 system is still far less capable than a Level 5 or 6 system. Passing the five criteria is the starting line, not the finish.
 
 ---
 
@@ -220,7 +222,7 @@ Zoom out a bit and you have an asset twin. This represents an entire building or
 
 Zoom out more and you get a system twin. This connects multiple assets together. Think about a university campus, a hospital network, a utility distribution system, a transportation corridor. These assets interact, and the system twin captures those interactions.
 
-At the largest scale, you have urban twins. These represent entire cities or districts, integrating buildings, infrastructure, mobility networks, energy grids, water systems. These are complex, multi-stakeholder endeavors.
+At the largest scale, you have urban twins. These represent entire cities or districts, integrating buildings, infrastructure, mobility networks, energy grids, water systems. These are complex, multi-stakeholder endeavors involving institutions, communities, and decision-makers.
 
 [SLIDE: M02_S20]
 
@@ -256,7 +258,11 @@ But what if those twins could talk to each other? What if the building twins cou
 
 That's federation. Each organization keeps ownership and control of their twin, but they agree on protocols for exchanging relevant data. It's collaborative without being centralized.
 
-This is how urban-scale digital twins actually work in practice. No one builds a monolithic city twin from scratch. They federate existing twins.
+Now, here's a subtle but important point. Think about our evaluation criteria-especially bidirectional data flow. A building energy monitoring system that only streams sensor data outward is, by itself, a digital shadow. It has one-way data flow. But when that monitoring system is federated with a grid twin that sends pricing signals back, the *federation as a whole* has bidirectional flow: data goes out from the building to the grid, and actionable signals come back.
+
+So the criteria can apply at two levels. An individual member twin might be a digital shadow on its own, but the federated system it participates in can qualify as a digital twin-because the bidirectional loop closes across the federation boundary. This is the same logic we saw with lifecycle perspective: the federation can satisfy criteria that its individual members cannot, provided the members are designed to participate in that larger loop.
+
+This is how urban-scale digital twins actually work in practice. No one builds a monolithic city twin from scratch. They federate existing twins-some of which may individually be shadows or models-into a system that collectively meets the digital twin threshold.
 
 **Interconnected vs. Integrated**
 
@@ -371,7 +377,7 @@ First, our assets live a long time. A building might last 100 years. The origina
 
 Second, buildings change hands. They get bought and sold. When a building is sold, does the digital twin transfer? Is the new owner required to maintain it? What if they don't want it?
 
-Third, different stakeholders control different phases. Designers lead during creation. Facility managers take over during operation. Owners make strategic decisions throughout. Who actually controls the digital twin at each stage?
+Third, different stakeholders control different phases. Designers lead during creation. Facility managers take over during operation. Owners make strategic decisions throughout. Who actually controls the digital twin at each stage, and what competencies are needed as control changes?
 
 [SLIDE: M02_S35]
 
@@ -379,6 +385,7 @@ These aren't just technical questions-they're governance questions. And successf
 - Who owns the data throughout the lifecycle?
 - Who is responsible for maintenance?
 - How are transfers handled?
+- Who has decision rights and competence to intervene?
 - What are the archival requirements?
 
 If you don't address these questions early, you'll end up with orphaned digital twins that nobody maintains.
@@ -396,6 +403,8 @@ Alright, let's bring it all together. We've covered a lot of ground in this modu
 **On terminology:** You now have the vocabulary to speak precisely about digital twins. You understand the difference between synchronous and asynchronous data exchange. You know what temporal resolution means and why it matters. You can explain maturity levels from basic replication all the way up to interoperability across connected twins.
 
 This isn't just academic knowledge. These are the words you'll use when you're writing specifications, when you're evaluating vendor proposals, when you're explaining to a project stakeholder why something does or doesn't qualify as a digital twin.
+
+They're also the words you'll use to define socio-technical scope: which relationships are between assets, and which are between people, roles, competencies, and decisions.
 
 [SLIDE: M02_S37]
 

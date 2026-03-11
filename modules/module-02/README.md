@@ -84,8 +84,9 @@ By the end of this module, you will be able to:
 ## Prerequisites
 
 - Completion of Module 1: Introduction & Context
-- Understanding of the three-component digital twin model
-- Familiarity with digital model vs. digital twin distinction
+- Understanding of the three-component digital twin model (physical entity, virtual replica, information mechanism)
+- Familiarity with the digital model / digital shadow / digital twin distinction and Kritzinger's data-flow framework
+- Awareness of the ISO/IEC 30173 definition introduced in Module 1
 
 ## Key Terms
 
@@ -131,9 +132,9 @@ module-02/
 ## Connection to Other Modules
 
 ### Building on Module 1
-- Module 1 introduced the three-component model → Module 2 explores the data flow in detail
-- Module 1 distinguished digital model/shadow/twin → Module 2 adds maturity levels and temporal resolution
-- Module 1 mentioned DIN/ISO standards → Module 2 applies DIN criteria practically
+- Module 1 introduced the three-component model and ISO/IEC 30173 definition → Module 2 applies DIN criteria to evaluate implementations
+- Module 1 distinguished digital model/shadow/twin via data flow → Module 2 adds maturity levels and temporal resolution
+- Module 1 covered history and convergence of BIM, IoT, and cloud → Module 2 deepens technical vocabulary for those concepts
 
 ### Preparing for Module 3
 - Understanding terminology prepares you for technical platform discussions

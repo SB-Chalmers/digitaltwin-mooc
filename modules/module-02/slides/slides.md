@@ -38,11 +38,10 @@ Now, if you've been working in this industry for a while, you've probably notice
 
 # What We'll Cover
 
-- **Terminology** - Digital shadow, synchronous/asynchronous, temporal resolution, maturity levels
-- **Evaluation criteria** - Five DIN-synthesised criteria to test any "digital twin" claim
-- **Types** - By scale, scope, and connection pattern
-- **Lifecycle** - Creation → Operation → Evolution → Retirement
-- **Practical tools** - Vocabulary & checklists you can use immediately
+- **Terminology** – Digital shadow, sync/async, temporal resolution, maturity
+- **Evaluation criteria** – Five DIN-synthesised checks
+- **Types** – By scale, scope, and connection
+- **Lifecycle** – Creation → Operation → Evolution → Retirement
 
 <!-- NOTES
 So how do we cut through the noise? How do we know if something really is a digital twin, or if it's just marketing?
@@ -96,35 +95,33 @@ Alright, let's build your vocabulary. And I don't mean this in an academic way-t
 <div class="callout">
 
 ### <span class="icon">visibility</span> Digital Shadow
-One-way data flow: watching but not acting.
 
 </div>
 
 <div class="callout">
 
 ### <span class="icon">sync</span> Sync vs Async
-How often physical and digital exchange data.
 
 </div>
 
 <div class="callout">
 
 ### <span class="icon">schedule</span> Temporal Resolution
-Data granularity over time - seconds, minutes, days.
 
 </div>
 
 <div class="callout">
 
 ### <span class="icon">trending_up</span> Maturity Levels
-From static replica to autonomous interoperability.
 
 </div>
 
 </div>
 
 <!-- NOTES
-**Digital Shadow - Let's Revisit This**
+In Module 1, we established the core framework: the difference between a digital model, a digital shadow, and a digital twin comes down to data flow. Now let's go deeper into the nuances that matter in practice.
+
+**Synchronous vs. Asynchronous**
 -->
 
 ---
@@ -138,12 +135,7 @@ From static replica to autonomous interoperability.
 
 **One-way automated data flow**
 
-Sensors send temperature, occupancy, energy data to a digital representation - but nothing comes back automatically.
-
-Most BMS dashboards today work this way:
-- A human reads the dashboard
-- A human decides what to change
-- A human adjusts the setpoint
+Sensors stream data to a digital representation – but nothing comes back automatically.
 
 </div>
 <div>
@@ -160,19 +152,6 @@ Most BMS dashboards today work this way:
 **Watching, but not acting.** Useful? Absolutely. A digital twin? Not yet.
 
 </div>
-
-<!-- NOTES
-We touched on digital shadows in Module 1, but it's worth spending another moment here because this is where a lot of confusion happens.
-
-A digital shadow is a digital representation that receives data from the physical world automatically-sensors sending temperature readings, occupancy counts, energy consumption-but it doesn't send anything back. It's watching, but it's not acting.
-
-Think about most building management systems today. They have dashboards showing you what's happening in the building. Temperatures, air quality, equipment status. But when something needs to change? A human looks at that dashboard and manually adjusts a setpoint, or sends someone to fix a problem.
-
-That's a digital shadow. And honestly? Digital shadows are really useful! They give you visibility you didn't have before. But they're not digital twins. Not yet.
-
-**So What's the Difference Between Synchronous and Asynchronous?**
--->
-
 ---
 
 <!-- SLIDE: M02_S06 -->
@@ -249,7 +228,11 @@ Level 5 is **automation**. The twin makes autonomous decisions-adjusting operati
 
 Level 6 is **interoperability**. This is the frontier. Multiple digital twins collaborate across system boundaries-a building twin sharing energy demand with a grid twin, a port twin coordinating with a supply chain twin. This enables system-of-systems optimization.
 
-Most digital twins in AEC today operate somewhere between Level 1 and Level 3. Full automation is still rare, and true interoperability across independent twins remains largely aspirational-but it's where the field is heading.
+Now, I want to flag something important here. Notice that bidirectional data flow-which is one of our five evaluation criteria for a digital twin-doesn't appear until Level 4. That means systems at Levels 1 through 3 are technically precursors: digital models or digital shadows, depending on whether they have one-way data flow. They're on the *journey* toward becoming a digital twin, but they haven't crossed the threshold yet.
+
+This is a useful distinction. The maturity levels describe the full spectrum from a static replica to an autonomous, interoperable system. The five criteria we'll discuss shortly establish where on that spectrum the label "digital twin" actually begins. Think of Levels 1-3 as the runway and Level 4 as takeoff.
+
+Most systems in AEC today operate somewhere between Level 1 and Level 3-which means most are not yet true digital twins by the DIN-synthesised criteria. Full automation is still rare, and true interoperability across independent twins remains largely aspirational-but it's where the field is heading.
 -->
 
 ---
@@ -262,7 +245,7 @@ Most digital twins in AEC today operate somewhere between Level 1 and Level 3. F
 <iframe src="../../resources/media/illustrations/connected-data/index.html" width="100%" height="340"></iframe>
 </div>
 
-The value isn't in any single data point - it's in knowing **temperature + occupancy + HVAC schedule + energy price + weather** and how they all relate.
+The value lives in **relationships** between data – not isolated points.
 
 <!-- NOTES
 **Why Relationships Matter**
@@ -270,6 +253,8 @@ The value isn't in any single data point - it's in knowing **temperature + occup
 Here's something important to understand: the value of a digital twin isn't in any single data point. It's not knowing the temperature. It's knowing the temperature AND the occupancy AND the HVAC schedule AND the energy price AND the weather forecast, and understanding how they all relate to each other.
 
 That's when a digital twin can do things that isolated systems can't. The relationships between data elements create the value-not the data points themselves.
+
+And those relationships are not only technical. They can include who is responsible, who can act, and what competence is required to make a decision.
 
 
 
@@ -297,36 +282,28 @@ Okay, so we've got the vocabulary. Now let's talk about how we actually evaluate
 <div class="callout">
 
 ### ISO/IEC 30173
-Global terminology and concepts for digital twins.
+Global terminology and concepts.
 
 </div>
 
 <div class="callout">
 
 ### DIN SPEC 91607
-Focused on **urban** digital twins - city-scale requirements.
+Urban digital twin requirements.
 
 </div>
 
 <div class="callout">
 
 ### DIN SPEC 91357
-Reference architecture for open urban platforms.
+Open urban platform architecture.
 
 </div>
-
-</div>
-
-<br>
-
-<div class="callout info">
-
-From these standards we synthesize **five evaluation criteria** - a practical checklist you can use to assess any "digital twin" claim.
 
 </div>
 
 <!-- NOTES
-This is where international standards come in. There are several relevant ones: ISO/IEC 30173 provides the global terminology and concepts, DIN SPEC 91607 focuses specifically on urban digital twins, and DIN SPEC 91357 provides a reference architecture for open urban platforms. 
+In Module 1, we introduced the ISO/IEC 30173 definition and the three-component model. Now let's put those to work. Several standards provide evaluation criteria: ISO/IEC 30173 for global terminology, DIN SPEC 91607 for urban digital twins, and DIN SPEC 91357 for reference architectures.
 
 Drawing on these standards, we can synthesize five evaluation criteria that help you assess whether something truly qualifies as a digital twin. These aren't taken verbatim from any single standard-they're a practical synthesis that captures the essential requirements across the standards landscape.
 -->
@@ -338,7 +315,7 @@ Drawing on these standards, we can synthesize five evaluation criteria that help
 ## The Five Evaluation Criteria
 
 <div class="illustration">
-<iframe src="../../resources/media/illustrations/din-criteria/index.html" width="100%" height="340"></iframe>
+<iframe src="../../resources/media/illustrations/din-criteria/index.html" width="100%" height="400"></iframe>
 </div>
 
 *"Is it really a digital twin?"* - Walk through these five checkboxes.
@@ -360,12 +337,7 @@ I'm going to walk through each one, and I want you to think about systems you've
 <div class="cols-2">
 <div>
 
-The digital representation must go **beyond static geometry** to include dynamic operational data.
-
-- Geometric model (BIM) - the starting point
-- System relationships - how things connect
-- Operational data - live readings & status
-- Simulation capacity - predict behavior
+Must go **beyond static geometry** to include dynamic operational data.
 
 </div>
 <div>
@@ -375,8 +347,6 @@ The digital representation must go **beyond static geometry** to include dynamic
 **BIM is necessary, not sufficient.**
 
 </div>
-
-A frozen-in-time model from the design phase doesn't qualify. The representation must be *alive* with operational context.
 
 </div>
 </div>
@@ -440,13 +410,9 @@ If there's no automated feedback path-if a human has to manually implement any c
 <div class="cols-2">
 <div>
 
-A defined, systematic, **automated** mechanism for data exchange. Must specify:
+A defined, systematic, **automated** mechanism for data exchange.
 
-- **What** data gets exchanged?
-- **How often?** (sync ≠ continuous)
-- **Conflict resolution** - what if physical and digital disagree?
-
-Asynchronous is fine - but must be deliberate and documented.
+Asynchronous is fine – but must be deliberate and documented.
 
 </div>
 <div>
@@ -488,7 +454,7 @@ The twin should span the **relevant lifecycle phases** of the physical asset.
 
 <div class="callout warning">
 
-**Buildings live 50–100 years.** A twin archived after construction isn't fulfilling the lifecycle promise - it's just a design artifact.
+Archived after construction ≠ lifecycle thinking. But covering *every* phase isn't required – what matters is **intentionality**: which phases are relevant, and how data transitions between them.
 
 </div>
 
@@ -496,6 +462,10 @@ The twin should span the **relevant lifecycle phases** of the physical asset.
 This one is particularly important for AEC. The digital twin should span the relevant lifecycle phases of the physical asset.
 
 Think about buildings. They're designed, constructed, operated, renovated, maybe repurposed, and eventually demolished-all over a span of 50, 80, maybe 100 years. A digital twin that only covers the design phase, then gets archived when construction is complete? That's not living up to the lifecycle promise.
+
+But let me be precise here: lifecycle perspective doesn't mean every twin must cover every phase. It means you've been intentional about which phases your twin serves, and how data transitions between them. An HVAC operations twin legitimately covers just the operational phase-that's its relevant scope. The archived BIM fails not because it only covers design, but because no lifecycle transition was planned. It was abandoned, not scoped.
+
+This matters especially when we get to federated twins. A federation could consist of phase-specific twins-a design twin, a construction twin, an operations twin-each covering only its relevant phase. Individually, each twin has lifecycle awareness because it defines how it hands off data to the next phase. Collectively, the federation covers the full lifecycle. So skipping a phase isn't grounds for disqualification, as long as you've deliberately scoped which phases are relevant and planned the transitions.
 
 **Fifth: Fit for Purpose**
 -->
@@ -608,7 +578,7 @@ Verdict? This qualifies as a digital twin for HVAC operations.
 
 Now you have a framework. When someone shows you their "digital twin," you can evaluate it systematically.
 
-And if you want to go further-to understand *how mature* a particular digital twin is-you can map it against the maturity levels we discussed earlier. A system might pass the five criteria at a basic level but only be at Level 2 or 3 in maturity. Passing the test is the starting line, not the finish.
+And if you want to go further-to understand *how mature* a particular digital twin is-you can map it against the maturity levels we discussed earlier. Remember, the five criteria establish the threshold-a system needs to reach at least Level 4, where bidirectional exchange begins, to qualify. But a Level 4 system is still far less capable than a Level 5 or 6 system. Passing the five criteria is the starting line, not the finish.
 
 
 
@@ -687,7 +657,7 @@ Zoom out a bit and you have an asset twin. This represents an entire building or
 
 Zoom out more and you get a system twin. This connects multiple assets together. Think about a university campus, a hospital network, a utility distribution system, a transportation corridor. These assets interact, and the system twin captures those interactions.
 
-At the largest scale, you have urban twins. These represent entire cities or districts, integrating buildings, infrastructure, mobility networks, energy grids, water systems. These are complex, multi-stakeholder endeavors.
+At the largest scale, you have urban twins. These represent entire cities or districts, integrating buildings, infrastructure, mobility networks, energy grids, water systems. These are complex, multi-stakeholder endeavors involving institutions, communities, and decision-makers.
 -->
 
 ---
@@ -701,11 +671,6 @@ At the largest scale, you have urban twins. These represent entire cities or dis
 
 As scale **increases**, detail **decreases**.
 
-- **Urban twin** → aggregates to KPIs
-- **System twin** → summarises building-level data
-- **Asset twin** → integrates component data
-- **Component twin** → full sensor-level detail
-
 Choose scale based on the problem, not the technology.
 
 </div>
@@ -713,13 +678,11 @@ Choose scale based on the problem, not the technology.
 
 <div class="highlight-box">
 
-**Practical guidance**
+One chiller? → **Component twin**
 
-Optimizing one chiller? → **Component twin**
+Campus energy? → **System twin**
 
-Campus-wide energy management? → **System twin** with aggregated building data
-
-City-level planning? → **Urban twin** with KPI feeds from buildings
+City planning? → **Urban twin**
 
 </div>
 
@@ -746,9 +709,7 @@ You need to choose the right scale for your problem. Trying to optimize a single
 <div class="callout">
 
 ### Instance Twin
-One specific asset - Building A, that particular pump.
-
-Deep detail, full operational picture of *one thing*.
+One specific asset – consists of deep detail, full operational picture.
 
 </div>
 
@@ -758,22 +719,11 @@ Deep detail, full operational picture of *one thing*.
 <div class="callout">
 
 ### Aggregate Twin
-Combined data from many instances for portfolio insights.
-
-- Compare 50 buildings
-- Identify outliers
-- Benchmark performance
-- Prioritise upgrades
+Combined data from many instances for portfolio-level insights.
 
 </div>
 
 </div>
-</div>
-
-<div class="callout info">
-
-**Aggregate twins** unlock strategic decisions individual twins can't support - fleet-level benchmarking, capital planning, standards compliance tracking.
-
 </div>
 
 <!-- NOTES
@@ -821,7 +771,6 @@ Federated twins exchange **specific** data:
 
 - Building twins → predicted energy demand → **Grid twin**
 - Grid twin → pricing signals → **Building twins**
-- Transport twin → occupancy predictions → **Building twins**
 
 </div>
 
@@ -830,9 +779,7 @@ Federated twins exchange **specific** data:
 
 <div class="callout info">
 
-**No monolithic city twin.**
-
-Real urban-scale digital twins are built by **federating** existing, domain-specific twins - not by creating one all-encompassing system.
+**No monolithic city twin.** Real urban-scale digital twins are built by **federating** domain-specific twins.
 
 </div>
 
@@ -846,7 +793,11 @@ But what if those twins could talk to each other? What if the building twins cou
 
 That's federation. Each organization keeps ownership and control of their twin, but they agree on protocols for exchanging relevant data. It's collaborative without being centralized.
 
-This is how urban-scale digital twins actually work in practice. No one builds a monolithic city twin from scratch. They federate existing twins.
+Now, here's a subtle but important point. Think about our evaluation criteria-especially bidirectional data flow. A building energy monitoring system that only streams sensor data outward is, by itself, a digital shadow. It has one-way data flow. But when that monitoring system is federated with a grid twin that sends pricing signals back, the *federation as a whole* has bidirectional flow: data goes out from the building to the grid, and actionable signals come back.
+
+So the criteria can apply at two levels. An individual member twin might be a digital shadow on its own, but the federated system it participates in can qualify as a digital twin-because the bidirectional loop closes across the federation boundary. This is the same logic we saw with lifecycle perspective: the federation can satisfy criteria that its individual members cannot, provided the members are designed to participate in that larger loop.
+
+This is how urban-scale digital twins actually work in practice. No one builds a monolithic city twin from scratch. They federate existing twins-some of which may individually be shadows or models-into a system that collectively meets the digital twin threshold.
 
 **Interconnected vs. Integrated**
 -->
@@ -863,10 +814,7 @@ This is how urban-scale digital twins actually work in practice. No one builds a
 <div class="callout">
 
 ### Interconnected
-- Exchange data via APIs & feeds
-- Keep separate data models
-- Easier to implement
-- Works with existing systems
+Operational independence via APIs & feeds.
 
 </div>
 
@@ -876,10 +824,7 @@ This is how urban-scale digital twins actually work in practice. No one builds a
 <div class="callout">
 
 ### Integrated
-- Share common data model / ontology
-- Same concepts, deeper analysis
-- Requires upfront harmonisation
-- Enables richer cross-domain insight
+Semantic alignment through shared ontologies.
 
 </div>
 
@@ -888,7 +833,7 @@ This is how urban-scale digital twins actually work in practice. No one builds a
 
 <div class="callout info">
 
-**In practice,** most deployments mix both - tight integration where it matters most, interconnection elsewhere.
+**In practice,** most deployments mix both.
 
 </div>
 
@@ -955,21 +900,21 @@ I'm going to walk you through four phases: creation, operation, evolution, and r
 <div class="callout">
 
 ### <span class="icon">architecture</span> Design
-BIM foundation - geometry, spatial relationships, equipment specs.
+BIM foundation.
 
 </div>
 
 <div class="callout">
 
 ### <span class="icon">construction</span> Construction
-As-built capture, sensor installation, BAS connections.
+As-built + sensors.
 
 </div>
 
 <div class="callout">
 
 ### <span class="icon">play_circle</span> Commissioning
-Operational data, baselines, FM integration - **the twin comes alive**.
+**The twin comes alive.**
 
 </div>
 
@@ -994,25 +939,16 @@ Then there's commissioning-this is when the twin comes alive. You initialize it 
 <div class="cols-2">
 <div>
 
-Decisions made during creation affect **long-term value**:
+Early decisions shape **long-term value**:
 
-<div class="stagger">
-
-- **Data scope** - What do we capture?
-- **Resolution** - How granular?
-- **Maturity target** - What level do we aim for?
-- **Platform choice** - Which standards and tools?
-
-</div>
+Data scope · Resolution · Maturity target · Platform choice
 
 </div>
 <div>
 
 <div class="callout warning">
 
-**Retrofitting is expensive**
-
-Adding sensors, changing platforms, or raising maturity levels *after* deployment costs 3–5× more than getting it right up front.
+**Retrofitting costs 3–5× more** than getting it right up front.
 
 </div>
 
@@ -1126,22 +1062,14 @@ The use cases during operation are where you see the return on investment:
 
 **Where many digital twins fail.**
 
-Physical assets change:
-- Floor reconfigurations
-- Equipment replacement
-- Use-case shifts (office → residential)
-- New technologies added
-
-If the twin doesn't update, it **drifts from reality** - and people stop trusting it.
+Physical assets change. If the twin doesn’t update, it drifts from reality.
 
 </div>
 <div>
 
 <div class="callout warning">
 
-*"I've seen this happen many times."*
-
-A team builds a beautiful twin during construction. Two years later the building has been renovated, systems replaced - and the twin hasn't been updated. It's basically **fiction**.
+A twin that hasn’t kept up with renovations is **fiction**.
 
 </div>
 
@@ -1162,35 +1090,31 @@ And when the physical asset changes, the digital twin needs to change too. If it
 
 ## Planning for Evolution
 
-These aren't afterthoughts - they need to be part of the plan **from day one**.
+These aren't afterthoughts – they need to be part of the plan **from day one**.
 
 <div class="cols-2x2">
 
 <div class="callout">
 
-### <span class="icon">person</span> Responsibility
-Who is accountable for updates?
+### <span class="icon">person</span> Ownership
 
 </div>
 
 <div class="callout">
 
-### <span class="icon">flag</span> Triggers
-Renovation? Equipment swap? Time interval?
+### <span class="icon">flag</span> Update Triggers
 
 </div>
 
 <div class="callout">
 
 ### <span class="icon">verified</span> Validation
-How do you confirm updates are correct?
 
 </div>
 
 <div class="callout">
 
 ### <span class="icon">history</span> Version History
-Track what changed and when.
 
 </div>
 
@@ -1216,28 +1140,28 @@ These aren't afterthoughts. They need to be part of the plan from day one.
 
 ## Phase 4: Retirement & Archival
 
-When the physical asset reaches end of life, three paths emerge:
+When the physical asset reaches end of life:
 
 <div class="cols-3">
 
 <div class="callout">
 
 ### <span class="icon">archive</span> Archive
-Preserve for historical reference, liability records, and learning from past projects.
+Preserve for reference and liability.
 
 </div>
 
 <div class="callout">
 
 ### <span class="icon">autorenew</span> Transform
-Repurpose data for whatever replaces the asset - carry forward valuable knowledge.
+Repurpose data for the replacement asset.
 
 </div>
 
 <div class="callout">
 
 ### <span class="icon">delete</span> Dispose
-Securely delete the twin and all associated data when no longer needed.
+Securely delete when no longer needed.
 
 </div>
 
@@ -1260,21 +1184,21 @@ You have a few options. You could archive it-preserve the twin for historical re
 <div class="callout">
 
 ### <span class="icon">gavel</span> Legal
-Construction liability records may be required for **years post-demolition**.
+Liability records may be required for years.
 
 </div>
 
 <div class="callout">
 
 ### <span class="icon">recycling</span> Environmental
-Demolition data supports material recovery and waste management reporting.
+Material recovery and waste reporting.
 
 </div>
 
 <div class="callout">
 
 ### <span class="icon">lightbulb</span> Learning
-Historical data from one project **improves future designs** - a portfolio-wide feedback loop.
+Historical data **improves future designs**.
 
 </div>
 
@@ -1300,21 +1224,21 @@ In AEC, these decisions have real implications:
 <div class="callout warning">
 
 ### Long Asset Life
-Buildings last 100 years. The original platform **will** be obsolete. How do you migrate across technology generations?
+100 years → platform **will** be obsolete.
 
 </div>
 
 <div class="callout warning">
 
 ### Ownership Changes
-Buildings are bought and sold. Does the twin transfer? Is the new owner required to maintain it?
+Does the twin transfer with the building?
 
 </div>
 
 <div class="callout warning">
 
 ### Phase Stakeholders
-Designers → Facility managers → Owners. Who controls the twin at each stage?
+Designers → FM → Owners – who controls the twin?
 
 </div>
 
@@ -1327,7 +1251,7 @@ First, our assets live a long time. A building might last 100 years. The origina
 
 Second, buildings change hands. They get bought and sold. When a building is sold, does the digital twin transfer? Is the new owner required to maintain it? What if they don't want it?
 
-Third, different stakeholders control different phases. Designers lead during creation. Facility managers take over during operation. Owners make strategic decisions throughout. Who actually controls the digital twin at each stage?
+Third, different stakeholders control different phases. Designers lead during creation. Facility managers take over during operation. Owners make strategic decisions throughout. Who actually controls the digital twin at each stage, and what competencies are needed as control changes?
 -->
 
 ---
@@ -1336,32 +1260,10 @@ Third, different stakeholders control different phases. Designers lead during cr
 
 ## Lifecycle Governance
 
-<div class="cols-2">
-<div>
-
-Questions needing **clear answers** early:
-
-<div class="stagger">
-
-- Who **owns** the data throughout the lifecycle?
-- Who is **responsible** for maintenance?
-- How are **ownership transfers** handled?
-- What are the **archival requirements**?
-
-</div>
-
-</div>
-<div>
-
 <div class="callout warning">
 
-**Without answers, twins become orphaned.**
+**Without clear answers, twins become orphaned.**
 
-Nobody maintains them. Nobody trusts them. They quietly become expensive shelf-ware.
-
-</div>
-
-</div>
 </div>
 
 <!-- NOTES
@@ -1369,6 +1271,7 @@ These aren't just technical questions-they're governance questions. And successf
 - Who owns the data throughout the lifecycle?
 - Who is responsible for maintenance?
 - How are transfers handled?
+- Who has decision rights and competence to intervene?
 - What are the archival requirements?
 
 If you don't address these questions early, you'll end up with orphaned digital twins that nobody maintains.
@@ -1394,44 +1297,14 @@ Alright, let's bring it all together. We've covered a lot of ground in this modu
 
 ## Terminology Takeaways
 
-<div class="cols-2x2">
-
-<div class="callout">
-
-### Digital Shadow
-One-way data flow - watching, not acting. Most BMS dashboards today.
-
-</div>
-
-<div class="callout">
-
-### Sync vs. Async
-Continuous or periodic - neither inherently better. Match to the use case.
-
-</div>
-
-<div class="callout">
-
-### Temporal Resolution
-Data granularity over time. Higher = more insight, more cost.
-
-</div>
-
-<div class="callout">
-
-### Maturity Levels
-Replication → Connection → Synchronisation → Interaction → Automation → Interoperability.
-
-</div>
-
-</div>
-
-These are the words for specifications, vendor evaluation, and stakeholder communication.
+**Shadow** (one-way) · **Sync/Async** (timing) · **Resolution** (granularity) · **Maturity** (Replication → Interoperability)
 
 <!-- NOTES
 **On terminology:** You now have the vocabulary to speak precisely about digital twins. You understand the difference between synchronous and asynchronous data exchange. You know what temporal resolution means and why it matters. You can explain maturity levels from basic replication all the way up to interoperability across connected twins.
 
 This isn't just academic knowledge. These are the words you'll use when you're writing specifications, when you're evaluating vendor proposals, when you're explaining to a project stakeholder why something does or doesn't qualify as a digital twin.
+
+They're also the words you'll use to define socio-technical scope: which relationships are between assets, and which are between people, roles, competencies, and decisions.
 -->
 
 ---
@@ -1441,7 +1314,7 @@ This isn't just academic knowledge. These are the words you'll use when you're w
 ## Your Evaluation Framework
 
 <div class="illustration">
-<iframe src="../../resources/media/illustrations/din-criteria/index.html" width="100%" height="300"></iframe>
+<iframe src="../../resources/media/illustrations/din-criteria/index.html" width="100%" height="360"></iframe>
 </div>
 
 Next time someone shows you a "digital twin," **systematically walk through these five criteria**.
@@ -1469,15 +1342,12 @@ These criteria help you cut through the marketing.
 ### By Scale
 Component → Asset → System → Urban
 
-Detail decreases as scope grows.
-
 </div>
 
 <div class="callout">
 
 ### By Scope
-**Instance** - one asset, deep detail.
-**Aggregate** - portfolio insights.
+Instance vs. Aggregate
 
 </div>
 
@@ -1486,15 +1356,7 @@ Detail decreases as scope grows.
 ### By Connection
 Federated · Interconnected · Integrated
 
-Mix and match in practice.
-
 </div>
-
-</div>
-
-<div class="callout info">
-
-**Right type = right problem.** Don't over-engineer. Start with what your use case demands.
 
 </div>
 
@@ -1533,36 +1395,28 @@ Many digital twins fail not because they were built badly, but because nobody pl
 <div class="callout">
 
 ### <span class="icon">sensors</span> IoT & Data Collection
-Sensors, protocols, edge computing.
 
 </div>
 
 <div class="callout">
 
 ### <span class="icon">cloud</span> Platforms
-Azure Digital Twins, GIS, open-source stacks.
 
 </div>
 
 <div class="callout">
 
 ### <span class="icon">view_in_ar</span> Visualisation
-3D engines, dashboards, mixed reality.
 
 </div>
 
 <div class="callout">
 
 ### <span class="icon">integration_instructions</span> Integration
-APIs, ontologies, data pipelines.
 
 </div>
 
 </div>
-
-<br>
-
-Module 2's vocabulary will help you **ask the right questions** about these technologies.
 
 <!-- NOTES
 **Looking ahead to Module 3**

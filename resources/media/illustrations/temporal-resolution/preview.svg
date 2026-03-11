@@ -9,7 +9,7 @@
   <rect width="820" height="380" rx="14" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2"/>
 
   <!-- Title -->
-  <text x="410" y="36" text-anchor="middle" font-size="15" font-weight="700" fill="#1e293b">Temporal Resolution — Data Granularity</text>
+  <text x="410" y="36" text-anchor="middle" font-size="15" font-weight="700" fill="#1e293b">Temporal Resolution – Data Granularity</text>
 
   <!-- Card 1: Per-Second (High) -->
   <rect x="30" y="60" width="240" height="290" rx="14" fill="#ffffff" stroke="#059669" stroke-width="2"/>

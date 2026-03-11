@@ -9,7 +9,7 @@
   <rect width="820" height="380" rx="14" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2"/>
 
   <!-- Title -->
-  <text x="410" y="36" text-anchor="middle" font-size="15" font-weight="700" fill="#1e293b">DIN Evaluation Criteria — Five-Point Checklist</text>
+  <text x="410" y="36" text-anchor="middle" font-size="15" font-weight="700" fill="#1e293b">DIN Evaluation Criteria – Five-Point Checklist</text>
 
   <!-- Vertical connector bar -->
   <rect x="68" y="60" width="2" height="290" rx="1" fill="#1d4ed8"/>

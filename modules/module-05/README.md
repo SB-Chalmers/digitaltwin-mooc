@@ -36,7 +36,7 @@ By the end of this module, you will be able to:
    - Start from processes, not from data
    - Identifying entities and relationships from use cases
    - Describing and documenting your ontology
-   - Building incrementally — start small, extend later
+   - Building incrementally – start small, extend later
    - Worked example: energy optimisation ontology for an office building
 
 4. **Data Integration Principles (6 min)**
@@ -47,7 +47,7 @@ By the end of this module, you will be able to:
    - Dealing with missing or inconsistent data
 
 5. **Creativity in Digital Twin Design (5 min)**
-   - Thinking beyond the asset — processes, services, occupants
+   - Thinking beyond the asset – processes, services, occupants
    - Process-oriented vs. asset-oriented modelling
    - Innovation opportunities: combining domains that haven't been connected before
    - Examples of creative ontology design in practice
@@ -102,7 +102,7 @@ By the end of this module, you will be able to:
 - **BOT (Building Topology Ontology)**: A W3C ontology describing spatial building structure
 - **SSN/SOSA**: W3C ontologies for sensors, observations, and actuators
 - **Entity-Relationship Diagram (ERD)**: A visual representation of entities and their relationships
-- **ETL**: Extract, Transform, Load — a data integration pattern
+- **ETL**: Extract, Transform, Load – a data integration pattern
 - **Linked Data**: A method of publishing structured data so it can be interlinked across systems
 - **SPARQL**: A query language for querying data stored in RDF/ontology format
 - **Data Provenance**: Tracking where data came from, how it was transformed, and when
@@ -113,11 +113,11 @@ By the end of this module, you will be able to:
 All materials are provided within this module through the course platform.
 
 ### Additional Resources
-- [Brick Schema](https://brickschema.org/) — open-source smart building ontology
-- [RealEstateCore](https://doc.realestatecore.io/) — smart building ontology for Azure Digital Twins
-- [W3C Building Topology Ontology (BOT)](https://w3c-lbd-cg.github.io/bot/) — spatial building structure
-- [W3C SSN/SOSA](https://www.w3.org/TR/vocab-ssn/) — sensor and observation ontology
-- [Protégé](https://protege.stanford.edu/) — open-source ontology editor (optional)
+- [Brick Schema](https://brickschema.org/) – open-source smart building ontology
+- [RealEstateCore](https://doc.realestatecore.io/) – smart building ontology for Azure Digital Twins
+- [W3C Building Topology Ontology (BOT)](https://w3c-lbd-cg.github.io/bot/) – spatial building structure
+- [W3C SSN/SOSA](https://www.w3.org/TR/vocab-ssn/) – sensor and observation ontology
+- [Protégé](https://protege.stanford.edu/) – open-source ontology editor (optional)
 
 ### Tools and Software
 - Any diagramming tool for ERDs (draw.io, Lucidchart, Miro, or pen and paper)
@@ -127,7 +127,7 @@ All materials are provided within this module through the course platform.
 
 ```
 module-05/
-├── README.md              # This file — module overview
+├── README.md              # This file – module overview
 ├── script.md              # Video narration script
 ├── slides/                # Presentation slides
 │   ├── README.md          # Slide reference and descriptions
@@ -167,12 +167,12 @@ module-05/
 ## Instructor Notes
 
 *For course developers and instructors:*
-- Ground every concept in AEC examples — avoid abstract semantic web theory
+- Ground every concept in AEC examples – avoid abstract semantic web theory
 - Emphasise the pragmatic: "start from processes, not from data models"
 - Use the worked example (energy optimisation) as a through-line for Sections 2–4
 - Connect to Steve Brown's perspective: "It's always about relationships of concepts and logical processes"
 - Prepare students for Capstone 1 by walking through the ERD requirements during Section 3
-- Ontology design is inherently creative — encourage experimentation over perfection
+- Ontology design is inherently creative – encourage experimentation over perfection
 
 ---
 

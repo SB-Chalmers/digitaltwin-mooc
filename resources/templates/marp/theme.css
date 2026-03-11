@@ -1,5 +1,5 @@
 /**
- * Digital Twin MOOC — Marp Theme
+ * Digital Twin MOOC - Marp Theme
  *
  * Single source of truth for all slide styling.
  * Referenced via frontmatter:  theme: digitaltwin
@@ -19,7 +19,7 @@
 /* Theme font */
 @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;600;700&display=swap');
 
-/* Material Symbols — clean vector icons (replaces emoji) */
+/* Material Symbols - clean vector icons (replaces emoji) */
 @import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0');
 
 /* ============================================
@@ -448,11 +448,11 @@ section.end footer {
   height: auto;
 }
 
-/* Source reference - small text bottom-right inside illustration */
+/* Source reference - small text bottom-left inside illustration */
 .source {
   position: absolute;
   bottom: 0.8rem;
-  right: 1.5rem;
+  left: 1.5rem;
   font-size: 0.55em;
   color: var(--color-text-light);
   font-style: italic;
@@ -551,7 +551,7 @@ section.end footer {
   color: var(--color-primary);
 }
 
-/* Icon in headings — slightly larger, aligned */
+/* Icon in headings - slightly larger, aligned */
 h3 > .icon:first-child {
   font-size: 1.1em;
   margin-right: 0.3em;

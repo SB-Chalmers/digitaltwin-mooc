@@ -79,20 +79,20 @@
 - Relevance: Practical ontology specification language used in production deployments
 - Link: [DTDL v3 spec](https://azure.github.io/opendigitaltwins-dtdl/DTDL/v3/DTDL.v3.html)
 
-**"Adopting an Industry Ontology" — Azure Digital Twins**  
+**"Adopting an Industry Ontology" – Azure Digital Twins**  
 *Microsoft Learn*
 - How to adopt, convert, and extend standard ontologies for Azure Digital Twins
 - Focus: Adopting open ontologies (RealEstateCore, Energy Grid) with DTDL
 - Browse: ~10 minutes
 - Link: [learn.microsoft.com/en-us/azure/digital-twins/concepts-ontologies-adopt](https://learn.microsoft.com/en-us/azure/digital-twins/concepts-ontologies-adopt)
 
-**"Open Digital Twins — Building" (GitHub)**  
+**"Open Digital Twins – Building" (GitHub)**  
 *Microsoft / RealEstateCore*
 - Open-source DTDL ontology for smart buildings, extending RealEstateCore
 - Focus: Spaces, assets, capabilities, sensors in DTDL format
 - Link: [github.com/Azure/opendigitaltwins-building](https://github.com/Azure/opendigitaltwins-building)
 
-**"Open Digital Twins — Energy Grid" (GitHub)**  
+**"Open Digital Twins – Energy Grid" (GitHub)**  
 *Microsoft*
 - Open-source DTDL ontology for energy networks based on IEC CIM
 - Focus: Substations, feeders, switches, DER, metering
@@ -124,13 +124,13 @@
 | **Class** | A category of things in an ontology (e.g., Room, Sensor, AirHandlingUnit) |
 | **Property** | An attribute of, or relationship between, ontology classes (e.g., hasArea, locatedIn, serves) |
 | **Constraint** | A rule about valid relationships (e.g., every Sensor must be locatedIn exactly one Room) |
-| **Brick Schema** | Open-source ontology for building operations — equipment, sensors, zones, and relationships |
+| **Brick Schema** | Open-source ontology for building operations – equipment, sensors, zones, and relationships |
 | **RealEstateCore** | Smart-building ontology for commercial real estate, aligned with Azure Digital Twins / DTDL |
-| **BOT** | W3C Building Topology Ontology — minimal spatial structure (Building → Storey → Space) |
+| **BOT** | W3C Building Topology Ontology – minimal spatial structure (Building → Storey → Space) |
 | **SSN/SOSA** | W3C ontologies for sensor descriptions, observations, sampling, and actuation |
-| **DTDL** | Digital Twins Definition Language — Microsoft's JSON-LD modelling language for Azure Digital Twins (interfaces, properties, telemetry, relationships) |
-| **ERD** | Entity-Relationship Diagram — visual representation of ontology classes and their relationships |
-| **ETL** | Extract-Transform-Load — pipeline for integrating data from source systems to ontology-based stores |
+| **DTDL** | Digital Twins Definition Language – Microsoft's JSON-LD modelling language for Azure Digital Twins (interfaces, properties, telemetry, relationships) |
+| **ERD** | Entity-Relationship Diagram – visual representation of ontology classes and their relationships |
+| **ETL** | Extract-Transform-Load – pipeline for integrating data from source systems to ontology-based stores |
 | **Mapping** | A rule that connects a field in a source system to a property of a class in an ontology |
 | **Linked Data** | A method of publishing structured data using RDF, URIs, and standard vocabularies for interoperability |
 | **SPARQL** | Query language for RDF data, analogous to SQL for relational databases |
@@ -173,7 +173,7 @@
 ### Concept Connections
 
 - **Module 1 → Module 5**: The data silo problem from Module 1 is directly addressed by ontology-mediated integration.
-- **Module 2 → Module 5**: The maturity levels (Klar et al.) require increasing data integration sophistication — ontologies enable Levels 4–6.
+- **Module 2 → Module 5**: The maturity levels (Klar et al.) require increasing data integration sophistication – ontologies enable Levels 4–6.
 - **Module 3 → Module 5**: The technology stack (sensors, IoT, cloud) provides the data; ontologies provide the structure.
 - **Module 4 → Module 5**: Multi-scale spatial data maps to BOT's Building → Storey → Space hierarchy.
 - **Module 5 → Capstone 1**: The ontology design process and ERD methodology prepare you directly for the capstone.
@@ -182,12 +182,12 @@
 
 Before starting your capstone:
 
-1. **Pick a system** — What physical system interests you? Building, campus, bridge, construction site?
-2. **Define use cases** — What should the twin do? What decisions does it support?
-3. **List concepts** — What classes emerge from your use cases?
-4. **Sketch relationships** — How do concepts connect? Draw an ERD.
-5. **Identify data sources** — For each concept, where does the data come from?
-6. **Check existing ontologies** — Can you reuse Brick, BOT, DTDL-based ontologies, or other standards?
+1. **Pick a system** – What physical system interests you? Building, campus, bridge, construction site?
+2. **Define use cases** – What should the twin do? What decisions does it support?
+3. **List concepts** – What classes emerge from your use cases?
+4. **Sketch relationships** – How do concepts connect? Draw an ERD.
+5. **Identify data sources** – For each concept, where does the data come from?
+6. **Check existing ontologies** – Can you reuse Brick, BOT, DTDL-based ontologies, or other standards?
 
 ## Video Resources
 
@@ -214,11 +214,11 @@ Before starting your capstone:
 
 Before your capstone, practice by sketching an ontology for a familiar system:
 
-1. **Pick a space you know well** — your apartment, your office, your lab
-2. **Define two use cases** — e.g., "monitor energy by room" and "detect when windows are left open"
-3. **Derive concepts** — What classes and relationships do the use cases require?
-4. **Draw the ERD** — Boxes for classes, lines for relationships, annotations for properties
-5. **Identify one existing ontology element you could reuse** — e.g., `bot:Space` from BOT
+1. **Pick a space you know well** – your apartment, your office, your lab
+2. **Define two use cases** – e.g., "monitor energy by room" and "detect when windows are left open"
+3. **Derive concepts** – What classes and relationships do the use cases require?
+4. **Draw the ERD** – Boxes for classes, lines for relationships, annotations for properties
+5. **Identify one existing ontology element you could reuse** – e.g., `bot:Space` from BOT
 
 *This exercise is ungraded but strongly recommended as preparation for Capstone Project 1.*
 

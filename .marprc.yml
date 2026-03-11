@@ -1,4 +1,4 @@
-# Marp CLI configuration — shared across all builds
+# Marp CLI configuration – shared across all builds
 # Docs: https://github.com/marp-team/marp-cli#configuration-file
 
 html: true

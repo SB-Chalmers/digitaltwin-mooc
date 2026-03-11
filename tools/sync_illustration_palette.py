@@ -84,7 +84,7 @@ def all_hex_values(palette: dict) -> dict[str, str]:
 def build_replacement_map(desired: dict, applied: dict | None) -> dict[str, str]:
     """Return {old_hex: new_hex} for values that changed.
 
-    On first run (applied is None), return an empty map — nothing to replace.
+    On first run (applied is None), return an empty map – nothing to replace.
     """
     if applied is None:
         return {}
@@ -144,7 +144,7 @@ def audit(palette: dict, verbose: bool = True) -> list[dict]:
         if verbose:
             status = "✓" if not non_palette else "△"
             print(f"  {status} {name:<43} {len(palette_hits):<14} "
-                  f"{', '.join(sorted(non_palette)) if non_palette else '—'}")
+                  f"{', '.join(sorted(non_palette)) if non_palette else '–'}")
 
         for h in non_palette:
             issues.append({"file": name, "hex": h})
@@ -172,7 +172,7 @@ def sync(palette: dict, dry_run: bool = False) -> int:
     font_rp = build_font_replacement(palette, applied)
 
     if applied is None:
-        # First run — just snapshot current state
+        # First run – just snapshot current state
         if not dry_run:
             save_applied(palette)
         print("  ℹ  First run: created .palette-applied.json snapshot.")
@@ -181,7 +181,7 @@ def sync(palette: dict, dry_run: bool = False) -> int:
         return 0
 
     if not rmap and not font_rp:
-        print("  ✓  Palette is already in sync — nothing to do.\n")
+        print("  ✓  Palette is already in sync – nothing to do.\n")
         return 0
 
     if rmap:

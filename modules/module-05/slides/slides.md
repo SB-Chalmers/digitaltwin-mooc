@@ -16,7 +16,7 @@ footer: ''
 
 # Data, Ontologies, & Integration
 
-## Structuring what you know — from vocabulary to value
+## Structuring what you know – from vocabulary to value
 
 <div class="course-info">Digital Twin MOOC | Sanjay Somanath</div>
 
@@ -28,7 +28,7 @@ footer: ''
 <!-- NOTES
 Now we get to the part that separates a genuinely useful digital twin from an expensive data dashboard: **how you structure what you know.**
 
-Because here's the thing — having sensors and platforms and spatial data is necessary, but it's not sufficient. If your data sits in disconnected tables and proprietary formats, you end up with the same silo problem we talked about in Module 1. You've just moved the silos to the cloud.
+Because here's the thing – having sensors and platforms and spatial data is necessary, but it's not sufficient. If your data sits in disconnected tables and proprietary formats, you end up with the same silo problem we talked about in Module 1. You've just moved the silos to the cloud.
 -->
 
 ---
@@ -38,16 +38,18 @@ Because here's the thing — having sensors and platforms and spatial data is ne
 
 # What We'll Cover
 
-- **Ontologies** — What they are, and why digital twins need them
-- **Designing an ontology** — Start from processes, not from data tables
-- **Key standards** — Brick, RealEstateCore, BOT, SSN/SOSA & DTDL
-- **Data integration** — ETL, mappings, quality, batch vs. streaming
-- **Creative modelling** — Process-centric and service-oriented approaches
+- **Ontologies** – Why digital twins need them
+- **Designing an ontology** – Start from processes, not data tables
+- **Key standards** – Brick, RealEstateCore, BOT, SSN/SOSA
+- **Data integration** – ETL, mappings, quality
+- **Creative modelling** – Process-centric and service-oriented approaches
 
 <!-- NOTES
-This module is about **ontologies** — formal structures that describe the concepts in your domain and the relationships between them. By the end, you'll understand what ontology-driven digital twins are, how to design one yourself, and how to connect real data sources to it.
+This module is about **ontologies** – formal structures that describe the concepts in your domain and the relationships between them. By the end, you'll understand what ontology-driven digital twins are, how to design one yourself, and how to connect real data sources to it.
 
-This also sets up **Capstone Project 1**, which we'll release at the end of this week. You'll design an ontology for an AEC digital twin — so pay close attention to the worked example.
+We'll also make the social layer explicit: a robust twin models not only assets and sensors, but also actors, roles, competences, and decision rights.
+
+This also sets up **Capstone Project 1**, which we'll release at the end of this week. You'll design an ontology for an AEC digital twin – so pay close attention to the worked example.
 
 Let's start with a question: what goes wrong when you don't have an ontology?
 -->
@@ -90,6 +92,7 @@ Temperature in **°C** / Volume in **AADT**
 ### <span class="icon">person</span> Stakeholder
 *"The big air handler on the 3rd floor"*
 *"The crossing by the park"*
+Role + competence needed for action
 
 </div>
 
@@ -97,7 +100,7 @@ Temperature in **°C** / Volume in **AADT**
 
 <div class="callout warning">
 
-**Same asset. Multiple names and formats.** This happens in buildings, on campuses, and across city systems. Without shared vocabulary, every integration is a custom translation.
+**Same asset. Multiple names. No shared vocabulary** – every integration becomes a custom translation.
 
 </div>
 
@@ -105,6 +108,8 @@ Temperature in **°C** / Volume in **AADT**
 Imagine you're integrating a building management system with an energy analytics platform. The BMS calls things "AHU-3A" and stores temperature in Fahrenheit. The analytics platform expects "Air Handling Unit 3" and Celsius. A facility manager asks for "the big air handler on the third floor."
 
 Same thing. Three different names. Three different representations.
+
+And often, a fourth mismatch: different assumptions about who is allowed to act and what competence is required.
 -->
 
 ---
@@ -116,14 +121,6 @@ Same thing. Three different names. Three different representations.
 <div class="cols-2">
 <div>
 
-Every pair of systems needs a **custom adapter**:
-
-- BMS → Analytics
-- Analytics → Visualisation
-- BMS → Energy model
-- IoT platform → BMS
-- …and so on
-
 Add one system → add **n** new adapters.
 
 </div>
@@ -133,7 +130,7 @@ Add one system → add **n** new adapters.
 
 ### <span class="icon">warning</span> Spaghetti Integration
 
-Scales **quadratically**. After a few years: a tangle of custom connectors nobody understands and nobody wants to touch.
+Scales **quadratically**.
 
 </div>
 
@@ -143,7 +140,7 @@ Scales **quadratically**. After a few years: a tangle of custom connectors nobod
 <!-- NOTES
 The traditional approach is point-to-point integration. You write custom code to translate between every pair of systems. BMS to analytics: one adapter. Analytics to visualisation: another adapter. BMS to the energy model: yet another.
 
-This works. Until it doesn't. Add a new system and you need new adapters for every existing system. Change the BMS and every adapter that touches it breaks. After a few years you end up with what developers call "spaghetti integration" — a tangle of custom connectors that nobody fully understands and nobody wants to touch.
+This works. Until it doesn't. Add a new system and you need new adapters for every existing system. Change the BMS and every adapter that touches it breaks. After a few years you end up with what developers call "spaghetti integration" – a tangle of custom connectors that nobody fully understands and nobody wants to touch.
 -->
 
 ---
@@ -159,11 +156,11 @@ This works. Until it doesn't. Add a new system and you need new adapters for eve
 Point-to-point: $O(n^2)$ adapters. Ontology-mediated: $O(n)$ mappings.
 
 <!-- NOTES
-An ontology solves this differently. Instead of translating between every pair of systems, you define a shared vocabulary — a common set of concepts and relationships — and you map each system to that vocabulary once.
+An ontology solves this differently. Instead of translating between every pair of systems, you define a shared vocabulary – a common set of concepts and relationships – and you map each system to that vocabulary once.
 
 The BMS maps "AHU-3A" to the ontology concept "AirHandlingUnit." The analytics platform does the same. Now any system that speaks the ontology can find the air handling unit without knowing how any other system refers to it.
 
-This is the fundamental difference. Point-to-point scales quadratically — every new system multiplies the integration burden. Ontology-mediated integration scales linearly — each new system just needs one mapping.
+This is the fundamental difference. Point-to-point scales quadratically – every new system multiplies the integration burden. Ontology-mediated integration scales linearly – each new system just needs one mapping.
 -->
 
 ---
@@ -181,8 +178,6 @@ An ontology defines three things:
 ### <span class="icon">category</span> Classes
 Categories of things.
 
-`Room`, `Sensor`, `HVACZone`, `Building`, `Occupant`
-
 </div>
 
 <div class="callout">
@@ -190,16 +185,12 @@ Categories of things.
 ### <span class="icon">link</span> Properties
 Attributes and relationships.
 
-`hasArea`, `measures`, `contains`, `locatedIn`
-
 </div>
 
 <div class="callout">
 
 ### <span class="icon">rule</span> Constraints
-Rules about what's valid.
-
-Every `Sensor` must be `locatedIn` exactly one `Room`.
+Rules about what’s valid.
 
 </div>
 
@@ -212,11 +203,11 @@ So what actually is an ontology? Let's be concrete.
 
 An ontology defines three things:
 
-**Classes** — categories of things. Room, Sensor, HVACZone, Building, Occupant.
+**Classes** – categories of things. Room, Sensor, HVACZone, Building, Occupant, Role, Competence.
 
-**Properties** — attributes and relationships. A Room *hasArea*, a Sensor *measures* a quantity, an HVACZone *contains* Rooms.
+**Properties** – attributes and relationships. A Room *hasArea*, a Sensor *measures* a quantity, an HVACZone *contains* Rooms, a Decision *requiresCompetence*.
 
-**Constraints** — rules about what's valid. Every Sensor must be *locatedIn* exactly one Room. Every HVACZone must *servedBy* at least one AirHandlingUnit.
+**Constraints** – rules about what's valid. Every Sensor must be *locatedIn* exactly one Room. Every HVACZone must *servedBy* at least one AirHandlingUnit.
 
 That's it. Classes, properties, constraints. It's essentially a formalised data dictionary with rules.
 -->
@@ -232,53 +223,47 @@ That's it. Classes, properties, constraints. It's essentially a formalised data 
 <div class="callout">
 
 ### <span class="icon">apartment</span> Brick Schema
-Buildings, subsystems, points (sensors, setpoints, commands). Built for **operations** — energy, faults, comfort.
+Buildings, subsystems, points. Built for **operations**.
 
 </div>
 
 <div class="callout">
 
 ### <span class="icon">domain</span> RealEstateCore (REC)
-Spaces, assets, sensors. Azure DT / DTDL aligned. **Commercial real estate** focus.
+Azure DT / DTDL aligned. **Commercial real estate**.
 
 </div>
 
 <div class="callout">
 
 ### <span class="icon">layers</span> BOT (W3C)
-Building Topology: `Building → Storey → Space`. Minimal & extensible — designed to **compose** with others.
+`Building → Storey → Space`. Minimal & **composable**.
 
 </div>
 
 <div class="callout">
 
 ### <span class="icon">sensors</span> SSN / SOSA (W3C)
-Sensors, observations, actuation. **Domain-independent** — works at any scale.
+Sensors, observations, actuation. **Domain-independent**.
 
 </div>
-
-</div>
-
-<div class="callout info">
-
-**DTDL** (Digital Twins Definition Language) — Microsoft's JSON-LD modelling language for Azure Digital Twins. REC, open energy-grid, and open building ontologies are all authored in DTDL. Think of it as the **format**, not the vocabulary.
 
 </div>
 
 <!-- NOTES
 Now, you don't have to invent this from scratch. Several well-established ontologies exist for AEC and buildings.
 
-**Brick Schema** is an open-source ontology for describing buildings, their subsystems, and the points — sensors, setpoints, commands — that connect them. It was developed specifically for building operations: energy management, fault detection, occupant comfort.
+**Brick Schema** is an open-source ontology for describing buildings, their subsystems, and the points – sensors, setpoints, commands – that connect them. It was developed specifically for building operations: energy management, fault detection, occupant comfort.
 
-**RealEstateCore** is a smart-building ontology used with Azure Digital Twins. It covers spaces, assets, sensors, and business capabilities. It's designed for the commercial real estate sector and is authored in DTDL — the Digital Twins Definition Language from Microsoft.
+**RealEstateCore** is a smart-building ontology used with Azure Digital Twins. It covers spaces, assets, sensors, and business capabilities. It's designed for the commercial real estate sector and is authored in DTDL – the Digital Twins Definition Language from Microsoft.
 
-**BOT** — the Building Topology Ontology from W3C — focuses on spatial structure. It defines Building, Storey, Space and the containment relationships between them. It's intentionally minimal so other ontologies can extend it.
+**BOT** – the Building Topology Ontology from W3C – focuses on spatial structure. It defines Building, Storey, Space and the containment relationships between them. It's intentionally minimal so other ontologies can extend it.
 
-**SSN/SOSA** — also W3C — cover sensors, observations, sampling, and actuation in a domain-independent way. They work at building, campus, or city scale.
+**SSN/SOSA** – also W3C – cover sensors, observations, sampling, and actuation in a domain-independent way. They work at building, campus, or city scale.
 
-You don't have to pick one. In practice, you combine elements from several — Brick for HVAC concepts, BOT for spatial structure, SOSA for sensor descriptions. Ontologies are designed to be composable.
+You don't have to pick one. In practice, you combine elements from several – Brick for HVAC concepts, BOT for spatial structure, SOSA for sensor descriptions. Ontologies are designed to be composable.
 
-One more thing worth knowing: **DTDL** — the Digital Twins Definition Language — is Microsoft's JSON-LD based modelling language for defining digital twin ontologies. It's how you express interfaces, properties, telemetry, and relationships in Azure Digital Twins. RealEstateCore, the open building ontology, and the open energy-grid ontology are all authored in DTDL. Think of DTDL as the **format** for expressing ontologies, while Brick, REC, and BOT are the **vocabularies**. Microsoft has published several open DTDL ontologies on GitHub — for buildings, energy grids, and smart cities — that you can adopt or extend. If you're working in the Azure ecosystem, DTDL is your starting point.
+One more thing worth knowing: **DTDL** – the Digital Twins Definition Language – is Microsoft's JSON-LD based modelling language for defining digital twin ontologies. It's how you express interfaces, properties, telemetry, and relationships in Azure Digital Twins. RealEstateCore, the open building ontology, and the open energy-grid ontology are all authored in DTDL. Think of DTDL as the **format** for expressing ontologies, while Brick, REC, and BOT are the **vocabularies**. Microsoft has published several open DTDL ontologies on GitHub – for buildings, energy grids, and smart cities – that you can adopt or extend. If you're working in the Azure ecosystem, DTDL is your starting point.
 
 [SLIDE: M05_S07b]
 
@@ -288,9 +273,9 @@ At the **building** scale, IFC from buildingSMART covers design and construction
 
 At the **campus** scale, you often compose IFC models with BOT for cross-building topology, and add NGSI-LD for smart campus context data.
 
-At the **city and district** scale, CityGML — which you explored in Module 4 for spatial Level of Detail — also works as an ontology. It defines semantic classes for buildings, terrain, transportation, and vegetation. For operational city data, NGSI-LD and Saref4City provide context management.
+At the **city and district** scale, CityGML – which you explored in Module 4 for spatial Level of Detail – also works as an ontology. It defines semantic classes for buildings, terrain, transportation, and vegetation. For operational city data, NGSI-LD and Saref4City provide context management.
 
-At the **infrastructure** scale — bridges, roads, tunnels — IFC Infrastructure and InfraGML cover design, while SSN/SOSA handles structural health sensors.
+At the **infrastructure** scale – bridges, roads, tunnels – IFC Infrastructure and InfraGML cover design, while SSN/SOSA handles structural health sensors.
 
 Notice that SSN/SOSA and BOT sit across all rows. They're scale-independent glue ontologies, designed to compose with domain-specific ones. That's the power of the W3C approach: modular, composable, reusable.
 -->
@@ -311,8 +296,7 @@ Notice that SSN/SOSA and BOT sit across all rows. They're scale-independent glue
 
 <div class="callout info">
 
-**SSN/SOSA** and **BOT** are scale-independent glue — they compose with any row above.
-**DTDL** ontologies (buildings, energy grid) are open-source on GitHub and ready to adopt.
+**SSN/SOSA** and **BOT** are scale-independent glue – they compose with any row above.
 
 </div>
 ---
@@ -326,21 +310,21 @@ Notice that SSN/SOSA and BOT sit across all rows. They're scale-independent glue
 <div class="callout">
 
 ### <span class="icon">extension</span> Flexibility
-Add IAQ monitoring or traffic analytics. Extend the ontology — existing models don't break.
+Extend without breaking existing models.
 
 </div>
 
 <div class="callout">
 
 ### <span class="icon">autorenew</span> Extensibility
-Equipment or infrastructure replaced? Update instances, keep the structure. No rewrite.
+Update instances, keep the structure.
 
 </div>
 
 <div class="callout">
 
 ### <span class="icon">content_copy</span> Reuse
-Same ontology classes, new instances. Building B, Campus 2, District 3 — cheaper and faster.
+Same classes, new instances – cheaper and faster.
 
 </div>
 
@@ -357,9 +341,9 @@ Why does this matter beyond tidiness?
 
 Three reasons.
 
-**Flexibility.** When you add a new use case — say, indoor air quality monitoring on top of energy management — you extend the ontology with IAQ concepts. The existing energy model doesn't break. You're adding to a structure, not rewriting it.
+**Flexibility.** When you add a new use case – say, indoor air quality monitoring on top of energy management – you extend the ontology with IAQ concepts. The existing energy model doesn't break. You're adding to a structure, not rewriting it.
 
-**Extensibility.** The building gets renovated. New equipment replaces old equipment. You update the instances — "this AHU was decommissioned, that one was installed" — but the ontology structure stays the same.
+**Extensibility.** The building gets renovated. New equipment replaces old equipment. You update the instances – "this AHU was decommissioned, that one was installed" – but the ontology structure stays the same.
 
 **Reuse.** You designed an ontology for Building A. Building B has similar systems. You reuse the ontology classes and just create new instances. The second building is cheaper and faster to set up.
 
@@ -388,7 +372,7 @@ These are the properties that make ontology-driven digital twins viable over the
 
 ### <span class="icon">storage</span> Don't Start From Data
 
-Looking at database tables and turning each into a class mirrors **one system's structure**, not your domain.
+Mirrors **one system's structure**, not your domain.
 
 </div>
 
@@ -448,7 +432,7 @@ HVAC setpoints for energy + comfort
 <div class="callout">
 
 ### 4. Detect
-Faults — equipment outside expected parameters
+Faults – equipment outside expected parameters
 
 </div>
 
@@ -464,7 +448,7 @@ Let me walk through an example. Say you're building a digital twin for energy op
 1. **Monitor energy consumption** by zone and system
 2. **Predict demand** based on occupancy, weather, and schedule
 3. **Optimise HVAC setpoints** to reduce energy while maintaining comfort
-4. **Detect faults** — equipment performing outside expected parameters
+4. **Detect faults** – equipment performing outside expected parameters
 
 Each of these processes tells you what concepts you need.
 -->
@@ -476,25 +460,6 @@ Each of these processes tells you what concepts you need.
 ## Deriving Concepts: Process 1
 
 **Monitor energy consumption by zone and system**
-
-<div class="cols-2">
-<div>
-
-**"By zone"** requires:
-- **Zone** — spatial regions
-- **Meter** — measurement device
-- Relationship: Meter *serves* Zone
-
-</div>
-<div>
-
-**"By system"** requires:
-- **System** — HVAC, lighting, plug loads
-- **Equipment** — belongs to a system
-- Meters *associated with* equipment
-
-</div>
-</div>
 
 <div class="callout info">
 
@@ -553,9 +518,9 @@ See the pattern? Each process adds concepts and connections. The ontology grows 
 <!-- NOTES
 Now Process 2: Predict demand based on occupancy, weather, and schedule.
 
-You need: **occupancy data** — either from sensors (occupancy counters) or from a schedule. **Weather data** — temperature, solar radiation. **Schedule** — when is the building occupied? Are there events?
+You need: **occupancy data** – either from sensors (occupancy counters) or from a schedule. **Weather data** – temperature, solar radiation. **Schedule** – when is the building occupied? Are there events?
 
-New concepts: OccupancySensor, WeatherStation, Schedule, Event. New relationships: Zone *hasOccupancySensor*, Building *hasWeatherStation*, Zone *followsSchedule*.
+New concepts: OccupancySensor, WeatherStation, Schedule, Event, OperatorRole. New relationships: Zone *hasOccupancySensor*, Building *hasWeatherStation*, Zone *followsSchedule*, ControlAction *performedByRole* OperatorRole.
 
 See the pattern? Each process adds concepts and connections. The ontology grows organically from the use cases.
 -->
@@ -575,7 +540,7 @@ See the pattern? Each process adds concepts and connections. The ontology grows 
 This captures spatial structure, HVAC topology, and sensor landscape.
 
 <!-- NOTES
-Here's where you draw it out. An entity-relationship diagram — an ERD — is the standard way to visualise ontology structure. You draw boxes for classes, lines for relationships, and annotate them with properties and cardinalities.
+Here's where you draw it out. An entity-relationship diagram – an ERD – is the standard way to visualise ontology structure. You draw boxes for classes, lines for relationships, and annotate them with properties and cardinalities.
 
 For our example, the ERD might look like this:
 
@@ -594,31 +559,18 @@ That's already a useful ontology. It captures spatial structure, HVAC topology, 
 
 ## Five Principles for Good Ontologies
 
-<div class="cols-2">
-<div>
-
-1. **Start small** — Model what your use cases need. Extend later.
-
-2. **Name clearly** — `AirHandlingUnit`, not `AHU` or `Entity47`. Readable by people.
-
-3. **Document as you go** — Every class gets a human description.
-
-</div>
-<div>
-
-4. **Reuse where possible** — If `Brick:Temperature_Sensor` fits, use it. Don't reinvent.
-
-5. **Validate with stakeholders** — Show the ERD to the facility manager and the BMS engineer. Iterate.
-
-</div>
-</div>
+1. **Start small** – model what your use cases need
+2. **Name clearly** – readable by people
+3. **Document as you go** – every class gets a description
+4. **Reuse where possible** – don't reinvent
+5. **Validate with stakeholders** – iterate with domain experts
 
 <!-- NOTES
 A few practical principles for building good ontologies:
 
 **Start small.** Don't try to model everything. Model what your use cases need. You can always extend later.
 
-**Name things clearly.** Use names that a domain expert would recognise. "AirHandlingUnit" — not "AHU" or "Entity47." The ontology should be readable by people, not just machines.
+**Name things clearly.** Use names that a domain expert would recognise. "AirHandlingUnit" – not "AHU" or "Entity47." The ontology should be readable by people, not just machines.
 
 **Document as you go.** Every class and property should have a human-readable description. "TemperatureSensor: A sensor that measures dry-bulb air temperature in a zone. Unit: °C."
 
@@ -672,31 +624,26 @@ Process → Concepts → Relationships → ERD. The method is the same.
 
 ## Incremental Versioning
 
-Ontologies evolve. Build incrementally:
-
 <div class="cols-3">
 
 <div class="callout">
 
 ### Version 1
-Core spatial structure + key assets.
-Enough for **monitoring**.
+Spatial structure + key assets → **monitoring**.
 
 </div>
 
 <div class="callout">
 
 ### Version 2
-Add fault detection or anomaly concepts.
-Alarm types, thresholds, severity.
+Fault detection, alarms, thresholds.
 
 </div>
 
 <div class="callout">
 
 ### Version 3
-Add cross-domain extensions.
-Environmental quality, occupancy, mobility.
+Cross-domain extensions.
 
 </div>
 
@@ -705,11 +652,11 @@ Environmental quality, occupancy, mobility.
 Each version **extends** the previous one without breaking it.
 
 <!-- NOTES
-One more thing. Ontologies aren't static. They evolve with the building and with your understanding. The first version won't be perfect — and it shouldn't be. Build it incrementally:
+One more thing. Ontologies aren't static. They evolve with the building and with your understanding. The first version won't be perfect – and it shouldn't be. Build it incrementally:
 
-- **Version 1**: Core spatial structure and HVAC topology — enough for energy monitoring
-- **Version 2**: Add fault detection concepts — alarm types, thresholds, severity levels
-- **Version 3**: Add indoor air quality — CO₂ sensors, ventilation rates, air quality indices
+- **Version 1**: Core spatial structure and HVAC topology – enough for energy monitoring
+- **Version 2**: Add fault detection concepts – alarm types, thresholds, severity levels
+- **Version 3**: Add indoor air quality – CO₂ sensors, ventilation rates, air quality indices
 
 Each version extends the previous one without breaking it. That's the power of a well-designed ontology.
 
@@ -762,11 +709,11 @@ The ontology is the **common schema** that unifies them.
 <!-- NOTES
 In a typical building digital twin, you're dealing with multiple data sources:
 
-- **BMS** — the building management system, providing sensor readings, setpoints, equipment status
-- **BIM** — the design model, providing geometry, spatial relationships, equipment specifications
-- **IoT sensors** — additional sensors beyond the BMS (air quality, occupancy counters, energy submeters)
-- **External feeds** — weather services, energy price APIs, occupancy calendars
-- **Maintenance records** — work orders, inspection logs, equipment history
+- **BMS** – the building management system, providing sensor readings, setpoints, equipment status
+- **BIM** – the design model, providing geometry, spatial relationships, equipment specifications
+- **IoT sensors** – additional sensors beyond the BMS (air quality, occupancy counters, energy submeters)
+- **External feeds** – weather services, energy price APIs, occupancy calendars
+- **Maintenance records** – work orders, inspection logs, equipment history
 
 Each of these has its own format, its own naming conventions, its own update frequency. The ontology serves as the common schema that unifies them.
 -->
@@ -782,13 +729,13 @@ Each of these has its own format, its own naming conventions, its own update fre
 </div>
 
 <!-- NOTES
-The integration process has three steps. You might have heard this called **ETL** — Extract, Transform, Load.
+The integration process has three steps. You might have heard this called **ETL** – Extract, Transform, Load.
 
-**Extract** — pull data out of each source system. This could be a real-time stream from the BMS via BACnet or MQTT, a periodic API call to the weather service, or a one-time import from the BIM model.
+**Extract** – pull data out of each source system. This could be a real-time stream from the BMS via BACnet or MQTT, a periodic API call to the weather service, or a one-time import from the BIM model.
 
-**Transform** — map the raw data to ontology concepts. "AHU-3A" becomes an instance of `AirHandlingUnit`. Temperature reading "72.4°F" becomes a value for `TemperatureSensor.measurement` converted to 22.4°C. Timestamps get normalised to UTC.
+**Transform** – map the raw data to ontology concepts. "AHU-3A" becomes an instance of `AirHandlingUnit`. Temperature reading "72.4°F" becomes a value for `TemperatureSensor.measurement` converted to 22.4°C. Timestamps get normalised to UTC.
 
-**Load** — store the transformed data in a form that the digital twin can query. This might be a graph database (like Neo4j or Amazon Neptune), a time-series database (like InfluxDB or TimescaleDB), or a platform-specific store (like Azure Digital Twins).
+**Load** – store the transformed data in a form that the digital twin can query. This might be a graph database (like Neo4j or Amazon Neptune), a time-series database (like InfluxDB or TimescaleDB), or a platform-specific store (like Azure Digital Twins).
 -->
 
 ---
@@ -818,16 +765,16 @@ IFC `IfcRelContainedInSpatialStructure` → `containedIn`
 
 <div class="callout info">
 
-**Document mappings explicitly.** They're configuration, not code — and they need maintenance when sources change.
+**Document mappings explicitly.** They're configuration, not code.
 
 </div>
 
 <!-- NOTES
-The transform step is where the ontology does its work. You're creating **mappings** — rules that say "this field in this source corresponds to this property of this class in the ontology."
+The transform step is where the ontology does its work. You're creating **mappings** – rules that say "this field in this source corresponds to this property of this class in the ontology."
 
 Some mappings are straightforward: BMS point "AHU3A_SAT" → `SupplyAirTemperatureSensor` *locatedIn* `AirHandlingUnit_3A`. The sensor name tells you what it is and where it belongs.
 
-Others are harder. The BIM model might use IFC classes like `IfcSpace` and `IfcBuildingStorey`, which need to be mapped to your ontology's `Zone` and `Storey` concepts. The relationship structure might differ — IFC uses spatial containment (`IfcRelContainedInSpatialStructure`), while your ontology might use a simpler `containedIn` property.
+Others are harder. The BIM model might use IFC classes like `IfcSpace` and `IfcBuildingStorey`, which need to be mapped to your ontology's `Zone` and `Storey` concepts. The relationship structure might differ – IFC uses spatial containment (`IfcRelContainedInSpatialStructure`), while your ontology might use a simpler `containedIn` property.
 
 The key is to document these mappings explicitly. They're part of your digital twin's configuration, and they need to be maintained when source systems change.
 -->
@@ -843,28 +790,28 @@ The key is to document these mappings explicitly. They're part of your digital t
 <div class="callout">
 
 ### <span class="icon">check_circle</span> Completeness
-Are all expected sources active? Missing sensors? Disconnected feeds?
+All expected sources active?
 
 </div>
 
 <div class="callout">
 
 ### <span class="icon">verified</span> Consistency
-Do values make sense? 500°C from an office sensor = wrong. Set validation ranges.
+Do values make physical sense?
 
 </div>
 
 <div class="callout">
 
 ### <span class="icon">schedule</span> Timeliness
-Is data arriving on time? A sensor silent for 3 days ≠ zero occupancy.
+Is data arriving on time?
 
 </div>
 
 <div class="callout">
 
 ### <span class="icon">history</span> Provenance
-Where did each value come from, and when? Essential for debugging, auditing, and trust.
+Where did each value come from?
 
 </div>
 
@@ -873,13 +820,13 @@ Where did each value come from, and when? Essential for debugging, auditing, and
 <!-- NOTES
 Data quality is a constant concern. Some practical considerations:
 
-**Completeness** — are you getting all the data you need? Missing sensors, disconnected feeds, silent equipment? Build checks that verify expected data sources are active.
+**Completeness** – are you getting all the data you need? Missing sensors, disconnected feeds, silent equipment? Build checks that verify expected data sources are active.
 
-**Consistency** — do values make sense? A temperature reading of 500°C from an office sensor is obviously wrong. Set validation ranges. Flag anomalies.
+**Consistency** – do values make sense? A temperature reading of 500°C from an office sensor is obviously wrong. Set validation ranges. Flag anomalies.
 
-**Timeliness** — is data arriving when you expect it? A sensor that stopped reporting three days ago looks like zero occupancy. Distinguish "no data" from "value is zero."
+**Timeliness** – is data arriving when you expect it? A sensor that stopped reporting three days ago looks like zero occupancy. Distinguish "no data" from "value is zero."
 
-**Provenance** — where did each piece of data come from, and when? If you're making decisions based on data, you need to be able to trace it back to its source. This matters for debugging, for auditing, and for building trust with stakeholders.
+**Provenance** – where did each piece of data come from, and when? If you're making decisions based on data, you need to be able to trace it back to its source. This matters for debugging, for auditing, and for building trust with stakeholders.
 -->
 
 ---
@@ -894,9 +841,7 @@ Data quality is a constant concern. Some practical considerations:
 <div class="callout">
 
 ### <span class="icon">event_repeat</span> Batch
-Collect, then process all at once.
-Energy imports, BIM updates, fault reports.
-**Simpler** — fine when timeliness isn't critical.
+Periodic bulk loads. Simpler.
 
 </div>
 
@@ -906,16 +851,14 @@ Energy imports, BIM updates, fault reports.
 <div class="callout">
 
 ### <span class="icon">stream</span> Streaming
-Process each reading as it arrives.
-Sensor → Transform → Store → Analyse in **seconds**.
-**Essential** for real-time control and fault detection.
+Event-driven, near-real-time. Essential for control.
 
 </div>
 
 </div>
 </div>
 
-Most twins use **both**: streaming for live ops, batch for bulk imports & analytics.
+Most twins use **both**: streaming for live ops, batch for bulk imports.
 
 <!-- NOTES
 One more pattern worth knowing: the difference between batch and streaming integration.
@@ -944,19 +887,19 @@ Most digital twins use a combination. Streaming for live operational data. Batch
 
 Most ontologies model **physical things**: buildings, rooms, equipment, sensors.
 
-That's the obvious starting point — but not the only way to think.
+That's the obvious starting point – but not the only way to think.
 
 <!-- NOTES
 Now, I want to step back from the technical details for a moment and talk about something that doesn't get enough attention: **creativity in digital twin design.**
 
-Most ontologies you see in the wild are asset-centric. They model physical things — buildings, rooms, equipment, sensors. That's the obvious starting point, and it's important. But it's not the only way to think.
+Most ontologies you see in the wild are asset-centric. They model physical things – buildings, rooms, equipment, sensors. That's the obvious starting point, and it's important. But it's not the only way to think.
 -->
 
 ---
 
 <!-- SLIDE: M05_S23 -->
 
-## Process-Centric Modelling — Building Scale
+## Process-Centric Modelling – Building Scale
 
 <div class="callout warning" style="margin:0 0 0.15em;padding:0.25em 0.7em;font-size:0.78em;"><strong>Asset-centric:</strong> <code>AirHandlingUnit</code> → <code>TempSensor</code> → 22 °C</div>
 <div class="callout success" style="margin:0 0 0.3em;padding:0.25em 0.7em;font-size:0.78em;"><strong>Process-centric:</strong> <code>CoolingProcess</code> → AHU + loop + zones · Comfort · 35 kW</div>
@@ -972,20 +915,20 @@ An asset-centric view says: "There is an AirHandlingUnit. It has a SupplyAirTemp
 
 A process-centric view says: "There is a CoolingProcess. It involves an AirHandlingUnit, a ChilledWaterLoop, and a set of Zones. Its purpose is Comfort. Its current performance is 35 kW."
 
-The process view captures *why* things exist and how they relate functionally. The building-scale ERD on the right shows how a typical ontology connects spatial entities, equipment, and sensors — exactly the kind of graph a process-centric model makes queryable.
+The process view captures *why* things exist and how they relate functionally. The building-scale ERD on the right shows how a typical ontology connects spatial entities, equipment, and sensors – exactly the kind of graph a process-centric model makes queryable.
 
 [SLIDE: M05_S23b]
 
 The same process-centric idea scales to a city. Instead of an AHU and zones, you have intersections, traffic signals, loop detectors, and cameras. A TrafficFlowProcess ties them together: its purpose is throughput, and its performance is measured in vehicles per hour.
 
-The city-scale ERD mirrors the building ERD — spatial hierarchy at the top (City, District, Intersection), equipment in the middle (TrafficSignal, SignalController), and sensor points at the bottom (LoopDetector, Camera, EmissionsMonitor). Same pattern, different domain. Once you learn the pattern, it transfers.
+The city-scale ERD mirrors the building ERD – spatial hierarchy at the top (City, District, Intersection), equipment in the middle (TrafficSignal, SignalController), and sensor points at the bottom (LoopDetector, Camera, EmissionsMonitor). Same pattern, different domain. Once you learn the pattern, it transfers.
 -->
 
 ---
 
 <!-- SLIDE: M05_S23b -->
 
-## Process-Centric Modelling — City Scale
+## Process-Centric Modelling – City Scale
 
 <div class="callout warning" style="margin:0 0 0.15em;padding:0.25em 0.7em;font-size:0.78em;"><strong>Asset-centric:</strong> <code>TrafficLight</code> at <code>Intersection_47</code> → Status: green</div>
 <div class="callout success" style="margin:0 0 0.3em;padding:0.25em 0.7em;font-size:0.78em;"><strong>Process-centric:</strong> <code>TrafficFlowProcess</code> → 12 signals + 4 sensors · Throughput · 1,200 veh/hr</div>
@@ -999,34 +942,32 @@ The city-scale ERD mirrors the building ERD — spatial hierarchy at the top (Ci
 
 ## Service-Oriented Modelling
 
-People don't care about equipment IDs. They care about **outcomes**.
-
 <div class="cols-3">
 
 <div class="callout">
 
 ### ComfortService
-Delivered by HVAC assets. Measured by satisfaction surveys + sensors.
+HVAC assets → occupant satisfaction.
 
 </div>
 
 <div class="callout">
 
 ### MobilityService
-Delivered by transit + infrastructure. Measured by journey times + reliability.
+Transit + infrastructure → journey reliability.
 
 </div>
 
 <div class="callout">
 
 ### SafetyService
-Delivered by lighting, signals, sensors. Measured by incident rates + response times.
+Lighting, signals, sensors → incident reduction.
 
 </div>
 
 </div>
 
-*"How much does reliable campus mobility cost per student?"* — a fundamentally different insight.
+*"How much does reliable campus mobility cost per student?"*
 
 <!-- NOTES
 Or consider modelling **services** and **experiences**.
@@ -1034,6 +975,8 @@ Or consider modelling **services** and **experiences**.
 The people in the building don't care about air handling units. They care about comfort, air quality, lighting, and acoustics. What if your ontology included concepts like `ComfortService`, `AirQualityService`, `WayfindingService`? Each service is delivered by a set of assets, consumes energy, and affects occupant satisfaction.
 
 This allows you to ask: "How much does occupant comfort cost per square metre?" "If we reduce the lighting service level by 20%, how does that affect energy consumption and occupant complaints?"
+
+It also allows social questions: "Which role owns comfort decisions?" "Do we have the competencies needed to run this strategy safely?"
 
 That's a fundamentally different kind of insight from "what temperature is sensor AHU-3A reading."
 -->
@@ -1051,38 +994,40 @@ Most digital twins stay within one domain boundary. What if you connected across
 <div class="callout">
 
 ### <span class="icon">directions_bus</span> Mobility + Energy
-How people arrive affects peak demand. Campus shuttle patterns drive building loads.
+Arrival patterns drive building loads.
 
 </div>
 
 <div class="callout">
 
 ### <span class="icon">bolt</span> Grid + Buildings
-Real-time pricing enables demand response. A campus can shift loads across buildings.
+Demand response across buildings.
 
 </div>
 
 <div class="callout">
 
 ### <span class="icon">health_and_safety</span> Environment + Health
-Air quality ↔ health outcomes. Urban heat islands ↔ hospital admissions.
+Air quality ↔ health outcomes.
 
 </div>
 
 </div>
 
-Cross-domain connections are where the most valuable insights hide — and they're only possible with **composable ontologies**.
+Cross-domain connections are where the most valuable insights hide – and they're only possible with **composable ontologies**.
 
 <!-- NOTES
 Here's where creativity really pays off: **combining domains that haven't been connected before.**
 
 Most building digital twins stay within the building boundary. But what if you connected the building twin to:
 
-- A **transportation ontology** — understanding how employees arrive affects peak energy demand and ventilation needs
-- An **energy market ontology** — the building can participate in demand response if it knows energy prices in real time
-- A **health and wellbeing ontology** — connecting air quality data with occupant health outcomes
+- A **transportation ontology** – understanding how employees arrive affects peak energy demand and ventilation needs
+- An **energy market ontology** – the building can participate in demand response if it knows energy prices in real time
+- A **health and wellbeing ontology** – connecting air quality data with occupant health outcomes
 
 These cross-domain connections are where the most valuable insights hide. And they're only possible if your ontology is designed to be extended and composed with others.
+
+This is the bridge to the social digital twin perspective you'll hear in Module 6: relationships are not only among infrastructure, but also among people, institutions, and competencies.
 -->
 
 ---
@@ -1101,7 +1046,7 @@ These cross-domain connections are where the most valuable insights hide. And th
 ## Takeaway 1: Ontology-Driven Integration
 
 <div class="illustration">
-<iframe src="../../../resources/media/illustrations/takeaway-integration/index.html" width="100%" height="250"></iframe>
+<iframe src="../../../resources/media/illustrations/takeaway-integration/index.html" width="100%" height="380"></iframe>
 </div>
 
 Define a **shared vocabulary**. Map each system **once**. Scale **linearly**, not quadratically. Flexible, extensible, reusable.
@@ -1122,10 +1067,10 @@ Let's bring it together.
 <iframe src="../../../resources/media/illustrations/takeaway-process-design/index.html" width="100%" height="220"></iframe>
 </div>
 
-Start from **what the twin needs to do**. Derive concepts from use cases. Build incrementally. **Reuse** existing ontologies.
+Start from **what the twin needs to do**. Derive concepts from use cases, including roles and decision rights. Build incrementally. **Reuse** existing ontologies.
 
 <!-- NOTES
-**Designing an ontology** starts from processes, not from data. Identify what the twin needs to do, derive the concepts and relationships from those use cases, draw an ERD, and build incrementally. Reuse existing ontologies (Brick, RealEstateCore, BOT, SSN/SOSA) wherever they fit. Name things clearly. Validate with stakeholders.
+**Designing an ontology** starts from processes, not from data. Identify what the twin needs to do, derive the concepts and relationships from those use cases, draw an ERD, and build incrementally. Include social concepts where relevant: actor, role, competence, decision authority. Reuse existing ontologies (Brick, RealEstateCore, BOT, SSN/SOSA) wherever they fit. Name things clearly. Validate with stakeholders.
 -->
 
 ---
@@ -1138,10 +1083,10 @@ Start from **what the twin needs to do**. Derive concepts from use cases. Build 
 <iframe src="../../../resources/media/illustrations/takeaway-data-integration/index.html" width="100%" height="240"></iframe>
 </div>
 
-**ETL** connects real data to your ontology. Pay attention to **quality**. Batch + streaming — most twins use **both**.
+**ETL** connects real data to your ontology. Pay attention to **quality**. Batch + streaming – most twins use **both**.
 
 <!-- NOTES
-**Data integration** connects real data to your ontology through mappings. Extract from source systems, transform to ontology concepts, load into the twin's data store. Pay attention to quality — completeness, consistency, timeliness, provenance. Use batch for bulk operations and streaming for live data.
+**Data integration** connects real data to your ontology through mappings. Extract from source systems, transform to ontology concepts, load into the twin's data store. Pay attention to quality – completeness, consistency, timeliness, provenance. Use batch for bulk operations and streaming for live data.
 -->
 
 ---
@@ -1154,7 +1099,7 @@ Start from **what the twin needs to do**. Derive concepts from use cases. Build 
 <iframe src="../../../resources/media/illustrations/takeaway-creative/index.html" width="100%" height="250"></iframe>
 </div>
 
-Model **processes** and **services**, not just assets. Cross domain boundaries. Design around **questions**, not databases.
+Model **processes**, **services**, and **social responsibilities**, not just assets. Cross domain boundaries. Design around **questions**, not databases.
 
 <!-- NOTES
 And don't forget **creativity**. The most interesting digital twins model processes and services, not just assets. They cross domain boundaries. They're designed around the questions people need to answer, not around the structure of existing databases.
@@ -1169,12 +1114,11 @@ And don't forget **creativity**. The most interesting digital twins model proces
 <div class="cols-2">
 <div>
 
-**The Brief:**
 1. Pick a physical system to twin
-2. Describe the system and key **use cases**
-3. Design an ontology: classes, properties, relationships
+2. Describe key **use cases**
+3. Design ontology: classes, properties, relationships
 4. Draw an **ERD**
-5. Identify **data sources** for each concept
+5. Identify **data sources**
 
 **Due:** End of Week 6
 
@@ -1185,9 +1129,7 @@ And don't forget **creativity**. The most interesting digital twins model proces
 
 ### What We're Looking For
 
-**Clarity, coherence, and thoughtful design** — not perfection.
-
-A well-justified V1 ontology with 5 classes is better than a sprawling diagram that tries to model everything.
+**Clarity and thoughtful design** – not perfection.
 
 </div>
 
@@ -1197,9 +1139,9 @@ A well-justified V1 ontology with 5 classes is better than a sprawling diagram t
 <!-- NOTES
 **Capstone Project 1** is now available. Here's the brief:
 
-Pick a physical system you want to twin — a building, a campus energy network, a construction site, a bridge, whatever interests you. Describe the system and its key use cases. Design an ontology: define your classes, properties, and relationships. Draw an ERD. Identify the data sources you'd connect to each ontology concept. Submit by the end of Week 6.
+Pick a physical system you want to twin – a building, a campus energy network, a construction site, a bridge, whatever interests you. Describe the system and its key use cases. Design an ontology: define your classes, properties, and relationships. Draw an ERD. Identify the data sources you'd connect to each ontology concept. Submit by the end of Week 6.
 
-The rubric is in the course materials. We're looking for clarity, coherence, and thoughtful design — not perfection. A well-justified Version 1 ontology with five classes is better than a sprawling diagram that tries to model everything.
+The rubric is in the course materials. We're looking for clarity, coherence, and thoughtful design – not perfection. A well-justified Version 1 ontology with five classes is better than a sprawling diagram that tries to model everything.
 -->
 
 ---
@@ -1211,21 +1153,14 @@ The rubric is in the course materials. We're looking for clarity, coherence, and
 <div class="callout">
 
 ### <span class="icon">record_voice_over</span> Expert Interviews
-Industry practitioners — including Steve Brown — share their experience designing and operating ontology-driven digital twins.
+Industry practitioners share their experience with ontology-driven digital twins.
 
 </div>
 
-<div class="callout">
-
-### <span class="icon">assignment</span> Capstone Project 1
-Your ontology design is due at the end of Week 6. The expert insights will be directly relevant.
-
-</div>
-
-Module 5's concepts are the foundation — Module 6 shows how they play out **in practice**.
+Module 5's concepts are the foundation – Module 6 shows how they play out **in practice**.
 
 <!-- NOTES
-**Looking ahead.** In Module 6, you'll hear from industry experts — including Steve Brown — who will share their experience designing and operating ontology-driven digital twins. Their insights will be directly relevant to your capstone work.
+**Looking ahead.** In Module 6, you'll hear from industry experts – including Steve Brown – who will share their experience designing and operating ontology-driven digital twins. Their insights will be directly relevant to your capstone work.
 
 [SLIDE: M05_S32b]
 
@@ -1281,7 +1216,7 @@ I'll see you in Module 6.
 - **Creative examples**: Process-centric and service-centric model diagrams
 
 ### Presenter Notes
-- **Pacing**: Conversational and grounded — avoid abstract semantic web jargon
+- **Pacing**: Conversational and grounded – avoid abstract semantic web jargon
 - **Emphasis**: Use the worked example as a through-line across Sections 2–4
 - **Practical focus**: Every concept should connect to a building scenario
 - **Steve Brown**: Reference his perspective on relationships and processes

@@ -27,7 +27,7 @@ That's the kind of question digital twins help us answer. And over the next seve
 
 [SLIDE: M01_S02]
 
-By the end, you'll be able to describe what digital twins are (and aren't), identify when they make sense for a project, design ontologies that structure digital twin data, and scope out a complete digital twin project-from the "why" all the way through to team structure and technology selection.
+By the end, you'll be able to describe what digital twins are (and aren't), identify when they make sense for a project, design ontologies that structure digital twin data, and scope out a complete digital twin project-from the "why" all the way through to team structure and technology selection. You'll also see why the social layer matters: relationships in a twin include assets, people, roles, and decisions.
 
 [SLIDE: M01_S03]
 
@@ -35,11 +35,77 @@ Each week follows a consistent rhythm: video lectures like this one, some readin
 
 One quick tip before we start: feel free to use the playback speed controls. Speed me up, slow me down-whatever works for you.
 
-Alright, let's begin with the big question: why should anyone in AEC care about digital twins?
+Let's start with some context-where did this idea come from, and how did it find its way into the world of buildings and infrastructure?
 
 ---
 
-## Section 2: The "Why" of Digital Twins in AEC [2:00-7:00]
+## Section 2: History & Evolution in AEC [2:00-8:00]
+
+### Script
+
+[SLIDE: M01_S25]
+
+Before we define what digital twins are, let's understand where this idea came from. The history helps explain why the concept is so powerful-and why now is the moment for AEC.
+
+[SLIDE: M01_S26]
+
+The origin story is actually pretty dramatic. It starts with NASA, during the Apollo program in the 1960s.
+
+When you're sending astronauts to the moon, you need a way to troubleshoot problems when the actual spacecraft is hundreds of thousands of miles away. NASA's solution? Build detailed physical and digital replicas on the ground. When something went wrong in space, engineers could test solutions on the replica before radioing instructions to the crew.
+
+If you've seen the movie Apollo 13-where engineers on the ground frantically work out how to fit a square carbon dioxide filter into a round hole using only what the astronauts have on board-that's essentially digital twinning in action. A physical replica used to prototype solutions for a remote physical asset.
+
+The term "digital twin" was formally coined much later, in 2002, by Dr. Michael Grieves at the University of Michigan-in the context of Product Lifecycle Management for manufacturing. For decades, the concept lived primarily in aerospace and high-value manufacturing-industries where asset values are enormous and the consequences of failure are catastrophic.
+
+**So how did this translate to buildings?**
+
+[SLIDE: M01_S27]
+
+The AEC industry had its own parallel evolution, and it's worth understanding how these threads converged.
+
+In the **1980s and 90s**, we got CAD. For the first time, designs existed digitally. But CAD files were essentially digital paper-geometry with no intelligence behind it.
+
+In the **2000s and 2010s**, BIM emerged. Now we had information-rich models. A wall wasn't just a rectangle; it knew its material, its fire rating, its manufacturer. But BIM was still primarily a design tool. Once construction finished, the model often gathered dust.
+
+In the **2010s**, smart buildings started appearing. Building automation systems, IoT sensors, energy management platforms. For the first time, buildings were generating real-time operational data. But that data lived in its own silo, disconnected from the design models.
+
+In the **2020s**, these threads are finally converging. We're connecting BIM's geometric and semantic richness with IoT's real-time data streams and cloud computing's analytical power. That convergence is the digital twin moment for AEC.
+
+[SLIDE: M01_S29]
+
+**What does this look like in practice today?**
+
+Building operations: office buildings with digital twins that optimize energy use and predict equipment failures before they happen.
+
+Infrastructure: bridges and tunnels with structural health monitoring twins that track strain, vibration, and environmental conditions continuously.
+
+Construction sites: digital twins that overlay planned versus actual progress, track material logistics, and flag deviations early.
+
+Urban scale: entire cities with digital twins used for planning, traffic management, flood risk analysis, and emergency response. This is where the Digital Twin Cities Centre-our research group at Chalmers-focuses much of its work.
+
+[SLIDE: M01_S30]
+
+Throughout this course, you'll hear directly from industry experts who are building and operating digital twins in real AEC projects. They'll share what works, what's hard, and where the field is heading.
+
+[SLIDE: M01_S28]
+
+**What made this convergence possible?**
+
+Four things came together:
+
+**Affordable IoT.** Sensors dropped in price dramatically. Deploying hundreds of sensors across a building went from prohibitive to routine.
+
+**Cloud computing.** Storing and processing the massive volumes of data that buildings generate became feasible and affordable.
+
+**AI and analytics.** Machine learning tools can now extract meaningful patterns from complex, multi-source data-something that was simply impossible a decade ago.
+
+**Open standards.** Initiatives like IFC, CityGML, and emerging ontology standards are making it possible for different systems to actually understand each other's data. Interoperability is the key-without it, you just have fancier silos.
+
+---
+
+Now that we've seen how we got here, let's talk about why it matters today. What are the real problems digital twins can solve in AEC?
+
+## Section 3: The "Why" of Digital Twins in AEC [8:00-13:00]
 
 ### Script
 
@@ -77,6 +143,8 @@ Now, what if things worked differently?
 
 **What if everyone-designers, contractors, owners, facility managers-could work from the same living dataset?** Not a frozen snapshot from the design phase, but a continuously updated representation of reality. That's the promise of improved collaboration and faster decision making.
 
+And that collaboration is social as much as technical: the twin links systems, people, and responsibilities.
+
 These are the benefits that digital twins bring to the table. But-and this is important-
 
 [SLIDE: M01_S08]
@@ -91,13 +159,13 @@ That clarity-knowing when a digital twin makes sense and when it doesn't-is one 
 
 ---
 
-## Section 3: What Are Digital Twins? [7:00-13:00]
+## Section 4: What Are Digital Twins? [13:00-19:00]
 
 ### Script
 
 [SLIDE: M01_S09]
 
-Alright, so we know *why* digital twins matter. Now let's get precise about *what* they actually are.
+Now that we know *why* digital twins matter and *where* they came from, let's get precise about *what* they actually are.
 
 [SLIDE: M01_S10]
 
@@ -157,11 +225,11 @@ Now the facility manager can ask: "What happens to energy consumption if we adju
 
 [SLIDE: M01_S17]
 
-One more important point. A digital twin isn't just data and geometry-it's structured knowledge. It needs to understand *relationships*: that this sensor belongs to that air handling unit, which serves these zones, which are part of that floor. Concepts like knowledge graphs and ontologies provide that structure. We'll explore them in depth in Module 5, but the key idea for now is this: the real power of a digital twin comes not from any single data point, but from understanding how everything connects.
+One more important point. A digital twin isn't just data and geometry-it's structured knowledge. It needs to understand *relationships*: that this sensor belongs to that air handling unit, which serves these zones, which are part of that floor. It also needs social relationships: who operates the system, who approves actions, and what competence is required. Concepts like knowledge graphs and ontologies provide that structure. We'll explore them in depth in Module 5, but the key idea for now is this: the real power of a digital twin comes not from any single data point, but from understanding how everything connects.
 
 ---
 
-## Section 4: Digital Models vs. Digital Twins [13:00-19:00]
+## Section 5: Digital Models vs. Digital Twins [19:00-25:00]
 
 ### Script
 
@@ -236,73 +304,9 @@ And here's the pragmatic advice: for many AEC applications, **starting with a di
 
 This is backed by the evidence too. Kritzinger and colleagues found that in their literature review of manufacturing digital twins, **publications describing true digital twins with bidirectional automated data flow were scarce**-the vast majority described digital models or digital shadows. The same pattern holds in AEC today: most systems in practice are digital models or shadows, not full twins.
 
-Beyond the data-flow classification, researchers have also proposed maturity models that describe how deeply a digital twin embeds into actual operations. Klar, Arvidsson, and Angelakis proposed six maturity levels-from basic replication of assets, through synchronization with real-time data, all the way up to automation and interoperability across connected digital twins. We'll explore these maturity levels in detail in Module 2.
+In Module 2, we'll also look at maturity models that describe how deeply a digital twin embeds into actual operations-from basic replication all the way to automation and interoperability.
 
 For now, the next time someone shows you a 3D model and calls it a "digital twin," you'll know exactly what to ask: *"Where's the data flow?"*
-
----
-
-## Section 5: History & Evolution in AEC [19:00-25:00]
-
-### Script
-
-[SLIDE: M01_S25]
-
-So digital twins are clearly powerful. But where did the idea come from? And how did it find its way into the world of buildings and infrastructure?
-
-[SLIDE: M01_S26]
-
-The origin story is actually pretty dramatic. It starts with NASA, during the Apollo program in the 1960s.
-
-When you're sending astronauts to the moon, you need a way to troubleshoot problems when the actual spacecraft is hundreds of thousands of miles away. NASA's solution? Build detailed physical and digital replicas on the ground. When something went wrong in space, engineers could test solutions on the replica before radioing instructions to the crew.
-
-If you've seen the movie Apollo 13-where engineers on the ground frantically work out how to fit a square carbon dioxide filter into a round hole using only what the astronauts have on board-that's essentially digital twinning in action. A physical replica used to prototype solutions for a remote physical asset.
-
-The term "digital twin" was formally coined much later, in 2002, by Dr. Michael Grieves at the University of Michigan-in the context of Product Lifecycle Management for manufacturing. For decades, the concept lived primarily in aerospace and high-value manufacturing-industries where asset values are enormous and the consequences of failure are catastrophic.
-
-**So how did this translate to buildings?**
-
-[SLIDE: M01_S27]
-
-The AEC industry had its own parallel evolution, and it's worth understanding how these threads converged.
-
-In the **1980s and 90s**, we got CAD. For the first time, designs existed digitally. But CAD files were essentially digital paper-geometry with no intelligence behind it.
-
-In the **2000s and 2010s**, BIM emerged. Now we had information-rich models. A wall wasn't just a rectangle; it knew its material, its fire rating, its manufacturer. But BIM was still primarily a design tool. Once construction finished, the model often gathered dust.
-
-In the **2010s**, smart buildings started appearing. Building automation systems, IoT sensors, energy management platforms. For the first time, buildings were generating real-time operational data. But that data lived in its own silo, disconnected from the design models.
-
-In the **2020s**, these threads are finally converging. We're connecting BIM's geometric and semantic richness with IoT's real-time data streams and cloud computing's analytical power. That convergence is the digital twin moment for AEC.
-
-[SLIDE: M01_S29]
-
-**What does this look like in practice today?**
-
-Building operations: office buildings with digital twins that optimize energy use and predict equipment failures before they happen.
-
-Infrastructure: bridges and tunnels with structural health monitoring twins that track strain, vibration, and environmental conditions continuously.
-
-Construction sites: digital twins that overlay planned versus actual progress, track material logistics, and flag deviations early.
-
-Urban scale: entire cities with digital twins used for planning, traffic management, flood risk analysis, and emergency response. This is where the Digital Twin Cities Centre-our research group at Chalmers-focuses much of its work.
-
-[SLIDE: M01_S30]
-
-Throughout this course, you'll hear directly from industry experts who are building and operating digital twins in real AEC projects. They'll share what works, what's hard, and where the field is heading.
-
-[SLIDE: M01_S28]
-
-**What made this convergence possible?**
-
-Four things came together:
-
-**Affordable IoT.** Sensors dropped in price dramatically. Deploying hundreds of sensors across a building went from prohibitive to routine.
-
-**Cloud computing.** Storing and processing the massive volumes of data that buildings generate became feasible and affordable.
-
-**AI and analytics.** Machine learning tools can now extract meaningful patterns from complex, multi-source data-something that was simply impossible a decade ago.
-
-**Open standards.** Initiatives like IFC, CityGML, and emerging ontology standards are making it possible for different systems to actually understand each other's data. Interoperability is the key-without it, you just have fancier silos.
 
 ---
 
@@ -321,6 +325,8 @@ First: **digital twins solve real problems in AEC**-repetitive work, siloed data
 Second: **a digital twin has three components**-a physical entity, a virtual replica, and an information mechanism connecting them. Without that connection, it's a model, not a twin.
 
 Third: **there's a spectrum** from digital model to digital shadow to digital twin, defined by data flow. Knowing where you are on that spectrum-and where you need to be-is the starting point for any digital twin project.
+
+And throughout that spectrum, remember the social layer: twins model not only infrastructure, but also people, roles, and decisions.
 
 [SLIDE: M01_S32]
 
@@ -375,17 +381,17 @@ I'll see you in Module 2, where we'll sharpen our vocabulary and learn how to te
 - **Personal touch**: Ground concepts in relatable scenarios before formalizing
 - **AEC Focus**: Keep examples grounded in architecture, engineering, and construction
 - **Pauses**: Leave brief pauses after key concepts and questions for comprehension
-- **Energy**: Build excitement through storytelling, especially in Section 2 and Section 5
+- **Energy**: Build excitement through storytelling, especially in the History and "Why" sections
 - **Transitions**: Smooth narrative connections between sections ("Now that we know why, let's get precise about what...")
 
 ### Section Timing Guide
 | Section | Duration | Cumulative |
 |---------|----------|------------|
 | 1. Course Overview | 2 min | 0:00-2:00 |
-| 2. The "Why" of Digital Twins in AEC | 5 min | 2:00-7:00 |
-| 3. What Are Digital Twins? | 6 min | 7:00-13:00 |
-| 4. Digital Models vs. Digital Twins | 6 min | 13:00-19:00 |
-| 5. History & Evolution in AEC | 6 min | 19:00-25:00 |
+| 2. History & Evolution in AEC | 6 min | 2:00-8:00 |
+| 3. The "Why" of Digital Twins in AEC | 5 min | 8:00-13:00 |
+| 4. What Are Digital Twins? | 6 min | 13:00-19:00 |
+| 5. Digital Models vs. Digital Twins | 6 min | 19:00-25:00 |
 | 6. Your Learning Journey | 4 min | 25:00-29:00 |
 
 ### Recording Considerations
@@ -410,33 +416,32 @@ I'll see you in Module 2, where we'll sharpen our vocabulary and learn how to te
 | M01_S01 | 1. Course Overview | Title slide - "Introduction to Digital Twins" with Chalmers/DTCC branding |
 | M01_S02 | 1. Course Overview | Learning Objectives |
 | M01_S03 | 1. Course Overview | Your Seven-Week Journey (course roadmap) |
-| M01_S04 | 2. The "Why" | Section divider - The "Why" |
-| M01_S05 | 2. The "Why" | A Familiar Scenario (facility manager story) |
-| M01_S06 | 2. The "Why" | Three Persistent Problems (repetitive work, silos, no single truth) |
-| M01_S07 | 2. The "Why" | What If Things Worked Differently? (four benefit cards) |
-| M01_S08 | 2. The "Why" | When Digital Twins Are NOT the Answer |
-| M01_S09 | 3. What Are Digital Twins? | Section divider - What Is a Digital Twin? |
-| M01_S10 | 3. What Are Digital Twins? | Start With an Analogy (GPS navigation) |
-| M01_S11 | 3. What Are Digital Twins? | Three Core Components (dt-concept-overview) |
-| M01_S12 | 3. What Are Digital Twins? | 1. Physical Entity |
-| M01_S13 | 3. What Are Digital Twins? | 2. Virtual Replica |
-| M01_S14 | 3. What Are Digital Twins? | 3. Information Mechanism (dt-data-flow) |
-| M01_S15 | 3. What Are Digital Twins? | Definition card - ISO/IEC 30173 / DIN SPEC 91607 |
-| M01_S16 | 3. What Are Digital Twins? | Grounding It: Commercial Office Building |
-| M01_S17 | 3. What Are Digital Twins? | Structure Creates Intelligence (knowledge-graph) |
-| M01_S18 | 4. Digital Models vs. Twins | Section divider - Model vs Shadow vs Twin |
-| M01_S19 | 4. Digital Models vs. Twins | The Kritzinger Framework (dt-comparison-table) |
-| M01_S20 | 4. Digital Models vs. Twins | Digital Model |
-| M01_S21 | 4. Digital Models vs. Twins | Digital Shadow |
-| M01_S22 | 4. Digital Models vs. Twins | Digital Twin: Closing the Loop |
-| M01_S23 | 4. Digital Models vs. Twins | From Model to Twin: A Practical Path |
-| M01_S24 | 4. Digital Models vs. Twins | Maturity Levels (dt-maturity-levels, Klar et al.) |
-| M01_S25 | 5. History & Evolution | Section divider - History & Evolution |
-| M01_S26 | 5. History & Evolution | The Origin Story (NASA + Grieves) |
-| M01_S27 | 5. History & Evolution | Four Threads Converging (dt-timeline) |
-| M01_S28 | 5. History & Evolution | What Made This Possible? (IoT, Cloud, AI, Standards) |
-| M01_S29 | 5. History & Evolution | Where Digital Twins Live Today |
-| M01_S30 | 5. History & Evolution | Hearing From Practitioners |
+| M01_S25 | 2. History & Evolution | Section divider - History & Evolution |
+| M01_S26 | 2. History & Evolution | The Origin Story (NASA + Grieves) |
+| M01_S27 | 2. History & Evolution | Four Threads Converging (dt-timeline) |
+| M01_S29 | 2. History & Evolution | Where Digital Twins Live Today |
+| M01_S30 | 2. History & Evolution | Hearing From Practitioners |
+| M01_S28 | 2. History & Evolution | What Made This Possible? (IoT, Cloud, AI, Standards) |
+| M01_S04 | 3. The "Why" | Section divider - The "Why" |
+| M01_S05 | 3. The "Why" | A Familiar Scenario (facility manager story) |
+| M01_S06 | 3. The "Why" | Three Persistent Problems (repetitive work, silos, no single truth) |
+| M01_S07 | 3. The "Why" | What If Things Worked Differently? (four benefit cards) |
+| M01_S08 | 3. The "Why" | When Digital Twins Are NOT the Answer |
+| M01_S09 | 4. What Are Digital Twins? | Section divider - What Is a Digital Twin? |
+| M01_S10 | 4. What Are Digital Twins? | Start With an Analogy (GPS navigation) |
+| M01_S11 | 4. What Are Digital Twins? | Three Core Components (dt-concept-overview) |
+| M01_S12 | 4. What Are Digital Twins? | 1. Physical Entity |
+| M01_S13 | 4. What Are Digital Twins? | 2. Virtual Replica |
+| M01_S14 | 4. What Are Digital Twins? | 3. Information Mechanism (dt-data-flow) |
+| M01_S15 | 4. What Are Digital Twins? | Definition card - ISO/IEC 30173 / DIN SPEC 91607 |
+| M01_S16 | 4. What Are Digital Twins? | Grounding It: Commercial Office Building |
+| M01_S17 | 4. What Are Digital Twins? | Structure Creates Intelligence (knowledge-graph) |
+| M01_S18 | 5. Digital Models vs. Twins | Section divider - Model vs Shadow vs Twin |
+| M01_S19 | 5. Digital Models vs. Twins | The Kritzinger Framework (dt-comparison-table) |
+| M01_S20 | 5. Digital Models vs. Twins | Digital Model |
+| M01_S21 | 5. Digital Models vs. Twins | Digital Shadow |
+| M01_S22 | 5. Digital Models vs. Twins | Digital Twin: Closing the Loop |
+| M01_S23 | 5. Digital Models vs. Twins | From Model to Twin: A Practical Path |
 | M01_S31 | 6. Your Learning Journey | Key Takeaways |
 | M01_S32 | 6. Your Learning Journey | Next Steps |
 | M01_S33 | 6. Your Learning Journey | End Slide - See you in Module 02 |

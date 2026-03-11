@@ -9,7 +9,7 @@
   <rect width="820" height="340" rx="14" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2"/>
 
   <!-- Title -->
-  <text x="410" y="36" text-anchor="middle" font-size="15" font-weight="700" fill="#1e293b">Structure Creates Intelligence — Knowledge Graph</text>
+  <text x="410" y="36" text-anchor="middle" font-size="15" font-weight="700" fill="#1e293b">Structure Creates Intelligence – Knowledge Graph</text>
 
   <!-- Legend -->
   <circle cx="240" cy="322" r="5" fill="#1d4ed8"/>

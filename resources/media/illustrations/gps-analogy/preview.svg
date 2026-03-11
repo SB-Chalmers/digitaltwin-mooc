@@ -9,7 +9,7 @@
   <rect width="860" height="420" rx="14" fill="#f8fafc" stroke="#e2e8f0" stroke-width="2"/>
 
   <!-- Title -->
-  <text x="430" y="36" text-anchor="middle" font-size="15" font-weight="700" fill="#1e293b">GPS Navigation — Digital Twin Analogy</text>
+  <text x="430" y="36" text-anchor="middle" font-size="15" font-weight="700" fill="#1e293b">GPS Navigation – Digital Twin Analogy</text>
 
   <!-- Physical World Panel (left) -->
   <rect x="30" y="56" width="370" height="280" rx="14" fill="#ffffff" stroke="#dc2626" stroke-width="2"/>

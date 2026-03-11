@@ -51,9 +51,48 @@ if [[ -f "$SYNC_SCRIPT" ]]; then
     fi
     echo ""
 else
-    echo "⚠️  sync_notes.py not found — skipping note injection"
+    echo "⚠️  sync_notes.py not found – skipping note injection"
     echo ""
 fi
+
+prepare_pdf_source() {
+    local input_file="$1"
+    local temp_file="$2"
+
+    # Replace illustration iframes with static SVG previews for PDF export.
+    # Keep iframe markup when no preview.svg exists.
+    REPO_ROOT_ENV="$PROJECT_ROOT" perl -0777 -pe '
+        my $repo_root = $ENV{"REPO_ROOT_ENV"} // ".";
+
+        s{<iframe\s+src="([^"]*resources/media/illustrations/[^"]*/index\.html)"([^>]*)>\s*</iframe>} {
+            my ($src, $attrs) = ($1, $2);
+            (my $preview = $src) =~ s/index\.html$/preview.svg/;
+
+            my $relative_preview = $preview;
+            $relative_preview =~ s{^.*?(resources/media/illustrations/)}{$1};
+
+            if (-f "$repo_root/$relative_preview") {
+                my $absolute_preview = "$repo_root/$relative_preview";
+                qq{<img src="$absolute_preview"$attrs alt="Illustration preview" loading="lazy" />};
+            } else {
+                qq{<iframe src="$src"$attrs></iframe>};
+            }
+        }gse;
+
+        # Normalize existing image paths for PDF export when slides use output-relative paths.
+        s{(<img\b[^>]*\ssrc=")([^"]*resources/[^"]+)(")} {
+            my ($prefix, $src, $suffix) = ($1, $2, $3);
+            my $relative_src = $src;
+            $relative_src =~ s{^.*?(resources/)}{$1};
+
+            if (-f "$repo_root/$relative_src") {
+                qq{$prefix$repo_root/$relative_src$suffix};
+            } else {
+                qq{$prefix$src$suffix};
+            }
+        }gse;
+    ' "$input_file" > "$temp_file"
+}
 
 build_slides() {
     local input_file="$1"
@@ -66,7 +105,18 @@ build_slides() {
     echo "📄 Building: $module_name ($format)"
     
     if [ "$format" = "pdf" ]; then
-        marp --pdf -o "$output_file" "$input_file"
+        local temp_input
+        temp_input="${input_file%.md}.pdf-tmp.md"
+
+        prepare_pdf_source "$input_file" "$temp_input"
+
+        local status=0
+        marp --pdf -o "$output_file" "$temp_input" || status=$?
+        rm -f "$temp_input"
+
+        if [ "$status" -ne 0 ]; then
+            return "$status"
+        fi
     else
         marp -o "$output_file" "$input_file"
     fi

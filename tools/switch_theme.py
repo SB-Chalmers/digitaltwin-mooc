@@ -3,7 +3,7 @@
 switch_theme.py
 ===============
 
-Switch the entire MOOC visual identity — slides, illustrations, and fonts —
+Switch the entire MOOC visual identity – slides, illustrations, and fonts –
 in a single command by applying a theme preset.
 
 Theme presets live in:  resources/themes/<name>.json
@@ -320,7 +320,7 @@ def update_illustrations(old_palette: dict, new_palette: dict, new_font: str,
                     # Check if this line defines a canonical variable
                     var_match = re.match(r'(--[\w-]+)\s*:', stripped)
                     if var_match and var_match.group(1) in canonical_var_names:
-                        continue  # Skip — already in canonical_root
+                        continue  # Skip – already in canonical_root
                     deduped_lines.append(line)
                 local_aliases = '\n'.join(deduped_lines)
             # Preserve local aliases if they exist (after dedup)
@@ -391,7 +391,7 @@ def main():
 
     if args.current:
         active = get_active_theme()
-        print(f"\n  Active theme: {active or '(unknown — run a theme to set)'}\n")
+        print(f"\n  Active theme: {active or '(unknown – run a theme to set)'}\n")
         return
 
     if not args.theme:

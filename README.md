@@ -16,7 +16,7 @@ For questions or suggestions, please open an issue in this repository.
 
 ## 🎨 Theming
 
-Switch the entire visual identity — slides, illustrations, and fonts — with one command:
+Switch the entire visual identity – slides, illustrations, and fonts – with one command:
 
 ```bash
 python tools/switch_theme.py              # list available themes

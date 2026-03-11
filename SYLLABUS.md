@@ -80,26 +80,28 @@ By the end of this course, participants will be able to:
    - Intended learning outcomes
    - Course format and evaluation
 
-2. **The "Why" of Digital Twins in AEC (5 min)**
+2. **History & Evolution in AEC (6 min)**
+   - Origins: NASA Apollo program and Dr. Michael Grieves
+   - AEC parallel evolution: CAD → BIM → IoT → convergence
+   - Contemporary examples and industry expert perspectives
+   - *📝 Links to Module 6 expert interviews*
+
+3. **The "Why" of Digital Twins in AEC (5 min)**
    - Common problems in AEC: repetitive tasks, siloed data, single source of truth
    - Benefits: what-if analysis, predictive maintenance, faster decision making, improved collaboration
    - When digital twins may not be the right solution
    - Cost vs. value considerations
    - *📝 Steve Brown input: "Why will people fund a digital twin?"*
 
-3. **What Are Digital Twins? (6 min)**
+4. **What Are Digital Twins? (6 min)**
    - Fundamental definition and components
    - Physical entity, virtual replica, information mechanism
    - Reference standards: DIN, ISO
    - *📝 Steve Brown input: Brief distinction between knowledge graph, ontology, and digital twin*
 
-4. **Digital Models vs. Digital Twins (6 min)**
+5. **Digital Models vs. Digital Twins (6 min)**
    - Data flow differences based on Kritzinger et al.
    - Classification and integration levels
-
-5. **History & Evolution in AEC (6 min)**
-   - Origins and contemporary examples
-   - Link to industry expert perspectives
 
 6. **Course Objectives & Roadmap (4 min)**
    - Module overview and progression

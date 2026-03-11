@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 280" width="980" height="280">
+  <defs>
+    <style>
+      text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+      .title { font-size: 14px; font-weight: 700; fill: #1f2937; }
+      .small { font-size: 10px; font-weight: 600; fill: #4b5563; }
+      .step { fill: #ffffff; stroke-width: 2; }
+      .s1 { stroke: #dc2626; fill: #fee2e2; }
+      .s2 { stroke: #0891b2; fill: #ecfeff; }
+      .s3 { stroke: #7c3aed; fill: #ede9fe; }
+      .s4 { stroke: #e35a1d; fill: #fff0e8; }
+      .s5 { stroke: #78c8be; fill: #e8faf7; }
+      .arrow { stroke: #7a7a80; stroke-width: 2; fill: none; marker-end: url(#arrow); }
+      .badge { fill: #f1f5f9; stroke: #cbd5e1; }
+    </style>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="9" refY="3" orient="auto">
+      <path d="M0,0 L10,3 L0,6 Z" fill="#7a7a80"/>
+    </marker>
+  </defs>
+
+  <rect x="1" y="1" width="978" height="278" rx="14" fill="#ffffff" stroke="#e5e7eb"/>
+  <text class="title" x="490" y="30" text-anchor="middle">Process-Centric Design Sequence</text>
+
+  <rect class="step s1" x="34" y="86" width="164" height="74" rx="12"/>
+  <text class="title" x="116" y="114" text-anchor="middle">Define Process</text>
+  <text class="small" x="116" y="132" text-anchor="middle">What service do we run?</text>
+
+  <rect class="step s2" x="218" y="86" width="164" height="74" rx="12"/>
+  <text class="title" x="300" y="114" text-anchor="middle">Map Actors</text>
+  <text class="small" x="300" y="132" text-anchor="middle">Roles and responsibilities</text>
+
+  <rect class="step s3" x="402" y="86" width="164" height="74" rx="12"/>
+  <text class="title" x="484" y="114" text-anchor="middle">Model Knowledge</text>
+  <text class="small" x="484" y="132" text-anchor="middle">Classes, properties, rules</text>
+
+  <rect class="step s4" x="586" y="86" width="164" height="74" rx="12"/>
+  <text class="title" x="668" y="114" text-anchor="middle">Integrate Data</text>
+  <text class="small" x="668" y="132" text-anchor="middle">ETL, quality, lineage</text>
+
+  <rect class="step s5" x="770" y="86" width="176" height="74" rx="12"/>
+  <text class="title" x="858" y="114" text-anchor="middle">Deploy and Iterate</text>
+  <text class="small" x="858" y="132" text-anchor="middle">Validate and improve</text>
+
+  <path class="arrow" d="M198 123 C206 123, 210 123, 218 123"/>
+  <path class="arrow" d="M382 123 C390 123, 394 123, 402 123"/>
+  <path class="arrow" d="M566 123 C574 123, 578 123, 586 123"/>
+  <path class="arrow" d="M750 123 C758 123, 762 123, 770 123"/>
+
+  <rect class="badge" x="142" y="194" width="136" height="24" rx="8"/>
+  <rect class="badge" x="292" y="194" width="138" height="24" rx="8"/>
+  <rect class="badge" x="444" y="194" width="120" height="24" rx="8"/>
+  <rect class="badge" x="578" y="194" width="138" height="24" rx="8"/>
+  <rect class="badge" x="730" y="194" width="150" height="24" rx="8"/>
+  <text class="small" x="210" y="210" text-anchor="middle">Outcome framing</text>
+  <text class="small" x="361" y="210" text-anchor="middle">Socio-technical scope</text>
+  <text class="small" x="504" y="210" text-anchor="middle">Ontology draft</text>
+  <text class="small" x="647" y="210" text-anchor="middle">Linked datasets</text>
+  <text class="small" x="805" y="210" text-anchor="middle">Operational twin loop</text>
+</svg>
