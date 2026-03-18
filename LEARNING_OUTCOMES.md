@@ -166,8 +166,8 @@ Upon successful completion of this MOOC, participants will be able to:
 
 **Key Topics:**
 - Industry expert perspectives (Steve Brown): what works, challenges, funding
-- Social perspectives (Naved Christensen): human factors, organizational change
-- Research expert insights: academic directions, emerging questions
+- Social perspectives (Navid Christensen): human factors, organizational change
+- Research/policy perspectives (Dessislava Petrova-Antonova): federated data spaces, EU policy, standardisation
 
 **Assessment:** 
 - Reflection questions (submitted)

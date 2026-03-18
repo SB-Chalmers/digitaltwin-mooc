@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Expert Three Lenses</title>
+  <style>
+    /* ============================================
+       Illustration: Expert Three Lenses
+
+       Three-card layout showing the Module 06
+       expert perspectives: Commercial/Technical
+       (Steve Brown), Social/Human-Centric (Navid
+       Christensen), Research/Policy (Dessislava
+       Petrova-Antonova). Card Grid pattern.
+       ============================================ */
+
+    :root {
+      /* ── Canonical palette (from palette.json) ── */
+      --color-physical: #dc2626;
+      --color-virtual:  #7c3aed;
+      --color-data:     #0891b2;
+      --color-sensor:   #78C8BE;
+      --color-command:  #FADA36;
+      --color-insight:  #E35A1D;
+      --color-text:     #27252A;
+      --color-text-secondary: #54545A;
+      --color-text-muted: #7A7A80;
+      --color-text-body: #3D3D42;
+      --color-text-inverse: #FAFAFA;
+      --color-bg:       #FAFAFA;
+      --color-card:     #ffffff;
+      --color-surface:  #F0F0F0;
+      --color-chart-fill: #F5F5F5;
+      --color-command-dark: #9A7000;
+      --color-primary-dark: #B8451A;
+      /* ── Derived palette (from palette.json) ── */
+      --color-physical-light-start: #fef2f2;
+      --color-physical-light-end:   #fee2e2;
+      --color-virtual-light-start:  #f5f3ff;
+      --color-virtual-light-end:    #ede9fe;
+      --color-data-light-start:     #ecfeff;
+      --color-data-light-end:       #cffafe;
+      --color-sensor-light-start:   #E8FAF7;
+      --color-sensor-light-end:     #C1F1E8;
+      --color-command-light-start:  #FFFDF0;
+      --color-command-light-end:    #FFF8D6;
+      --color-insight-light-start:  #FFF0E8;
+      --color-insight-light-end:    #FDDCCC;
+      --font: 'Montserrat', system-ui, -apple-system, sans-serif;
+      /* ── Motion & Easing Variables ── */
+      --ease-mech: cubic-bezier(0.87, 0, 0.13, 1);
+      --ease-data: cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    /* ── Material Icons (self-hosted) ── */
+    @font-face {
+      font-family: 'Material Icons Round';
+      font-style: normal;
+      font-weight: 400;
+      font-display: block;
+      src: url('../fonts/MaterialIconsRound.woff2') format('woff2');
+    }
+
+    .material-icon {
+      font-family: 'Material Icons Round';
+      font-weight: normal;
+      font-style: normal;
+      font-size: 22px;
+      line-height: 1;
+      letter-spacing: normal;
+      text-transform: none;
+      display: inline-block;
+      white-space: nowrap;
+      word-wrap: normal;
+      direction: ltr;
+      -webkit-font-feature-settings: 'liga';
+      font-feature-settings: 'liga';
+      -webkit-font-smoothing: antialiased;
+      color: currentColor;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font);
+      background: var(--color-bg);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 16px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 920px;
+    }
+
+    /* ============================================
+       Header
+       ============================================ */
+    .header {
+      text-align: center;
+      margin-bottom: 16px;
+      opacity: 0;
+      animation: fadeInUp 0.5s var(--ease-mech) 0.05s forwards;
+    }
+
+    .header-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--color-text);
+      margin-bottom: 4px;
+    }
+
+    .header-sub {
+      font-size: 11px;
+      color: var(--color-text-muted);
+    }
+
+    /* ============================================
+       Card Grid
+       ============================================ */
+    .card-grid {
+      display: flex;
+      gap: 16px;
+      align-items: stretch;
+    }
+
+    .expert-card {
+      flex: 1;
+      border-radius: 14px;
+      border: 2px solid;
+      padding: 16px 14px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04), 0 8px 24px rgba(0, 0, 0, 0.06);
+      opacity: 0;
+      animation: fadeInUp 0.5s var(--ease-mech) forwards;
+      transition: transform 0.2s, box-shadow 0.2s;
+      cursor: default;
+    }
+
+    .expert-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08), 0 12px 32px rgba(0, 0, 0, 0.12);
+    }
+
+    /* Card 1 – Steve / Technology */
+    .card-tech {
+      border-color: var(--color-insight);
+      background: linear-gradient(135deg, var(--color-insight-light-start), var(--color-insight-light-end));
+      animation-delay: 0.15s;
+    }
+
+    /* Card 2 – Navid / People */
+    .card-people {
+      border-color: var(--color-sensor);
+      background: linear-gradient(135deg, var(--color-sensor-light-start), var(--color-sensor-light-end));
+      animation-delay: 0.3s;
+    }
+
+    /* Card 3 – Dessislava / Governance */
+    .card-gov {
+      border-color: var(--color-data);
+      background: linear-gradient(135deg, var(--color-data-light-start), var(--color-data-light-end));
+      animation-delay: 0.45s;
+    }
+
+    /* ============================================
+       Card Internals
+       ============================================ */
+    .card-icon-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-icon-circle {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .card-icon-circle .material-icon {
+      font-size: 22px;
+    }
+
+    .card-tech .card-icon-circle {
+      background: var(--color-insight);
+      color: var(--color-text-inverse);
+    }
+
+    .card-people .card-icon-circle {
+      background: var(--color-sensor);
+      color: var(--color-text-inverse);
+    }
+
+    .card-gov .card-icon-circle {
+      background: var(--color-data);
+      color: var(--color-text-inverse);
+    }
+
+    .card-lens-label {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .card-tech .card-lens-label { color: var(--color-insight); }
+    .card-people .card-lens-label { color: var(--color-sensor); }
+    .card-gov .card-lens-label { color: var(--color-data); }
+
+    .card-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--color-text);
+      line-height: 1.3;
+    }
+
+    .card-role {
+      font-size: 10px;
+      color: var(--color-text-muted);
+      margin-top: -4px;
+    }
+
+    .card-divider {
+      height: 1px;
+      background: var(--color-surface);
+    }
+
+    .card-question {
+      font-size: 11px;
+      font-style: italic;
+      color: var(--color-text-body);
+      line-height: 1.4;
+      padding: 0 2px;
+    }
+
+    .card-themes {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-top: auto;
+    }
+
+    .card-themes li {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 10.5px;
+      color: var(--color-text-body);
+      font-weight: 600;
+    }
+
+    .theme-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .card-tech .theme-dot { background: var(--color-insight); }
+    .card-people .theme-dot { background: var(--color-sensor); }
+    .card-gov .theme-dot { background: var(--color-data); }
+
+    .card-module-tag {
+      display: inline-block;
+      font-size: 8.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-top: 4px;
+      align-self: flex-start;
+    }
+
+    .card-tech .card-module-tag {
+      background: var(--color-insight);
+      color: var(--color-text-inverse);
+    }
+
+    .card-people .card-module-tag {
+      background: var(--color-sensor);
+      color: var(--color-text-inverse);
+    }
+
+    .card-gov .card-module-tag {
+      background: var(--color-data);
+      color: var(--color-text-inverse);
+    }
+
+    /* ============================================
+       Animations
+       ============================================ */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .card-grid { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container" role="img" aria-label="Three expert lenses on digital twins: Technology (Steve Brown), People (Navid Christensen), Governance (Dessislava Petrova-Antonova)">
+
+    <div class="header">
+      <div class="header-title">Three Lenses on Digital Twins</div>
+      <div class="header-sub">Module 06 — Expert Perspectives</div>
+    </div>
+
+    <div class="card-grid">
+
+      <!-- Card 1: Steve Brown — Commercial / Technical -->
+      <div class="expert-card card-tech">
+        <div class="card-icon-row">
+          <div class="card-icon-circle">
+            <span class="material-icon">settings</span>
+          </div>
+          <div class="card-lens-label">Technology</div>
+        </div>
+        <div class="card-name">Steve Brown</div>
+        <div class="card-role">Head of Digital Twins, Sweco Group</div>
+        <div class="card-divider"></div>
+        <div class="card-question">"How do we make digital twins scalable and profitable?"</div>
+        <ul class="card-themes">
+          <li><span class="theme-dot"></span>Tactical vs. strategic ROI</li>
+          <li><span class="theme-dot"></span>Twin the process, not the asset</li>
+          <li><span class="theme-dot"></span>Ontologies &amp; graph databases</li>
+          <li><span class="theme-dot"></span>Web3 &amp; smart contracts</li>
+        </ul>
+        <div class="card-module-tag">Module 5 partner</div>
+      </div>
+
+      <!-- Card 2: Navid Christensen — Social / Human-Centric -->
+      <div class="expert-card card-people">
+        <div class="card-icon-row">
+          <div class="card-icon-circle">
+            <span class="material-icon">groups</span>
+          </div>
+          <div class="card-lens-label">People</div>
+        </div>
+        <div class="card-name">Navid Christensen</div>
+        <div class="card-role">Architect &amp; Methodology Lead, White Arkitekter</div>
+        <div class="card-divider"></div>
+        <div class="card-question">"Who is the twin actually for, and will they trust it?"</div>
+        <ul class="card-themes">
+          <li><span class="theme-dot"></span>Digital Layers vs. Digital Twins</li>
+          <li><span class="theme-dot"></span>Silent data &amp; unstructured signals</li>
+          <li><span class="theme-dot"></span>Trust, participation, accessibility</li>
+          <li><span class="theme-dot"></span>Malmö Generate District</li>
+        </ul>
+        <div class="card-module-tag">Challenges M1–2</div>
+      </div>
+
+      <!-- Card 3: Dessislava Petrova-Antonova — Research / Policy -->
+      <div class="expert-card card-gov">
+        <div class="card-icon-row">
+          <div class="card-icon-circle">
+            <span class="material-icon">policy</span>
+          </div>
+          <div class="card-lens-label">Governance</div>
+        </div>
+        <div class="card-name">Dessislava Petrova-Antonova</div>
+        <div class="card-role">Assoc. Prof., Sofia University / GATE Institute</div>
+        <div class="card-divider"></div>
+        <div class="card-question">"How do standards and policy enable city-scale twins?"</div>
+        <ul class="card-themes">
+          <li><span class="theme-dot"></span>Sofia City Digital Twin pilot</li>
+          <li><span class="theme-dot"></span>EU Data Strategy &amp; Data Spaces</li>
+          <li><span class="theme-dot"></span>Federated data space ecosystems</li>
+          <li><span class="theme-dot"></span>Standardisation &amp; semantics</li>
+        </ul>
+        <div class="card-module-tag">Module 4 partner</div>
+      </div>
+
+    </div>
+  </div>
+</body>
+</html>

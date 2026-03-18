@@ -499,6 +499,46 @@
       },
       "created": "2026-02-24",
       "updated": "2026-03-04"
+    },
+    {
+      "id": "expert-three-lenses",
+      "title": "Expert Three Lenses",
+      "description": "Three-card layout showing Module 06 expert perspectives: Technology (Steve Brown), People (Navid Christensen), Governance (Dessislava Petrova-Antonova) with driving questions and key themes",
+      "path": "expert-three-lenses/",
+      "modules": ["06"],
+      "tags": ["concept", "comparison", "expert"],
+      "author": "TBD",
+      "animated": true,
+      "parameters": {
+        "animationSpeed": "normal"
+      },
+      "dimensions": {
+        "width": 920,
+        "height": 320,
+        "aspectRatio": "92:32"
+      },
+      "created": "2026-03-04",
+      "updated": "2026-03-04"
+    },
+    {
+      "id": "expert-360-view",
+      "title": "Expert 360° Synthesis View",
+      "description": "SVG node graph with three outer perspective nodes (Technology, People, Governance) converging on a central Successful Digital Twin node, with animated data-flow packets on each edge",
+      "path": "expert-360-view/",
+      "modules": ["06"],
+      "tags": ["concept", "connection", "expert"],
+      "author": "TBD",
+      "animated": true,
+      "parameters": {
+        "animationSpeed": "normal"
+      },
+      "dimensions": {
+        "width": 760,
+        "height": 420,
+        "aspectRatio": "76:42"
+      },
+      "created": "2026-03-04",
+      "updated": "2026-03-04"
     }
   ],
   "tags": {
@@ -524,6 +564,7 @@
     "ontology": "Ontology & semantic structure visuals",
     "integration": "Data integration & ETL visuals",
     "etl": "Extract-Transform-Load pipeline visuals",
-    "erd": "Entity-Relationship Diagram visuals"
+    "erd": "Entity-Relationship Diagram visuals",
+    "expert": "Expert interview & perspective visuals"
   }
 }

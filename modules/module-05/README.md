@@ -154,7 +154,7 @@ module-05/
 
 **Module 6: Expert Perspectives**
 - Industry expert interview: Steve Brown
-- Industry expert interview: Naved Christensen
+- Industry expert interview: Navid Christensen
 - Research expert interview
 - Connecting expert insights to your capstone project
 

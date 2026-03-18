@@ -329,15 +329,15 @@ By the end of this course, participants will be able to:
    - The funding and motivation question
    - Future directions
 
-3. **Interview: Industry Expert – Naved Christensen (10 min)**
+3. **Interview: Industry Expert – Navid Christensen (10 min)**
    - Social perspective of digital twins
    - Human factors in implementation
    - Organizational change management
 
-4. **Interview: Research Expert (8 min)**
-   - Academic research directions
-   - Higher-level perspective on the field
-   - Emerging research questions
+4. **Interview: Research Expert – Dessislava Petrova-Antonova (8 min)**
+   - Sofia City Digital Twin pilot and the GATE Institute
+   - EU policy as enabler: Data Act, GAIA-X, Data Spaces
+   - Federated data space ecosystems and standardisation
 
 5. **Module Recap & Reflection (3 min)**
    - Key themes from experts
