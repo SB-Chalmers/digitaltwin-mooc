@@ -26,7 +26,7 @@ footer: ''
 </div>
 
 <!-- NOTES
-Hello, and welcome! My name is Sanjay Somanath. I'm a postdoctoral researcher at Chalmers University of Technology in Gothenburg, Sweden, and I'll be your guide through this course on Digital Twins in Architecture, Engineering, and Construction.
+Hello, and welcome! My name is Sanjay Somanath, and I'll be your guide through this course on Digital Twins and AI Fundamentals - for Architecture, Engineering, and Construction professionals.
 -->
 
 ---
@@ -53,7 +53,7 @@ Hello, and welcome! My name is Sanjay Somanath. I'm a postdoctoral researcher at
 <!-- NOTES
 Before we dive in, let me ask you a question. Have you ever walked into a building and wondered: how is this place actually performing? Not how the architect intended it to perform-how is it *actually* doing, right now, with real people using it every day?
 
-That's the kind of question digital twins help us answer. And over the next seven weeks, this course-brought to you by Chalmers and the Digital Twin Cities Centre-will give you the tools to understand, evaluate, and even begin designing digital twin solutions for the built environment.
+That's the kind of question digital twins help us answer. And over the next seven weeks, this course will give you the tools to understand, evaluate, and even begin designing digital twin solutions for the built environment.
 -->
 
 ---
@@ -83,9 +83,9 @@ By the end, you'll be able to describe what digital twins are (and aren't), iden
 </div>
 
 <!-- NOTES
-Each week follows a consistent rhythm: video lectures like this one, some reading, discussion activities, and a short quiz. Nothing overwhelming-about three to four hours per week.
+Each week follows a consistent rhythm: video lectures like this one, some reading, discussion activities, and a short quiz. Nothing overwhelming (pause) about three to four hours per week.
 
-One quick tip before we start: feel free to use the playback speed controls. Speed me up, slow me down-whatever works for you.
+One quick tip before we start: feel free to use the playback speed controls. Speed up or slow down the video - whatever works for you.
 
 Let's start with some context-where did this idea come from, and how did it find its way into the world of buildings and infrastructure?
 -->
@@ -125,7 +125,7 @@ Coins "Digital Twin" in Product Lifecycle Management
 </div>
 
 <!-- NOTES
-The origin story is actually pretty dramatic. It starts with NASA, during the Apollo program in the 1960s.
+The origin story starts with NASA, during the Apollo program in the 1960s.
 
 When you're sending astronauts to the moon, you need a way to troubleshoot problems when the actual spacecraft is hundreds of thousands of miles away. NASA's solution? Build detailed physical and digital replicas on the ground. When something went wrong in space, engineers could test solutions on the replica before radioing instructions to the crew.
 
@@ -206,7 +206,7 @@ Throughout this course, practitioners share what works, what's hard, and where t
 </div>
 
 <!-- NOTES
-Throughout this course, you'll hear directly from industry experts who are building and operating digital twins in real AEC projects. They'll share what works, what's hard, and where the field is heading.
+Later in this course, you'll hear directly from industry experts who are building and operating digital twins in real AEC projects. They'll share what works, what's hard, and where the field is heading.
 -->
 
 ---

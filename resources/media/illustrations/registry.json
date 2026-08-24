@@ -539,6 +539,47 @@
       },
       "created": "2026-03-04",
       "updated": "2026-03-04"
+    },
+    {
+      "id": "hybrid-energy-coupling",
+      "title": "Hybrid Energy Model Coupling",
+      "description": "Top-down TIMES city energy system model and bottom-up UBEM building energy model converging through the Digital Twin City Platform (DTCP) coupling layer",
+      "path": "hybrid-energy-coupling/",
+      "modules": [],
+      "tags": ["concept", "integration", "energy"],
+      "author": "TBD",
+      "animated": true,
+      "parameters": {
+        "animationSpeed": "normal"
+      },
+      "dimensions": {
+        "width": 900,
+        "height": 700,
+        "aspectRatio": "9:7"
+      },
+      "created": "2026-03-18",
+      "updated": "2026-03-18"
+    },
+    {
+      "id": "dt-how-it-works",
+      "title": "How Digital Twins Work",
+      "description": "Closed-loop operational cycle showing the four stages of a working digital twin: Sense (sensors capture state), Model (virtual replica updates), Analyse (insights generated), Act (commands sent back), with animated data streams flowing clockwise around a central Digital Twin hub",
+      "path": "dt-how-it-works/",
+      "modules": ["01"],
+      "tags": ["concept", "core", "introduction", "data"],
+      "author": "TBD",
+      "animated": true,
+      "parameters": {
+        "animationSpeed": "normal",
+        "showStreams": true
+      },
+      "dimensions": {
+        "width": 860,
+        "height": 520,
+        "aspectRatio": "86:52"
+      },
+      "created": "2026-04-01",
+      "updated": "2026-04-01"
     }
   ],
   "tags": {
@@ -565,6 +606,7 @@
     "integration": "Data integration & ETL visuals",
     "etl": "Extract-Transform-Load pipeline visuals",
     "erd": "Entity-Relationship Diagram visuals",
-    "expert": "Expert interview & perspective visuals"
+    "expert": "Expert interview & perspective visuals",
+    "energy": "Energy systems & modelling visuals"
   }
 }

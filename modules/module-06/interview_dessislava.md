@@ -1,3 +1,23 @@
+
+Continuouse development of digital twin
+Results from analysis and simulation are also presented in the digital twin and this is something like a cycle
+This is visualised to municipalities 
+
+DS for smart communities
+Pilot for PEDs
+Use-case for climate change mitigation
+
+Mobility dataspaces as another example
+Aim is mobility as a service
+PT , Micromobility providers (e-scooters)
+Lower climate impact.
+
+Add to technnical content Module 4 - What is data space
+This is not centralised data storage...
+Highlight some components - Like connector components
+Governance mechanisms.
+
+
 # Interview Guide: Assoc. Prof. Dessislava Petrova-Antonova
 
 **Module:** 6 — Expert Perspectives (Section 4: Research Expert, ~8 min)  

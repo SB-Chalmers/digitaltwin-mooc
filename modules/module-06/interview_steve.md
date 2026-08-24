@@ -1,3 +1,9 @@
+Introduction as Entrepreunur and Practitioner
+Concentric circles
+Life cycle 
+Tactical and strategic
+
+
 # Interview Guide: Steve Brown — Industry Expert on Ontologies & Digital Twins
 
 **Module:** 6 — Expert Perspectives (Section 2: Industry Expert, ~12 min)  
@@ -52,117 +58,106 @@ Together, the three interviews give students a 360° view: technology, governanc
 
 ## 4. Interview Questions
 
-### Part A: Introduction & The Industry Reality (~5 min)
+### Part A: Introduction & Framing (~4 min)
 
-*Establish Steve's commercial background, contrast manufacturing with AEC, and define the financial realities of digital twins.*
+*Let Steve introduce himself in his own words, then build depth by tracing how his thinking on digital twins has evolved across industries. Leave headroom — the meatier digital-twin questions follow in Part B.*
 
-**Q1. Manufacturing vs. AEC**
-> Steve, you've served as a Global CTO in manufacturing before leading Digital Twins at Sweco. How does the AEC industry's approach to digital twins compare to what you experienced in manufacturing?
+**Q1. Who you are, and how you came to digital twins**
+> Steve, could you tell our students who you are and how you've been working with digital twins? Feel free to set the scene — we'll go deep on specific concepts shortly.
 
-- *Goal: Set the stage — surface how far ahead manufacturing is and what AEC can learn. Shows students the broader industry context.*
-- *Supports: MLO6.2, LO4*
-
-**Q2. Tactical vs. strategic twins**
-> You often distinguish between "tactical" and "strategic" twins. For an AEC professional trying to build a business case, what is the difference in effort, and more importantly, the difference in Return on Investment?
-
-- *Goal: Give students a framework for thinking about scope and ROI. Directly relevant to Capstone 2 (project specification, value proposition).*
-- *Supports: LO4, LO8, MLO6.1*
-
-**Q3. The "zero marginal cost" goal**
-> You've mentioned that the first digital twin a company builds is essentially an R&D expense. How does an organisation move from that expensive first prototype to achieving "zero marginal cost" on subsequent twins?
-
-- *Goal: Address scalability and commercial reality. Students need to understand that repeatability — not a single showcase — is what makes digital twins viable.*
-- *Supports: LO4, LO8, MLO6.2*
-
----
-
-### Part B: The Core Philosophy — Twinning the Process (~5 min)
-
-*Challenge the conventional thinking of simply making 3D models of buildings. Directly reinforces Module 5's process-oriented design approach.*
-
-**Q4. "We don't twin the asset, we twin the process"**
-> One of your most striking statements is: "We don't twin the asset, we twin the process." Can you explain to our students why twinning a physical asset is a trap, and what happens when you focus on the process instead?
-
-- *Goal: The centrepiece question. Deepens Module 5 Section 5 (process-centric modelling) and Steve's quote from slide M05_S26. Directly supports Capstone 1 preparation.*
-- *Supports: LO7, MLO6.1, MLO6.2*
-
-**Q5. Ontologies over data models**
-> You've called rigid data models the "root cause of all evil" when it comes to data silos, advocating instead for ontologies. In simple terms, how does an ontology solve the silo problem?
-
-- *Goal: Reinforce Module 5 Section 2 (point-to-point vs. ontology-mediated integration) with a provocative practitioner take.*
-- *Supports: LO7, LO2, MLO6.1*
-
-**Q6. Why graph databases?**
-> You strongly advise against buying a digital twin platform if it isn't built on a graph database. Why are traditional relational databases insufficient for managing the built environment?
-
-- *Goal: Technical depth that goes beyond Module 5's ontology content into the infrastructure layer (connects to Module 3 platforms). Gives students a concrete technology criterion for Capstone 2.*
-- *Supports: LO5, MLO6.2*
-
-**Q7. Ontology vs. knowledge graph vs. digital twin**
-> People use "ontology," "knowledge graph," and "digital twin" almost interchangeably. How do you distinguish them in practice?
-
-- *Goal: Reinforce definitional clarity from Modules 1–2. Steve was flagged in the syllabus specifically for this distinction.*
-- *Supports: LO2, MLO6.2*
-
----
-
-### Part C: Federated Supply Chains & Value (~5 min)
-
-*Explore how value is created across organisations. Bridges Module 5 (integration) with Module 7 (future trends) and connects to Dessislava's interview on federated data spaces.*
-
-**Q8. Network value**
-> You talk about the value of a digital twin network scaling exponentially — network theory. Can you give an example of how federating data across different stakeholders — like you've done with the Swedish rail networks or LKAB — creates value that a single siloed twin cannot?
-
-- *Goal: Real-world federated twin example. Complements Dessislava's Sofia city twin perspective with an infrastructure/supply chain angle.*
-- *Supports: MLO6.1, MLO6.2, LO5*
-
-**Q9. Who pays for the city twin?**
-> When we scale up to the "Smart City" level, it's a mix of autonomous enterprises, citizens, and municipalities. Commercially speaking, who actually pays for a Smart City Digital Twin, and where should a city start?
-
-- *Goal: Address the funding and governance question at city scale. Connects to Module 1's cost-vs-value discussion and Module 4's urban scale considerations.*
-- *Supports: LO4, LO8, MLO6.1*
-
----
-
-### Part D: The Future — Web3 & Smart Contracts (~5 min)
-
-*Look ahead at how digital twins will change the business of construction. Feeds directly into Module 7 (Future Trends).*
-
-**Q10. Beyond visualisation — digital twins as B2B enablers**
-> Many people think the "Metaverse" is just VR headsets. You argue it's actually about B2B transactions. How do digital twins act as the enabler for Web3 in the AEC industry?
-
-- *Goal: Reframe digital twins from dashboards to transactional infrastructure. Expands students' understanding of what twins can become.*
-- *Supports: MLO6.2, LO5*
-
-**Q11. Smart contracts in action**
-> Could you walk us through a future scenario where a digital twin triggers a smart contract on a blockchain? How will this change procurement, supply chain logistics, and automated payments on a construction site?
-
-- *Goal: Concrete future scenario that makes Web3 tangible for AEC students. Directly feeds Module 7 (emerging technologies, AI/ML/advanced analytics).*
+- *Goal: Open conversationally. Let Steve establish credibility (entrepreneur, practitioner, Global CTO in manufacturing, now Head of Digital Twins at Sweco) without over-scripting.*
 - *Supports: MLO6.2*
 
+**Q2. When did "digital twins" become digital twins?**
+> When did you first start working with what are now called "digital twins" — even if the term didn't exist yet? And how has the work itself changed since then?
+
+- *Goal: Anchor the concept historically. Helps students see digital twins as an evolving idea, not a fixed product category. Opens door to smart city / lifecycle framing.*
+- *Supports: LO2, MLO6.2*
+
+**Q3. What is a digital twin to you — and is the definition evolving?**
+> Definitions of "digital twin" vary widely across vendors, researchers, and practitioners. What is a digital twin to you today, and do you think that definition is still evolving?
+
+- *Goal: Reinforce Module 1–2 definitional work with a practitioner's lens. Allow Steve to bring in his "concentric circles" and "lifecycle" framing if he wishes.*
+- *Supports: LO2, MLO6.1*
+
+**Q4. Manufacturing vs. AEC**
+> You've been a Global CTO in manufacturing before leading Digital Twins at Sweco. How does the AEC industry's approach to digital twins compare to what you experienced in manufacturing — and what can AEC learn from that gap?
+
+- *Goal: Bridge from manufacturing maturity to AEC reality. Sets up the "twin the process" theme in Part B.*
+- *Supports: MLO6.2, LO4*
+
 ---
 
-### Part E: Wrap-Up / Rapid Fire (~3 min)
+### Part B: Three Core Themes (~8 min)
 
-*Quick, memorable closes.*
+*The heart of the interview. Three provocative themes that students should carry into their capstones.*
 
-**Q12. The biggest trap**
-> What is the most expensive mistake you see AEC companies make when they first try to implement a digital twin?
+**Q5. Theme 1 — Twin the process, not the product**
+> One of your most striking statements is: "We don't twin the asset, we twin the process." Why is twinning a physical asset a trap, and what changes when you focus on the process instead?
 
-- *Goal: Memorable war-story takeaway. Students remember failure stories more than best-practice checklists.*
+- *Goal: Centrepiece question. Deepens Module 5 Section 5 (process-centric modelling) and Steve's quote on slide M05_S26. Directly supports Capstone 1.*
+- *Supports: LO7, MLO6.1, MLO6.2*
+
+**Q6. Theme 2 — Ontology-driven twins vs. digital models**
+> You've called rigid data models the "root cause of all evil" behind data silos, and advocate ontologies instead. In simple terms, what makes an ontology-driven digital twin fundamentally different from a digital model — and why does that distinction matter commercially?
+
+- *Goal: Reinforce Module 5 Section 2 (point-to-point vs. ontology-mediated integration) and Module 1–2 definitional clarity (model / shadow / twin). Lets Steve distinguish ontology, knowledge graph, and digital twin if he chooses.*
+- *Supports: LO2, LO7, MLO6.1*
+
+**Q7. Theme 3 — Who pays for the digital twin?**
+> Every digital twin project eventually runs into the same question: who pays? How do you help clients build a business case — and how does that conversation change between a single building, a portfolio, and a smart city?
+
+- *Goal: Address funding, ROI, and governance across scales. Connects Module 1 (cost vs. value), Module 4 (urban scale), and Capstone 2 (project specification).*
+- *Supports: LO4, LO8, MLO6.1*
+
+---
+
+### Part C: Digital Twins in Practice (~5 min)
+
+*Move from philosophy to execution. Give students concrete guidance on how to actually start, own, and run a digital twin programme.*
+
+**Q8. Where should one start?**
+> Imagine an AEC firm or a city department that has decided they want a digital twin but doesn't yet have one. Should they hire a consultant, build internally, or buy an off-the-shelf platform — and what determines the right answer?
+
+- *Goal: Practical decision framework. Connects to Module 3 (platform selection) and Capstone 2 (team and technology choices).*
+- *Supports: LO5, LO8, MLO6.1*
+
+**Q9. Who should own the digital twin?**
+> Within an organisation, who should own the digital twin — IT, facilities, operations, the design team, or someone else? And what changes when ownership crosses organisational boundaries (e.g., a federated city twin)?
+
+- *Goal: Surface the governance question. Bridges to Dessislava's interview on federated data spaces.*
+- *Supports: LO5, LO8, MLO6.2*
+
+**Q10. Who operates the digital twin?**
+> Ownership is one thing — but who actually operates and maintains the twin day-to-day? What skills and roles are needed on that operating team?
+
+- *Goal: Separate strategic ownership from operational responsibility. Directly relevant to Capstone 2 team structure.*
+- *Supports: LO5, LO8, MLO6.2*
+
+---
+
+### Part D: Wrap-Up (~3 min)
+
+*Memorable closes — lessons learned, missing skills, and where the field is going.*
+
+**Q11. Mistakes to learn from**
+> Looking back at projects you've seen or led, what are the most expensive or instructive mistakes AEC organisations make when they first try to implement a digital twin?
+
+- *Goal: War-story takeaway. Students remember failure stories more than checklists.*
 - *Supports: MLO6.1, MLO6.2*
 
-**Q13. The missing skill**
-> What is the one technical or strategic skill that today's BIM coordinators need to learn if they want to lead digital twin projects tomorrow?
+**Q12. The missing skill**
+> What is the one technical or strategic skill that someone leading a digital twin project today needs to learn — but most don't yet have?
 
-- *Goal: Actionable career advice for the target audience (facility managers, BIM specialists, AEC students).*
+- *Goal: Actionable career advice for BIM specialists, facility managers, and AEC students.*
 - *Supports: MLO6.2, LO5*
 
-**Q14. The one-sentence answer**
-> If an executive asks you "Why do we need an ontology?", what is your one-sentence answer?
+**Q13. The next few years**
+> Looking ahead, how do you see the next few years pan out for digital twin projects in AEC and cities? What should our students be preparing for?
 
-- *Goal: Quotable soundbite that students can take away and use themselves. Perfect clip for social media or course promo.*
-- *Supports: LO7, MLO6.2*
+- *Goal: Forward-looking close. Bridges naturally into Module 7 (future trends, Web3, federated supply chains).*
+- *Supports: MLO6.2, LO4*
+
 
 ---
 
