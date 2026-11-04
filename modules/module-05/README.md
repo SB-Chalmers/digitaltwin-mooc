@@ -1,179 +1,47 @@
-# Module 5: Data, Ontologies, & Integration
+# Module 5: Data, Ontologies & Integration
 
-## Overview
+**Week 5 · eight short videos, about 31 minutes · readings, a guided exercise, a forum post and two quizzes (3 to 4 hours in total, plus starting Capstone 1)**
 
-This module addresses the semantic layer that gives a digital twin its intelligence. While Modules 3 and 4 covered the technology stack and spatial data, this module focuses on how to **structure knowledge** so that data from different sources can be combined, queried, and reasoned about. You'll learn what ontology-driven digital twins are, how to design an ontology shaped around processes and existing data, and how to connect heterogeneous data sources into a coherent digital twin workflow. The module also introduces the first capstone project, where you'll design your own ontology for an AEC digital twin.
+This is the course's ontology module. It picks up where Module 4 stopped: the twin doesn't know that "Lab 3", "Room C3.012" and "Building 7" are the same place. Told from the side of the people who use the building, it follows Sam, the university's digital twin developer, as they work out why Lab 3 keeps getting too hot. Every asset reports OK; what's failing is a process. That idea, *twin the process, not the asset*, runs through the whole module: how to design an ontology, connect real data to it, and use it to ground AI. Capstone 1 starts this week; Capstone 2 opens in week 6.
 
-**Content Partner:** Steve Brown
+**Content partner:** Steve Brown
 
-## Learning Objectives
+## Learning outcomes
 
-By the end of this module, you will be able to:
-- Explain what makes ontology-driven digital twins different from hardcoded integrations (MLO5.1)
-- Design an ontology shaped around processes and existing data sources (MLO5.2)
-- Apply data integration principles to digital twin workflows (MLO5.3)
-- Identify when to reuse existing ontologies vs. create new ones
-- Describe how ontologies enable flexibility and extensibility over the lifecycle of a twin
-- Recognise the role of creativity and domain knowledge in ontology design
+By the end of this module you will be able to:
 
-## Content Structure
+- **MLO5.1** Explain what makes ontology-driven digital twins different (supports LO7)
+- **MLO5.2** Design an ontology shaped around processes and existing data (supports LO7)
+- **MLO5.3** Apply data integration principles to digital twin workflows (supports LO5, LO6)
+- **MLO5.4** Assess how AI tools can help draft, map and query an ontology, and how their output must be checked (supports LO7, LO9)
 
-### Video Lectures (~30 minutes total)
+## Videos
 
-1. **Module Introduction (2 min)**
-   - Connection to Modules 3 and 4
-   - Why data structure matters for digital twins
-   - Module learning objectives
+| | Video | Length | What it covers |
+|---|---|---|---|
+| 5.1 | Lab 3 is too hot again | 3 min | One room, four names; every asset OK but the comfort process failing; "twin the process, not the asset" |
+| 5.2 | What an ontology is | 5 min | Adapters versus one shared vocabulary; classes, properties and rules (the rule that catches Room C3.020); why ontologies last |
+| 5.3 | The method | 5 min | Tables or processes; the five steps (process, questions, concepts, diagram, data and check); four occupant processes |
+| 5.4 | Drawing it | 4 min | Reading an ERD with the process at the centre; reusing BOT, Brick, SOSA and RealEstateCore; standards you'll meet |
+| 5.5 | Beyond the asset | 3 min | The same idea at city scale; services; sharing heat demand with Robin |
+| 5.6 | Getting data in | 5 min | Sam's platform; ETL with a complaint; personal data; four quality traps; batch or streaming |
+| 5.7 | AI on top of the twin | 4 min | A student's question, with and without the graph; AI drafts an ontology, people check it |
+| 5.8 | Recap and the capstones | 2 min | Four takeaways; both capstone briefs |
 
-2. **What Makes Ontology-Driven Digital Twins Different? (6 min)**
-   - The hardcoded integration problem
-   - What an ontology actually is (classes, properties, relationships)
-   - Comparison: point-to-point integration vs. ontology-mediated approach
-   - Flexibility, extensibility, and reuse
-   - Brief survey of existing ontologies in AEC (Brick Schema, RealEstateCore, BOT, SSN/SOSA)
+## Activities
 
-3. **Creating an Ontology (8 min)**
-   - Start from processes, not from data
-   - Identifying entities and relationships from use cases
-   - Describing and documenting your ontology
-   - Building incrementally – start small, extend later
-   - Worked example: energy optimisation ontology for an office building
+- [Readings](resources/readings.md): about 45 minutes
+- [Capstone 1 starter kit](../capstones/resources/capstone-1-starter-kit.md): template, the Lab 3 example filled in, rubric notes and common mistakes
+- Guided exercise (optional): the Lab 3 sketch, then compare with the model answer in the starter kit
+- Discussion forum (week 5 checkpoint, encouraged): post your capstone process, competency questions and a first sketch, and comment on two others
+- Critique an AI-drafted ontology (optional, in the readings)
+- [Practice quiz and graded quiz 5](resources/quiz-questions.md): 5 questions each; the graded quiz allows up to 3 attempts
+- **Capstone 1** is released (due end of week 6), with its own intro and instructions videos in [`modules/capstones/`](../capstones/). Capstone 2 opens in week 6 with Module 6.
 
-4. **Data Integration Principles (6 min)**
-   - Connecting heterogeneous data sources to your ontology
-   - Mapping raw data to ontology concepts
-   - Data flow and transformation basics (ETL / streaming)
-   - Quality, validation, and provenance
-   - Dealing with missing or inconsistent data
+## Files
 
-5. **Creativity in Digital Twin Design (5 min)**
-   - Thinking beyond the asset – processes, services, occupants
-   - Process-oriented vs. asset-oriented modelling
-   - Innovation opportunities: combining domains that haven't been connected before
-   - Examples of creative ontology design in practice
+- `script.md`: the video script with slide and camera cues (v2.2)
+- `slides/`: the PowerPoint deck and the script that builds it (see `slides/README.md`)
+- `resources/`: readings and quizzes
 
-6. **Module Recap & Summary (3 min)**
-   - Key takeaways
-   - Connection to Capstone Project 1
-   - Preparation for Module 6 expert interviews
-
-### Reading Materials (25–35 minutes)
-- Overview of Brick Schema and RealEstateCore
-- W3C introduction to ontologies and linked data
-- Data integration patterns for building digital twins
-- Capstone Project 1 brief and rubric
-
-### Interactive Activities (30–45 minutes)
-- **Ontology Sketching Exercise**: Draft an entity-relationship diagram for a building use case
-- **Data Source Mapping Activity**: Map available data sources to ontology concepts
-- **Discussion Forum**: Share your ontology sketch and get peer feedback
-
-### Assessment
-- **Ungraded Quiz**: 5 multiple-choice questions for self-assessment (unlimited attempts)
-- **Graded Module Quiz**: 5 multiple-choice questions (up to 3 attempts)
-- **Passing Score**: 70%
-- **Capstone Project 1 Released** (due Week 6)
-
-## Estimated Time
-
-| Activity | Duration |
-|----------|----------|
-| Video Lectures | 30 minutes |
-| Reading Materials | 25–35 minutes |
-| Interactive Activities | 30–45 minutes |
-| Quizzes | 20 minutes |
-| **Total** | **~2–2.5 hours** |
-
-## Prerequisites
-
-- Completion of Modules 1–4
-- Understanding of digital twin components and data flow (Module 1–2)
-- Familiarity with technology platforms and spatial data (Modules 3–4)
-- No prior ontology or semantic web experience required
-
-## Key Terms
-
-- **Ontology**: A formal, shared specification of concepts, properties, and relationships in a domain
-- **Class**: A category of things in the ontology (e.g., Room, Sensor, HVACZone)
-- **Property**: An attribute of a class or a relationship between classes
-- **Instance**: A specific entity belonging to a class (e.g., Room-401, TemperatureSensor-12)
-- **Brick Schema**: An open-source ontology for buildings and their subsystems
-- **RealEstateCore**: An ontology for smart buildings based on DTDL
-- **BOT (Building Topology Ontology)**: A W3C ontology describing spatial building structure
-- **SSN/SOSA**: W3C ontologies for sensors, observations, and actuators
-- **Entity-Relationship Diagram (ERD)**: A visual representation of entities and their relationships
-- **ETL**: Extract, Transform, Load – a data integration pattern
-- **Linked Data**: A method of publishing structured data so it can be interlinked across systems
-- **SPARQL**: A query language for querying data stored in RDF/ontology format
-- **Data Provenance**: Tracking where data came from, how it was transformed, and when
-
-## Resources
-
-### Required Resources
-All materials are provided within this module through the course platform.
-
-### Additional Resources
-- [Brick Schema](https://brickschema.org/) – open-source smart building ontology
-- [RealEstateCore](https://doc.realestatecore.io/) – smart building ontology for Azure Digital Twins
-- [W3C Building Topology Ontology (BOT)](https://w3c-lbd-cg.github.io/bot/) – spatial building structure
-- [W3C SSN/SOSA](https://www.w3.org/TR/vocab-ssn/) – sensor and observation ontology
-- [Protégé](https://protege.stanford.edu/) – open-source ontology editor (optional)
-
-### Tools and Software
-- Any diagramming tool for ERDs (draw.io, Lucidchart, Miro, or pen and paper)
-- Protégé ontology editor (optional, for hands-on exploration)
-
-## Module Structure in Repository
-
-```
-module-05/
-├── README.md              # This file – module overview
-├── script.md              # Video narration script
-├── slides/                # Presentation slides
-│   ├── README.md          # Slide reference and descriptions
-│   └── slides.md          # Marp slide deck
-└── resources/             # Additional materials
-    ├── readings.md        # Recommended readings
-    └── quiz-questions.md  # Quiz question bank
-```
-
-## Connection to Other Modules
-
-### Building on Modules 1–4
-- Module 1 introduced the three-component model → Module 5 shows how ontologies structure the virtual replica
-- Module 2 emphasised that relationships create value → Module 5 formalises those relationships
-- Module 3 covered platforms (Azure DT, GIS) → Module 5 shows the semantic layer those platforms rely on
-- Module 4 covered spatial data and standards → Module 5 connects spatial ontologies (CityGML, BOT) to building ontologies (Brick, REC)
-
-### Preparing for Modules 6–7
-- Module 6 expert interviews will reference ontology design decisions in real projects
-- Module 7 roadmap exercise builds on the ontology and integration skills from this module
-- Capstone Project 1 (released this week) directly applies MLO5.2 and MLO5.3
-
-## Next Module
-
-**Module 6: Expert Perspectives**
-- Industry expert interview: Steve Brown
-- Industry expert interview: Navid Christensen
-- Research expert interview
-- Connecting expert insights to your capstone project
-
-## Getting Help
-
-- Use the discussion forum for questions
-- Review the FAQ section
-- Contact course support for technical issues
-
-## Instructor Notes
-
-*For course developers and instructors:*
-- Ground every concept in AEC examples – avoid abstract semantic web theory
-- Emphasise the pragmatic: "start from processes, not from data models"
-- Use the worked example (energy optimisation) as a through-line for Sections 2–4
-- Connect to Steve Brown's perspective: "It's always about relationships of concepts and logical processes"
-- Prepare students for Capstone 1 by walking through the ERD requirements during Section 3
-- Ontology design is inherently creative – encourage experimentation over perfection
-
----
-
-*Last updated: March 2026*
+Animations for the deck are in `resources/media/animations/m05-*`.

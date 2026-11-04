@@ -1,241 +1,206 @@
-# Module 5: Quiz Questions
+# Module 5: Quizzes
 
-## Quiz Overview
+Two quizzes, both written against the Module 5 learning outcomes and the v2.0 script. The graded quiz uses AEC scenarios rather than recall (see the assessment table in `SYLLABUS.md`).
 
-- **Number of Questions**: 10 (5 ungraded self-assessment + 5 graded)
-- **Question Types**: Multiple choice
-- **Passing Score**: 70% (for graded quiz)
-- **Attempts**: Unlimited (ungraded), Up to 3 (graded)
-- **Time Limit**: None (untimed)
-- **Resources**: Closed book (rely on module content)
+| | Practice quiz | Graded quiz 5 |
+|---|---|---|
+| Questions | 5 multiple choice | 5 multiple choice, drawn from a pool of 10 |
+| Counts towards the grade | No | Yes (part of the 40% for module quizzes) |
+| Attempts | Unlimited | Up to 3 |
+| Feedback | Explanation after each answer | Score after each attempt; explanations after the last attempt |
 
----
+**How the graded pool works.** Each graded slot (G1 to G5) has two versions, a and b (G2 also has a third, c, set on a construction site), that test the same outcome at the same level with a different scenario. Each attempt draws one version per slot, so a learner sees five questions and the attempts differ. Shuffle the answer options, except where a question says *Keep the options in this order*.
 
-## Ungraded Self-Assessment Questions
-
-### Question U1: Why Ontologies?
-
-**What is the primary advantage of ontology-mediated integration over point-to-point integration?**
-
-A) It eliminates the need for any data transformation  
-B) Each new system needs only one mapping to the shared vocabulary, scaling linearly  
-C) It requires fewer sensors in the building  
-D) It only works with one data source at a time  
-
-**Correct Answer**: B
-
-**Explanation**: Point-to-point integration scales quadratically – every new system requires adapters to every existing system. Ontology-mediated integration requires each system to map to the shared vocabulary once, scaling linearly (O(n) instead of O(n²)). Data transformation is still needed (the mapping), but it's done once per system rather than once per pair.
+**Learning outcomes**
+- MLO5.1: Explain what makes ontology-driven digital twins different (supports LO7)
+- MLO5.2: Design an ontology shaped around processes and existing data (supports LO7)
+- MLO5.3: Apply data integration principles to digital twin workflows (supports LO5, LO6)
+- 🤖 MLO5.4: Assess how AI tools can help draft, map and query an ontology, and how their output must be validated (supports LO7, LO9)
 
 ---
 
-### Question U2: Ontology Components
+## Practice quiz (ungraded)
 
-**An ontology defines three core elements. Which of the following is NOT one of them?**
+### P1. Four names, one room (MLO5.1 · Understand)
 
-A) Classes – categories of things (e.g., Room, Sensor)  
-B) Properties – attributes and relationships (e.g., hasArea, locatedIn)  
-C) Constraints – rules about valid relationships  
-D) Algorithms – computational methods for analysing data  
+**The BMS calls a room "Lab 3", the BIM "C3.012" and the booking system "CHEM-2.12", and a complaint in the campus app calls it "the lab next to the stairs". What does an ontology-driven twin do about it?**
 
-**Correct Answer**: D
+A) Renames the room in every system to the same name
+B) Writes an adapter between each pair of systems that use different names
+C) Gives the room one identity and maps each name to it once
+D) Keeps only the BIM name and ignores the others
 
-**Explanation**: An ontology defines Classes (categories), Properties (attributes and relationships), and Constraints (rules about what is valid). Algorithms are part of the application layer that uses the ontology – they are not part of the ontology itself.
+**Answer: C.** Each system keeps its own name; the ontology gives the room one identity and each system is mapped to it once. Renaming everything (A) rarely works across vendors, and pairwise adapters (B) grow with the square of the number of systems.
 
----
+### P2. What's in an ontology (MLO5.1 · Remember)
 
-### Question U3: Ontology Design Starting Point
+**Which three things make up an ontology?**
 
-**When creating an ontology for a digital twin, the recommended starting point is:**
+A) Classes, properties and rules
+B) Tables, columns and keys
+C) Sensors, gateways and dashboards
+D) Geometry, materials and costs
 
-A) The database schema of the existing BMS  
-B) The processes and use cases the twin needs to support  
-C) An exhaustive list of every piece of equipment in the building  
-D) The naming conventions used by the facility management team  
+**Answer: A.** Classes are the kinds of things, properties link them, and rules say what must hold. Tables and columns (B) are how one database stores data, not a shared vocabulary.
 
-**Correct Answer**: B
+### P3. Where to start (MLO5.2 · Understand)
 
-**Explanation**: Starting from processes ensures the ontology captures what the twin needs to *do* – the concepts and relationships required by its use cases. Starting from existing data structures (A, C, D) risks mirroring one system's structure rather than modelling the domain.
+**You're designing an ontology for a new twin. What is the best first step?**
 
----
+A) Turn each table in the existing BMS export into a class in the ontology
+B) List every asset in the building
+C) Choose a graph database
+D) Pick one process and write the questions the twin must answer
 
-### Question U4: Existing AEC Ontologies
+**Answer: D.** Start from the process and its competency questions; the classes come from the questions. Copying tables (A) mirrors one vendor's database, and an asset list (B) has no purpose.
 
-**Which ontology is specifically designed for building topology – defining spatial containment relationships like Building → Storey → Space?**
+### P4. Dead or empty? (MLO5.3 · Understand)
 
-A) Brick Schema  
-B) RealEstateCore  
-C) BOT (Building Topology Ontology)  
-D) SSN/SOSA  
+**A dashboard shows zero people in Lab 4 all week. It turns out the occupancy sensor stopped sending data on Monday. Which check should have caught it?**
 
-**Correct Answer**: C
+A) Consistency
+B) Completeness
+C) Provenance
+D) Timeliness
 
-**Explanation**: BOT (Building Topology Ontology), developed by W3C, focuses on spatial structure with concepts like `bot:Building`, `bot:Storey`, and `bot:Space` and their containment relationships. Brick Schema covers building operations (sensors, equipment, zones). RealEstateCore targets commercial real estate. SSN/SOSA covers sensor observations in a domain-independent way.
+**Answer: B.** Completeness asks whether everything that should be reporting actually is. A silent sensor read as zero looks like a normal value, which is why "no data" and "zero" need to be told apart.
 
----
+### P5. Grounding (MLO5.4 · Understand)
 
-### Question U5: Data Quality
+**Why does a campus assistant give better answers when it's grounded in the twin's knowledge graph?**
 
-**A temperature sensor in a building stopped reporting data three days ago. The analytics platform shows the zone's occupancy as "zero" for those three days. Which data quality dimension is most directly at issue?**
+A) It answers from facts it can look up and cite
+B) The graph makes the AI model larger
+C) The graph replaces the AI model
+D) It stops the assistant from answering questions about rooms it doesn't know
 
-A) Completeness  
-B) Consistency  
-C) Timeliness  
-D) Provenance  
-
-**Correct Answer**: C
-
-**Explanation**: Timeliness refers to whether data is arriving when expected. A sensor that silently stops reporting creates a gap that can be misinterpreted – "no data" looks like "value is zero." Completeness is also relevant (the data is missing), but the core issue is that the system failed to detect the stale data and distinguish absence from a zero reading.
-
----
-
-## Graded Module Quiz Questions
-
-### Question G1: ETL Process
-
-**In the ETL process for digital twin data integration, the "Transform" step is responsible for:**
-
-A) Extracting raw data from BMS via BACnet or MQTT  
-B) Mapping raw data to ontology concepts, converting units, and normalising timestamps  
-C) Storing transformed data in a graph database or time-series database  
-D) Visualising data on a dashboard for facility managers  
-
-**Correct Answer**: B
-
-**Explanation**: Transform is the middle step of ETL. It maps raw data to ontology concepts (e.g., "AHU-3A" becomes an instance of `AirHandlingUnit`), converts units (°F to °C), and normalises timestamps to UTC. Extract (A) pulls data from sources. Load (C) stores processed data. Visualisation (D) is a downstream application, not part of ETL.
+**Answer: A.** Grounded, the model follows the links in the graph and can show where each fact came from. On its own, it produces fluent answers it can't check.
 
 ---
 
-### Question G2: Ontology Benefits
+## Graded quiz 5 (pool of 10, five drawn per attempt)
 
-**A building undergoes renovation: the old chiller is removed and a new, more efficient chiller is installed. In an ontology-driven digital twin, what changes are needed?**
+### G1a. A new analytics tool (MLO5.1 · Apply)
 
-A) The entire ontology must be redesigned from scratch  
-B) The chiller instance is decommissioned and a new instance is created; the ontology structure stays the same  
-C) A new point-to-point adapter must be written for every system connected to the chiller  
-D) The ontology cannot handle equipment changes without a new version  
+**A campus has six systems connected pair by pair with adapters. A new analytics tool must talk to all of them. How many new connections are needed, compared with an ontology-mediated setup?**
 
-**Correct Answer**: B
+A) 1 adapter versus 6 mappings
+B) 15 adapters versus 6 mappings
+C) The same number either way
+D) 6 adapters versus 1 mapping
 
-**Explanation**: This illustrates the extensibility benefit of ontologies. The class `Chiller` and its relationships (`partOf` HVACSystem, `serves` Zones) remain unchanged. Only the instance data is updated – the old chiller is archived, the new one is registered. The ontology structure is stable; only instances change.
+**Answer: D.** Pairwise, the new tool needs an adapter to each of the six existing systems. With a shared ontology, it needs one mapping to the ontology.
+
+### G1b. Five systems (MLO5.1 · Apply)
+
+**A campus has five systems that must all exchange data with each other. How many adapters are needed if each pair is connected directly, and how many mappings with a shared ontology?**
+
+A) 10 adapters versus 5 mappings
+B) 5 adapters versus 10 mappings
+C) 25 adapters versus 1 mapping
+D) 5 adapters versus 5 mappings
+
+**Answer: A.** Five systems make ten pairs, so ten adapters. With a shared ontology, each system is mapped once: five mappings. Adapters grow with the square of the number of systems; mappings grow with the number.
+
+### G2a. Twin the process (MLO5.2 · Analyse)
+
+**Every asset serving a lecture room reports OK, yet students complain every week that it's too hot during full lectures. What would a process-first ontology add that an asset list lacks?**
+
+A) More detailed geometry of the room
+B) A separate class for each sensor brand
+C) A comfort process linking the room, its bookings and air supply, with a measure
+D) A complaint class with a free-text field, linked to the building, the floor and the date
+
+**Answer: C.** The problem is in the process, not any single asset. Modelling the process, with its measure and what it involves, makes the failure visible and queryable. Complaints linked only to the building (D) can't be connected to the room or its bookings.
+
+### G2b. The cost of comfort (MLO5.2 · Analyse)
+
+**Alex asks: what does comfort cost per square metre in the chemistry building compared with the library? Why can't a list of assets and their energy meters answer that?**
+
+A) The meters measure energy, not cost, so they need a price feed before they can answer
+B) Comfort is a service: it must be modelled, linking rooms, use, energy and conditions
+C) The library and the chemistry building use different BMS vendors
+D) It needs a 3D model of both buildings
+
+**Answer: B.** No single system knows what "comfort" is. Modelling it as a service that links spaces, use, energy and conditions lets the twin answer the question. A price feed (A) still leaves nothing that says which energy delivered comfort to which rooms.
+
+### G2c. Before the ceiling closes (MLO5.2 · Analyse)
+
+**During the 2035 refit, the contractor must check every new duct and fume cupboard exhaust before the ceilings close, and the twin should show what's still open. Which is the best starting point for its ontology?**
+
+A) One class per drawing sheet, so every inspection can point to a sheet
+B) An inspection process with a measure (open defects when a ceiling closes), linked to spaces, ducts, inspections and defects, each defect located in a space
+C) The contractor's spreadsheet columns, each turned into a class
+D) A list of every duct with its size and supplier
+
+**Answer: B.** The thing that can fail is a process, closing ceilings with defects still open, so the process and its measure come first, with only the classes it needs. A duct list (D) and spreadsheet columns (C) describe things or one tool's storage, not what the twin is for. Modelled this way, the checked ducts hand over to the operations twin as a verified as-built.
+
+### G3a. Reading an ERD (MLO5.2 · Apply)
+
+**In an ERD, a line from Booking to Room is marked "many to one". What does it say?**
+
+A) A room can have only one booking
+B) Many bookings per room; each booking is for exactly one room
+C) A booking can be for many rooms, and each room can have only one
+D) Bookings and rooms are the same class
+
+**Answer: B.** Cardinality reads at both ends: many bookings per room, exactly one room per booking.
+
+### G3b. Serving rooms (MLO5.2 · Apply)
+
+**In Sam's ERD, a line from Air handling unit to Room labelled "serves" is marked "one to many". What does it say?**
+
+A) Each room is served by many air handling units at the same time
+B) An air handling unit serves exactly one room
+C) Rooms and air handling units are the same class
+D) One unit can serve many rooms; each room is served by one
+
+**Answer: D.** Read both ends: one unit, many rooms. That's AHU-2 serving Labs 1–6.
+
+### G4a. A complaint on its way in (MLO5.3 · Apply)
+
+**A complaint arrives from the campus app: "the lab next to the stairs on floor two is too hot", with the sender's name and a local time. Which transformation fits the module's approach?**
+
+A) Map it to Room C3.012, convert the time to UTC, drop the name
+B) Store the message as it is, including the name, so that nothing is lost
+C) Discard it, because free text can't be mapped
+D) Store it only in the campus app
+
+**Answer: A.** The mapping turns source data into ontology terms (a Complaint about Room C3.012 at a UTC time) and keeps only what the process needs. Storing the name (B) adds personal data the twin doesn't need.
+
+### G4b. A reading on its way in (MLO5.3 · Apply)
+
+**The BMS sends "Lab 3, 80.8 °F". The twin's ontology records temperatures in degrees Celsius on rooms. What should the mapping do?**
+
+A) Store 80.8 as it is, since the number is correct
+B) Discard readings that aren't in °C
+C) Convert it to 27.1 °C and record it as an observation of Room C3.012
+D) Ask the BMS vendor to switch the units to Celsius in every building on campus
+
+**Answer: C.** The mapping turns each source's names and units into the ontology's terms, once, on the way in. Stored as it is (A), 80.8 would look like an impossible temperature next to the Celsius readings.
+
+### G5a. AI-drafted ontology (MLO5.4 · Evaluate)
+
+**An assistant drafts an ontology from complaint tickets. It includes "Draught" as a type of Room and the relation Room isAbout Complaint. What should the team do?**
+
+A) Accept it, because the AI read all the tickets
+B) Have someone who knows the building fix it, then run the rules
+C) Reject the whole draft and start again by hand, since AI makes things up
+D) Ask a second AI to approve it
+
+**Answer: B.** AI drafts are a useful starting point, but a person who knows the domain has to check them. Here, one class is invented (Draught isn't a room) and one relation is backwards (a complaint is about a room).
+
+### G5b. AI-drafted mappings (MLO5.4 · Evaluate)
+
+**Sam asks an assistant to map 412 BMS point names to the ontology. It finishes in a minute. A spot check finds "SAT" (supply air temperature) mapped to "Saturday" on three points. What's the best next step?**
+
+A) Accept the mapping, since three errors in 412 points is under one per cent
+B) Discard it and map all 412 points by hand
+C) Have a BMS expert check a sample, fix the pattern, then re-run
+D) Ask a larger model to do the mapping again
+
+**Answer: C.** The assistant saved most of the work, but its errors follow patterns, and a pattern found three times is probably elsewhere too. A person who knows the BMS checks it and the rules catch what's left. Accepting it (A) lets wrong data into the twin; a larger model (D) still needs checking.
 
 ---
 
-### Question G3: IFC-to-Ontology Mapping
-
-**When mapping IFC data from a BIM model to a building ontology, which of the following describes a common challenge?**
-
-A) IFC has no concept of spatial structure  
-B) IFC relationship classes (e.g., IfcRelContainedInSpatialStructure) may not map directly to the ontology's simpler relationship properties  
-C) IFC files cannot be read by modern software  
-D) Ontologies cannot represent spatial concepts  
-
-**Correct Answer**: B
-
-**Explanation**: IFC uses explicit relationship classes (e.g., `IfcRelContainedInSpatialStructure`) that express containment through intermediate objects, while ontologies typically use direct properties (e.g., `containedIn`). This structural difference makes mapping non-trivial and requires explicit documentation. IFC does model spatial structure (A is false), can be read by modern tools (C is false), and ontologies handle spatial concepts well (D is false).
-
----
-
-### Question G4: Process-Centric vs. Asset-Centric
-
-**A process-centric ontology includes a concept called `CoolingProcess` that links an air handling unit, a chilled water loop, and a set of zones. What type of question does this enable that a purely asset-centric ontology cannot easily answer?**
-
-A) "What is the current temperature reading of sensor AHU-3A?"  
-B) "What happens to occupant comfort if the chiller is taken offline for maintenance?"  
-C) "How many air handling units are installed in the building?"  
-D) "When was sensor AHU-3A last calibrated?"  
-
-**Correct Answer**: B
-
-**Explanation**: A process-centric ontology captures the functional purpose of equipment and how components work together to deliver outcomes. This enables reasoning about the impact of changes – "if the chiller goes offline, which CoolingProcesses are affected, and which zones lose comfort?" An asset-centric model can answer questions about individual assets (A, C, D) but lacks the functional relationships to reason about process-level impacts.
-
----
-
-### Question G5: Integration Patterns
-
-**A building digital twin uses streaming integration for live BMS sensor data and batch integration for quarterly BIM model updates. Which statement best explains this design choice?**
-
-A) Streaming is always superior to batch, so it should be used for everything  
-B) Sensor data requires real-time processing for operational decisions, while BIM geometry changes infrequently and can be imported periodically  
-C) Batch integration is only used when streaming technology is unavailable  
-D) BIM models are too small for streaming and must be processed in bulk  
-
-**Correct Answer**: B
-
-**Explanation**: The choice between streaming and batch depends on the use case. Sensor data drives real-time decisions (fault detection, optimisation), so it must be processed as it arrives. BIM geometry changes rarely (renovations, not every second), so periodic batch imports are appropriate and simpler to implement. Most digital twins use a combination of both patterns matched to data characteristics.
-
----
-
-## Additional Question Bank (for Quiz Variety)
-
-### Question A1: Brick Schema
-
-**Brick Schema was developed primarily for which purpose?**
-
-A) Architectural visualisation and rendering  
-B) Describing buildings, their subsystems, and operational points (sensors, setpoints, commands)  
-C) Structural engineering analysis  
-D) Urban planning and zoning compliance  
-
-**Correct Answer**: B
-
-**Explanation**: Brick Schema is an open-source ontology for describing buildings, their subsystems, and the points (sensors, setpoints, commands) that connect them. It was developed for building operations – energy management, fault detection, and occupant comfort – not for visualisation, structural analysis, or urban planning.
-
----
-
-### Question A2: Cross-Domain Ontologies
-
-**Connecting a building digital twin to a transportation ontology could enable which of the following insights?**
-
-A) Understanding how employee commuting patterns affect peak energy demand and ventilation needs  
-B) Determining the structural load capacity of the building  
-C) Calculating the architectural aesthetics score of the facade  
-D) Measuring the acoustic performance of interior walls  
-
-**Correct Answer**: A
-
-**Explanation**: Cross-domain connections reveal insights that neither domain can provide alone. Commuting patterns affect when people arrive, which drives peak occupancy, which determines ventilation requirements and energy demand. This is only possible when ontologies are composable and extensible across domain boundaries.
-
----
-
-### Question A3: Incremental Ontology Design
-
-**An ontology for a building digital twin starts with Version 1 covering spatial structure and HVAC topology. Version 2 adds fault detection concepts. Why is this incremental approach recommended?**
-
-A) It is cheaper to buy separate software licences for each version  
-B) Each version extends the previous one without breaking existing functionality, managing complexity progressively  
-C) Regulatory requirements demand versioned ontologies  
-D) Version 1 must be deleted before Version 2 can be created  
-
-**Correct Answer**: B
-
-**Explanation**: Incremental versioning manages complexity by building the ontology progressively. Each version adds concepts for new use cases (fault detection, IAQ) while keeping existing classes and relationships intact. No existing functionality breaks – the ontology is extended, not rewritten. This mirrors how real buildings add capabilities over time.
-
----
-
-### Question A4: Data Provenance
-
-**Why is data provenance particularly important in a digital twin used for operational decision-making?**
-
-A) It makes the data look more professional in reports  
-B) It allows tracing each piece of data back to its source for debugging, auditing, and stakeholder trust  
-C) It reduces the total amount of storage needed  
-D) It eliminates the need for data quality checks  
-
-**Correct Answer**: B
-
-**Explanation**: Provenance records where each value came from and when. When a digital twin drives operational decisions (adjusting setpoints, scheduling maintenance), stakeholders need confidence in the data. If something goes wrong, provenance allows tracing the chain of evidence. This is essential for debugging, compliance auditing, and building trust with operators who rely on the twin's outputs.
-
----
-
-### Question A5: Service-Oriented Modelling
-
-**A service-oriented ontology includes a `ComfortService` concept that maps comfort delivery to assets, energy consumption, and occupant satisfaction. Which stakeholder perspective does this primarily serve?**
-
-A) The HVAC engineer who needs to calibrate individual sensors  
-B) The building owner or facility manager who needs to understand cost, performance, and occupant experience  
-C) The architect who designed the original HVAC layout  
-D) The construction contractor who installed the ductwork  
-
-**Correct Answer**: B
-
-**Explanation**: Service-oriented modelling aligns with the building owner or facility manager's perspective – they care about outcomes (comfort, cost per m², satisfaction) rather than individual equipment details. It enables questions like "How much does comfort cost?" which are strategic decisions. Engineers (A) benefit from asset-centric views; architects (C) and contractors (D) typically need design-time rather than operations-time models.
+*Quiz bank version 3 · 31 October 2026 · graded pool of ten; answer letters balanced (see the quiz review)*

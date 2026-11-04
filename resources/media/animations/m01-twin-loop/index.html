@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>M01 · The loop in Alex's building</title>
+<link rel="stylesheet" href="../_shared/stage.css">
+<style>
+  .ttl { font-size: 40px; font-weight: 700; }
+  .row { font-size: 30px; font-weight: 600; }
+  .lab { font-size: 24px; font-weight: 700; fill: #5D5C72; }
+  .ahu { font-size: 26px; font-weight: 700; fill: #FFFFFF; text-anchor: middle; }
+  .flow { font-size: 30px; font-weight: 600; text-anchor: middle; }
+  .chipT { font-size: 24px; font-weight: 700; text-anchor: middle; }
+  .ok { font-size: 30px; font-weight: 700; fill: #237F7C; }
+  .muted { font-size: 26px; fill: #5D5C72; }
+  .sched { font-size: 28px; font-weight: 700; fill: #FFFFFF; }
+  .step { font-size: 30px; font-weight: 700; text-anchor: middle; }
+</style>
+</head>
+<body>
+<svg id="stage" viewBox="0 0 1760 720" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="160%">
+      <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#1C1B33" flood-opacity="0.10"/>
+    </filter>
+    <marker id="headT" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#237F7C"/></marker>
+    <marker id="headP" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#4E479D"/></marker>
+    <marker id="headI" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#1C1B33"/></marker>
+    <clipPath id="avClip"><circle cx="0" cy="0" r="38"/></clipPath>
+  </defs>
+
+  <g id="phys"></g>
+
+  <!-- the twin: it knows what serves what -->
+  <g id="panel">
+    <rect width="800" height="560" rx="24" fill="#FFFFFF" stroke="#DDDBEA" stroke-width="2" filter="url(#shadow)"/>
+    <rect width="800" height="84" rx="24" fill="#4E479D"/><rect y="60" width="800" height="24" fill="#4E479D"/>
+    <text x="36" y="56" class="ttl" style="fill:#FFFFFF">Alex’s digital twin</text>
+    <g id="dateChip" transform="translate(600 22)">
+      <rect width="168" height="42" rx="21" fill="#FFFFFF" fill-opacity="0.18"/>
+      <text x="84" y="30" class="chipT" style="fill:#FFFFFF">holidays</text>
+    </g>
+
+    <g id="whatIf">
+      <rect x="20" y="96" width="760" height="244" rx="18" fill="#FDF6E7" stroke="#E0A12E" stroke-width="3" stroke-dasharray="12 10"/>
+      <g transform="translate(36 316)"><rect width="136" height="36" rx="18" fill="#E0A12E"/><text x="68" y="26" class="chipT" style="fill:#1C1B33;font-size:22px">what-if</text></g>
+    </g>
+    <g id="schema"></g>
+
+    <g id="ask" transform="translate(36 356)">
+      <g transform="translate(38 46)">
+        <circle r="38" fill="#F5F4FA"/>
+        <g clip-path="url(#avClip)"><g transform="scale(0.26) translate(-150 -150)">
+          <path d="M40 310 C40 228 92 204 150 204 C208 204 260 228 260 310 Z" fill="#4E479D"/>
+          <rect x="134" y="160" width="32" height="50" rx="12" fill="#B9785A"/>
+          <ellipse cx="150" cy="128" rx="48" ry="54" fill="#C98B6B"/>
+          <path d="M101 132 C96 82 126 66 152 68 C186 68 206 92 200 132 C192 110 172 98 150 100 C128 100 110 112 101 132 Z" fill="#2B2540"/>
+        </g></g>
+      </g>
+      <path d="M96 4 H712 A16 16 0 0 1 728 20 V76 A16 16 0 0 1 712 92 H112 A16 16 0 0 1 96 76 V54 L84 46 L96 38 Z" fill="#F5F4FA"/>
+      <text x="120" y="40" class="row">What if we cut ventilation in the</text>
+      <text x="120" y="78" class="row">empty labs over the holidays?</text>
+    </g>
+
+    <g id="results" transform="translate(36 476)">
+      <text y="24" class="muted">energy</text>
+      <rect x="110" y="4" width="260" height="26" rx="13" fill="#F5F4FA"/>
+      <rect id="energyBar" x="110" y="4" width="260" height="26" rx="13" fill="#E0A12E"/>
+      <text id="energyT" x="386" y="28" class="ok">−40%</text>
+      <text id="safeT" x="0" y="72" class="ok">✓ fume cupboards stay safe</text>
+    </g>
+  </g>
+
+  <g id="flowIn">
+    <path id="inPath" d="M560 230 C660 150 800 140 890 180" fill="none" stroke="#237F7C" stroke-width="5" stroke-linecap="round"/>
+    <text x="720" y="130" class="flow" style="fill:#237F7C">live data</text>
+  </g>
+  <g id="flowOut">
+    <path id="outPath" d="M890 500 C800 560 660 560 560 500" fill="none" stroke="#4E479D" stroke-width="5" stroke-linecap="round"/>
+  </g>
+  <g id="packets"></g>
+  <g id="sched">
+    <rect x="-150" y="-30" width="300" height="60" rx="30" fill="#4E479D" filter="url(#shadow)"/>
+    <text x="0" y="10" class="sched" text-anchor="middle">new schedule</text>
+  </g>
+
+  <!-- the loop, step by step -->
+  <g id="steps">
+    <g id="s1" transform="translate(60 616)"><rect width="250" height="60" rx="30"/><text x="125" y="41" class="step">measure</text></g>
+    <path id="a12" d="M322 646 H368" stroke="#B9B7C9" stroke-width="4" stroke-linecap="round" marker-end="url(#headI)"/>
+    <g id="s2" transform="translate(380 616)"><rect width="250" height="60" rx="30"/><text x="125" y="41" class="step">test it</text></g>
+    <path id="a23" d="M642 646 H688" stroke="#B9B7C9" stroke-width="4" stroke-linecap="round" marker-end="url(#headI)"/>
+    <g id="s3" transform="translate(700 616)"><rect width="250" height="60" rx="30"/><text x="125" y="41" class="step">act</text></g>
+    <path id="loopBack" d="M950 646 C1010 646 1010 712 900 712 H110 C40 712 30 676 52 652" fill="none" stroke="#1C1B33" stroke-width="4" stroke-linecap="round"/>
+  </g>
+</svg>
+<div id="hud"></div>
+<script src="../_shared/timeline.js"></script>
+<script src="scene.js"></script>
+</body>
+</html>

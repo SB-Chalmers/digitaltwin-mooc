@@ -1,0 +1,63 @@
+# Reading footnotes: which slide draws on which reading.
+#
+#   module-NN:
+#     "<[SLIDE: …] cue in script.md>": <ref key from modules/module-NN/resources/readings.md>
+#
+# The footnote shows "READING N.n · Short cite" under the slide title. The build fails if a key
+# isn't in that module's readings.md; resources/tools/course_terms.py --check also lists readings no slide cites.
+# Only cite where the slide really draws on the source (a definition, framework, figure or quote).
+# Interview quotes and the course's own (made-up) campus figures are not readings: no footnote.
+
+module-01:
+  "Not always the answer": gemini2018
+  "The ISO definition": iso30173
+  "Not everything called a twin is one": kritzinger2018
+  "From Apollo to buildings": grieves2017
+  "Twins in AEC today": opoku2021
+
+module-02:
+  "Where the three words come from": kritzinger2018
+  "Maturity levels": klar2024
+  "What the standards say": iso30173
+  "Instance and aggregate": grieves2017
+  "Federation": gemini2018
+  "Planned against actual": bosche2010
+  "Who keeps it alive?": gemini2018
+
+module-03:
+  "Five layers": deng2021
+  "One reading's journey": tang2019
+  "Four jobs": lu2020anomaly
+  "Job 1 · A model of how things connect": azuredt
+  "On site, in seconds": shi2016
+  "Format is not meaning": ifc
+
+module-04:
+  "Coordinate systems": qgis
+  "Vector and raster": qgis
+  "What changes as you zoom out": ketzler2020
+  "A picture or the data?": standards
+  "Level of detail": kutzner2020
+  "An open urban platform": standards
+  "Where BIM and GIS don't match": liu2017
+
+module-05:
+  "What an ontology is": noy2001
+  "Five steps": noy2001
+  "Reading an ERD": chen1976
+  "Don't start from scratch": rasmussen2021
+  "Standards you'll meet": pauwels2017
+  "Ask the twin": pan2024
+
+module-06:
+  "A data space": dssc
+  "Who's behind this": petrova2024
+  "Alex's roadmap": arup2019
+  "Silence is data too": arnstein1969
+
+module-07:
+  "The EU AI Act": aiact
+  "Cloud or local?": ollama
+  "The EPBD": epbd
+  "Passport and logbook": logbook2020
+  "Data you can get and share": dataact

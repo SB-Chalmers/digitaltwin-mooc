@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>M01 · Meet Alex</title>
+<link rel="stylesheet" href="../_shared/stage.css">
+</head>
+<body>
+<svg id="stage" viewBox="0 0 1760 720" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="160%">
+      <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#1C1B33" flood-opacity="0.10"/>
+    </filter>
+    <clipPath id="avatarClip"><circle cx="150" cy="150" r="150"/></clipPath>
+  </defs>
+
+  <!-- Campus (built by script) -->
+  <linearGradient id="fadeL" x1="0" x2="1760" gradientUnits="userSpaceOnUse">
+    <stop offset="0.24" stop-color="#fff" stop-opacity="0"/><stop offset="0.34" stop-color="#fff" stop-opacity="1"/>
+  </linearGradient>
+  <mask id="campusMask"><rect width="1760" height="720" fill="url(#fadeL)"/></mask>
+  <g id="campus" mask="url(#campusMask)"></g>
+
+  <!-- Connectors from the chemistry building to the story cards -->
+  <g id="links" fill="none" stroke="#5D5C72" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round"></g>
+
+  <!-- Alex -->
+  <g id="alex" transform="translate(30 70)">
+    <g id="avatar">
+      <circle cx="150" cy="150" r="150" fill="#F5F4FA"/>
+      <g clip-path="url(#avatarClip)">
+        <path d="M40 310 C40 228 92 204 150 204 C208 204 260 228 260 310 Z" fill="#4E479D"/>
+        <path d="M128 204 L150 244 L172 204 Z" fill="#FFFFFF"/>
+        <rect x="134" y="160" width="32" height="50" rx="12" fill="#B9785A"/>
+        <ellipse cx="150" cy="128" rx="48" ry="54" fill="#C98B6B"/>
+        <path d="M101 132 C96 82 126 66 152 68 C186 68 206 92 200 132 C192 110 172 98 150 100 C128 100 110 112 101 132 Z" fill="#2B2540"/>
+        <path d="M118 210 L150 268 L182 210" fill="none" stroke="#237F7C" stroke-width="6" stroke-linejoin="round"/>
+        <rect x="134" y="262" width="32" height="40" rx="5" fill="#FFFFFF" stroke="#237F7C" stroke-width="4"/>
+      </g>
+    </g>
+    <g id="phone" transform="translate(262 40)">
+      <g id="phoneBody">
+        <circle r="44" fill="#FFFFFF" stroke="#DDDBEA" stroke-width="3" filter="url(#shadow)"/>
+        <path d="M-14 -16 C-14 -20 -11 -22 -8 -22 L-3 -22 L1 -11 L-4 -7 C-1 0 4 5 11 8 L15 3 L26 7 L26 12 C26 15 24 18 20 18 C2 18 -14 2 -14 -16 Z" transform="translate(-4 2) scale(1.05)" fill="#4E479D"/>
+      </g>
+      <g id="rings" fill="none" stroke="#E0A12E" stroke-width="5" stroke-linecap="round">
+        <path d="M54 -26 A60 60 0 0 1 54 26"/>
+        <path d="M70 -40 A80 80 0 0 1 70 40"/>
+      </g>
+    </g>
+    <text x="0" y="372" class="h1">Alex</text>
+    <text x="0" y="420" class="sub">Facility manager</text>
+    <g id="chips" transform="translate(0 452)">
+      <g id="chip1"><rect width="214" height="52" rx="26" fill="#F5F4FA"/><text x="107" y="36" class="chip">20 buildings</text></g>
+      <g id="chip2" transform="translate(0 64)"><rect width="214" height="52" rx="26" fill="#F5F4FA"/><text x="107" y="36" class="chip">five decades</text></g>
+    </g>
+    <!-- after the call, the clock is running -->
+    <g id="clock" transform="translate(0 452)">
+      <rect width="250" height="64" rx="32" fill="#FFFFFF" stroke="#E0A12E" stroke-width="3"/>
+      <circle cx="40" cy="32" r="17" fill="none" stroke="#1C1B33" stroke-width="4"/>
+      <path id="clockHand" d="M40 32 V21 M40 32 L48 37" stroke="#1C1B33" stroke-width="4" stroke-linecap="round"/>
+      <text id="clockT" x="72" y="46" style="font-size:40px;font-weight:700">08:10</text>
+    </g>
+    <text id="noPic" x="0" y="574" style="font-size:40px;font-weight:700">Still no clear picture</text>
+  </g>
+
+  <!-- Alert on the chemistry building -->
+  <g id="alert">
+    <circle id="alertPulse" r="40" fill="none" stroke="#E0A12E" stroke-width="6"/>
+    <g id="alertPill">
+      <rect x="-200" y="-36" width="400" height="72" rx="36" fill="#E0A12E" filter="url(#shadow)"/>
+      <path d="M-160 14 L-138 -24 L-116 14 Z" fill="#1C1B33"/>
+      <rect x="-140" y="-10" width="4" height="12" fill="#E0A12E"/><circle cx="-138" cy="7" r="2.6" fill="#E0A12E"/>
+      <text x="-98" y="12" class="pill">Ventilation down</text>
+    </g>
+  </g>
+
+  <!-- Story cards -->
+  <g id="cardBMS" class="card">
+    <rect width="620" height="196" rx="20" fill="#FFFFFF" stroke="#DDDBEA" stroke-width="2" filter="url(#shadow)"/>
+    <text x="32" y="58" class="cardTitle">Building management</text>
+    <g transform="translate(32 92)">
+      <g id="sensors"></g>
+    </g>
+    <text x="32" y="172" class="cardSub">sensors last calibrated 2015</text>
+  </g>
+  <g id="cardPDF" class="card">
+    <rect width="620" height="150" rx="20" fill="#FFFFFF" stroke="#DDDBEA" stroke-width="2" filter="url(#shadow)"/>
+    <g transform="translate(32 28)">
+      <path d="M0 0 H56 L76 20 V96 H0 Z" fill="#F5F4FA" stroke="#5D5C72" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M56 0 V20 H76" fill="none" stroke="#5D5C72" stroke-width="3" stroke-linejoin="round"/>
+      <rect x="10" y="60" width="56" height="24" rx="4" fill="#5D5C72"/>
+      <text x="38" y="78" class="tag">PDF</text>
+    </g>
+    <text x="134" y="68" class="cardTitle">drawings_2008.pdf</text>
+    <text x="134" y="114" class="cardSub">“Fwd: Fwd: is this the latest?”</text>
+  </g>
+  <g id="cardCon" class="card">
+    <rect width="620" height="150" rx="20" fill="#FFFFFF" stroke="#DDDBEA" stroke-width="2" filter="url(#shadow)"/>
+    <g transform="translate(40 34)">
+      <rect x="0" y="30" width="64" height="52" rx="8" fill="#5D5C72"/>
+      <path d="M12 30 V18 A20 20 0 0 1 52 18 V30" fill="none" stroke="#5D5C72" stroke-width="8"/>
+      <circle cx="32" cy="56" r="7" fill="#FFFFFF"/>
+    </g>
+    <text x="134" y="68" class="cardTitle">Contractor’s system</text>
+    <text x="134" y="114" class="cardSub">separate login and records</text>
+  </g>
+
+  <!-- Question badges -->
+  <g id="badges"></g>
+</svg>
+<div id="hud"></div>
+<script src="../_shared/timeline.js"></script>
+<script src="scene.js"></script>
+</body>
+</html>

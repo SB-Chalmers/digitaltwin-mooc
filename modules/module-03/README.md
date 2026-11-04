@@ -1,166 +1,40 @@
-# Module 3: Digital Twin Enabling Technologies
+# Module 3: Digital Twin Technologies & Platforms
 
-## Overview
+**Week 3 · seven short videos, about 27.5 minutes · plus readings, a forum post and two quizzes (3 to 4 hours in total)**
 
-Welcome to Module 3 of the Digital Twin MOOC! This module shifts from the conceptual foundations covered in Modules 1 and 2 to the **technology landscape** that makes digital twins possible. You'll explore the core enabling technologies, data management strategies, integration platforms, and cloud computing approaches used in real-world digital twin implementations. Throughout this module, a recurring building scenario -- a facility manager monitoring a commercial building -- grounds each technology topic in a practical **Architecture, Engineering, and Construction (AEC)** context.
+Alex has the go-ahead for a pilot twin of the chemistry building, and Sam, a digital twin developer on the university's digital team, has to build it. Three vendors each say they sell "the digital twin". Following Sam, this module opens the box: the five layers of a working twin, how one reading gets from a sensor to the twin, where AI fits and what it needs, which platforms do which job, and why getting the pieces to work together is where most of the effort goes.
 
-## Learning Objectives
+## Learning outcomes
 
-By the end of this module, you will be able to:
-- Identify core enabling technologies for digital twins
-- Explain data management strategies and IoT integration approaches
-- Describe data requirements, types, and quality considerations for digital twins
-- Understand how sensing, data management, visualization, and integration technologies work together
-- Recognize platform capabilities: Azure Digital Twins, GIS, Unreal Engine, FME
-- Relate platform features back to digital twin component architecture
-- Explain integration strategies and cloud computing approaches
+By the end of this module you will be able to:
 
-## Content Structure
+- **MLO3.1** Identify core enabling technologies for digital twins
+- **MLO3.2** Explain data management and IoT integration requirements
+- **MLO3.3** Compare digital twin platform capabilities
+- 🤖 **MLO3.4** Explain where AI and machine learning fit in a digital twin architecture and what data they depend on
 
-### Video Lectures (~28 minutes total)
+## Videos
 
-1. **Module Introduction (3 min)**
-   - Welcome and module objectives
-   - Introduction of the recurring building scenario (facility manager monitoring a commercial building)
-   - Connection to Module 2 concepts and terminology
+| | Video | Length | What it covers |
+|---|---|---|---|
+| 3.1 | Who builds it? | 2 min | Meet Sam; three vendor pitches; "which pieces do we need?" |
+| 3.2 | A twin is a stack | 4 min | Sense, connect, store, model and analyse, see and act; Module 1's three parts in more detail |
+| 3.3 | From sensor to twin | 5 min | Live, static and event data; one AHU-2 reading's journey; is the reading true? |
+| 3.4 | 🤖 Where AI fits | 4 min | Anomalies, forecasts, surrogates and scans; on the building site (scan vs design BIM); what AI needs; the wrong normal |
+| 3.5 | Platforms by the job they do | 5 min | Twin graph, GIS, real-time 3D, data translation; how to choose |
+| 3.6 | Edge, cloud, and getting systems to talk | 5 min | On site in seconds, cloud overnight; APIs; format is not meaning |
+| 3.7 | Sam's pilot | 2 min | The pilot assembled; three takeaways; Robin and Module 4 |
 
-2. **Overview of Digital Twin Enabling Technologies (5 min)**
-   - Core technology categories: sensing, data management, visualization, integration
-   - How enabling technologies map to digital twin components
-   - Technology landscape overview for AEC applications
+## Activities
 
-3. **Data Management & IoT Integration (5 min)**
-   - Data types: real-time sensor data, static asset data, event-driven data
-   - Data quality considerations and validation
-   - Data flow patterns from physical to virtual
-   - IoT architecture and edge-to-cloud data pipelines
+- [Readings](resources/readings.md): about an hour
+- Discussion forum: sketch the stack for an asset you know
+- [Practice quiz and graded quiz 3](resources/quiz-questions.md): 5 questions each; the graded quiz allows up to 3 attempts
 
-4. **Platform Spotlight (6 min)**
-   - Azure Digital Twins: cloud-based twin modeling and management
-   - GIS: spatial data and geospatial analysis for built environment
-   - Unreal Engine: real-time 3D visualization and simulation
-   - FME: data integration and transformation across formats
-   - How platforms complement each other in a digital twin stack
+## Files
 
-5. **Integration Strategies & Cloud Computing (6 min)**
-   - Cloud architecture patterns for digital twins
-   - Interoperability and open standards (IFC, CityGML, openBIM)
-   - API and middleware approaches
-   - Scalability and deployment considerations
+- `script.md`: the video script with slide and camera cues (v2.0)
+- `slides/`: the PowerPoint deck and the script that builds it (see `slides/README.md`)
+- `resources/`: readings and quizzes
 
-6. **Module Recap & Summary (3 min)**
-   - Summary of key technologies and platforms
-   - How the technology landscape connects to the building scenario
-   - Preview of Module 4
-
-### Reading Materials (20-30 minutes)
-- Overview of IoT and edge computing in AEC
-- Platform documentation and comparison materials (Azure Digital Twins, GIS, Unreal Engine, FME)
-- Open standards for interoperability: IFC, CityGML, openBIM
-- Cloud computing architectures for digital twin deployments
-
-### Interactive Activities (30-45 minutes)
-- **Discussion Forum**: Data Sources and Platform Selection
-  - Pick a building or infrastructure asset you are familiar with. What data sources would you need to create its digital twin? Which of the platforms discussed in this module would be most relevant, and why?
-
-- **Reflection Exercise**: Platform Selection
-  - Consider which platforms are most relevant for a digital twin project in your context
-  - Evaluate how the platforms discussed complement each other for your use case
-
-### Assessment
-- **Ungraded Quiz**: 5 multiple-choice questions for self-assessment (unlimited attempts)
-- **Graded Module Quiz**: 5 multiple-choice questions
-- **Passing Score**: 70%
-- **Attempts**: Up to 3 attempts per graded quiz
-
-## Estimated Time
-
-| Activity | Duration |
-|----------|----------|
-| Video Lectures | 28 minutes |
-| Reading Materials | 20-30 minutes |
-| Interactive Activities | 30-45 minutes |
-| Quizzes | 20 minutes |
-| **Total** | **~2-2.5 hours** |
-
-## Prerequisites
-
-- Module 1: Introduction & Context (digital twin definitions, three-component model, AEC motivation)
-- Module 2: Understanding Digital Twin Concepts (classifications, types, maturity levels, terminology)
-
-## Key Terms
-
-- **IoT (Internet of Things)**: Network of physical devices embedded with sensors and connectivity for data exchange
-- **Edge Computing**: Processing data near the source (sensors, devices) rather than in a centralized data center
-- **Cloud Computing**: On-demand delivery of computing resources over the internet for scalable digital twin hosting
-- **Azure Digital Twins**: Microsoft cloud platform for creating and managing digital twin models and graphs
-- **GIS (Geographic Information System)**: System for capturing, storing, analyzing, and visualizing spatial and geographic data
-- **Unreal Engine**: Real-time 3D creation platform used for visualization and simulation of digital twins
-- **FME (Feature Manipulation Engine)**: Data integration platform for transforming and moving data between formats and systems
-- **IFC (Industry Foundation Classes)**: Open data standard for describing building and construction industry data
-- **CityGML**: Open standard for representing 3D city models and urban environments
-- **openBIM**: Collaborative approach to building design and operations based on open standards and workflows
-- **buildingSMART**: International organization developing open standards for BIM and digital twins in AEC
-- **Interoperability**: Ability of different systems, platforms, and data formats to exchange and use information
-- **API (Application Programming Interface)**: Set of protocols enabling different software systems to communicate
-- **Middleware**: Software that connects different applications or systems, enabling data exchange and integration
-- **Data Quality**: Accuracy, completeness, timeliness, and consistency of data used in digital twin systems
-- **Real-Time Data**: Continuously updated data from sensors and IoT devices reflecting current physical conditions
-- **Static Asset Data**: Relatively unchanging data such as building geometry, material specifications, and design documents
-- **Event-Driven Data**: Data generated in response to specific occurrences such as alarms, maintenance events, or threshold triggers
-- **BIM (Building Information Modeling)**: Process of creating and managing digital representations of physical and functional characteristics of buildings
-
-## Resources
-
-### Required Resources
-All materials are provided within this module through the course platform.
-
-### Additional Resources
-- [Digital Twin Consortium](https://www.digitaltwinconsortium.org/) - Industry standards and definitions
-- [Azure Digital Twins Documentation](https://learn.microsoft.com/en-us/azure/digital-twins/) - Microsoft platform documentation
-- [buildingSMART International](https://www.buildingsmart.org/) - Open standards for BIM and digital twins
-- Platform documentation for GIS, Unreal Engine, and FME available in the resources folder
-
-### Tools and Software
-No special tools required for this module. Platform demonstrations are provided through video lectures.
-
-## Module Structure in Repository
-
-```
-module-03/
-├── README.md              # This file - module overview
-├── script.md              # Video narration script
-├── slides/                # Presentation slides
-│   └── README.md
-└── resources/             # Additional materials
-    ├── readings.md
-    └── quiz-questions.md
-```
-
-## Next Module
-
-**Module 4: Data, Ontologies, & Integration**
-- Ontology design and semantic models for digital twins
-- Data integration patterns and linked data approaches
-- Transition from digital models to operational digital twins
-- Introduction to Capstone Project 1
-
-## Getting Help
-
-- Use the discussion forum for questions
-- Review the FAQ section
-- Contact course support for technical issues
-
-## Instructor Notes
-
-*For course developers and instructors:*
-- Emphasize the recurring building scenario throughout all sections to maintain practical grounding
-- Present platforms as complementary, not competing -- stress that real-world implementations often combine multiple platforms
-- Highlight integration as the key real-world challenge when deploying digital twin technologies
-- Connect technology concepts back to Module 2 terminology (components, classifications, data flow)
-- Use the facility manager perspective to make abstract technology concepts tangible
-- Encourage students to think about which technologies apply to their own professional contexts
-
----
-
-*Last updated: February 2026*
+Animations for the deck are in `resources/media/animations/m03-*`.

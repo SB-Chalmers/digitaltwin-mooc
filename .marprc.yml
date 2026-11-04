@@ -1,6 +1,0 @@
-# Marp CLI configuration – shared across all builds
-# Docs: https://github.com/marp-team/marp-cli#configuration-file
-
-html: true
-allowLocalFiles: true
-themeSet: ./resources/templates/marp/theme.css

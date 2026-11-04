@@ -1,0 +1,10 @@
+/* Text styles for the M02/M05/M06 scenes, on top of _shared/stage.css. */
+.t40 { font-size: 40px; font-weight: 700; }
+.t36 { font-size: 36px; font-weight: 700; }
+.t30 { font-size: 30px; fill: #5D5C72; }
+.t30i { font-size: 30px; fill: #1C1B33; }
+.t24 { font-size: 24px; fill: #5D5C72; }
+.mid { text-anchor: middle; }
+.end { text-anchor: end; }
+.pu { fill: #4E479D; } .te { fill: #237F7C; } .mu { fill: #5D5C72; } .wh { fill: #FFFFFF; }
+.halo { stroke: #FFFFFF; stroke-width: 10px; stroke-linejoin: round; paint-order: stroke; }

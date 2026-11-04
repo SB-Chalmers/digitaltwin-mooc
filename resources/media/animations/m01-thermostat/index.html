@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>M01 · Smart thermostat</title>
+<link rel="stylesheet" href="../_shared/stage.css">
+<style>
+  .ttl { font-size: 40px; font-weight: 700; }
+  .fact { font-size: 38px; font-weight: 600; }
+  .day { font-size: 24px; font-weight: 700; fill: #5D5C72; text-anchor: middle; }
+  .muted { font-size: 30px; fill: #5D5C72; }
+  .dial { font-size: 46px; font-weight: 800; text-anchor: middle; }
+  .clock { font-size: 34px; font-weight: 700; fill: #4E479D; text-anchor: middle; }
+  .flow { font-size: 30px; font-weight: 600; text-anchor: middle; }
+  .num { font-size: 30px; font-weight: 800; fill: #FFFFFF; text-anchor: middle; }
+  .decide { font-size: 34px; font-weight: 700; fill: #FFFFFF; }
+</style>
+</head>
+<body>
+<svg id="stage" viewBox="0 0 1760 720" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="160%">
+      <feDropShadow dx="0" dy="6" stdDeviation="10" flood-color="#1C1B33" flood-opacity="0.10"/>
+    </filter>
+    <marker id="headT" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#237F7C"/></marker>
+    <marker id="headP" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#4E479D"/></marker>
+    <radialGradient id="warm" cx="0.6" cy="0.75" r="0.8"><stop offset="0" stop-color="#E0A12E" stop-opacity="0.45"/><stop offset="1" stop-color="#E0A12E" stop-opacity="0"/></radialGradient>
+    <clipPath id="roomClip"><rect x="90" y="250" width="520" height="320"/></clipPath>
+    <clipPath id="winClip"><rect x="130" y="300" width="170" height="130" rx="8"/></clipPath>
+  </defs>
+
+  <!-- the home -->
+  <g id="home">
+    <path d="M60 256 L350 96 L640 256 Z" fill="#4E479D"/>
+    <rect x="510" y="120" width="44" height="90" fill="#4E479D"/>
+    <rect x="90" y="250" width="520" height="320" fill="#F5F4FA" stroke="#DDDBEA" stroke-width="3"/>
+    <rect id="glow" x="90" y="250" width="520" height="320" fill="url(#warm)" opacity="0"/>
+    <!-- window onto the weather -->
+    <rect id="sky" x="130" y="300" width="170" height="130" rx="8" fill="#E9E8F2"/>
+    <g id="snow" clip-path="url(#winClip)"></g>
+    <rect x="130" y="300" width="170" height="130" rx="8" fill="none" stroke="#DDDBEA" stroke-width="6"/>
+    <path d="M215 300 V430 M130 365 H300" stroke="#DDDBEA" stroke-width="5"/>
+    <!-- door -->
+    <rect x="150" y="458" width="100" height="112" rx="6" fill="#5D5C72"/>
+    <!-- radiator -->
+    <g id="radiator">
+      <rect id="radBody" x="360" y="486" width="200" height="66" rx="10" fill="#DDDBEA"/>
+      <g stroke="#FFFFFF" stroke-width="4" opacity="0.7">
+        <path d="M400 494 V544 M440 494 V544 M480 494 V544 M520 494 V544"/>
+      </g>
+      <g id="heat" fill="none" stroke="#E0A12E" stroke-width="5" stroke-linecap="round" opacity="0">
+        <path d="M400 470 c-10 -14 10 -22 0 -38"/><path d="M460 470 c-10 -14 10 -22 0 -38"/><path d="M520 470 c-10 -14 10 -22 0 -38"/>
+      </g>
+    </g>
+    <!-- the person, home at six -->
+    <g id="person" clip-path="url(#roomClip)">
+      <g id="personBody">
+        <path d="M-34 120 C-34 60 -16 42 0 42 C16 42 34 60 34 120 Z" fill="#4E479D"/>
+        <circle cx="0" cy="14" r="24" fill="#C98B6B"/>
+        <path d="M-25 12 C-26 -12 -10 -16 2 -16 C18 -16 28 -6 25 12 C20 0 10 -4 0 -4 C-10 -4 -20 2 -25 12 Z" fill="#2B2540"/>
+      </g>
+    </g>
+    <rect x="60" y="568" width="580" height="8" rx="4" fill="#DDDBEA"/>
+    <!-- thermostat -->
+    <g id="dial" transform="translate(470 360)">
+      <circle r="66" fill="#FFFFFF" stroke="#DDDBEA" stroke-width="3" filter="url(#shadow)"/>
+      <circle r="52" fill="none" stroke="#F5F4FA" stroke-width="9"/>
+      <path id="dialArc" fill="none" stroke="#E0A12E" stroke-width="9" stroke-linecap="round"/>
+      <text id="dialText" y="16" class="dial">16°</text>
+    </g>
+    <!-- clock -->
+    <g id="clockPill" transform="translate(350 44)">
+      <rect id="clockBg" x="-120" y="-34" width="240" height="68" rx="34" fill="#F5F4FA"/>
+      <text id="clockText" y="12" class="clock">Mon</text>
+    </g>
+  </g>
+
+  <!-- what it has learned: the replica is a model of behaviour, not a picture -->
+  <g id="card">
+    <rect width="700" height="530" rx="24" fill="#FFFFFF" stroke="#DDDBEA" stroke-width="2" filter="url(#shadow)"/>
+    <text x="36" y="66" class="ttl">How your home behaves</text>
+    <g id="days" transform="translate(36 96)"></g>
+    <g id="f1" transform="translate(36 210)">
+      <circle cx="26" cy="-12" r="26" fill="#FBEFD5"/>
+      <path d="M26 -28 c-12 12 -12 22 0 30 c12 -8 12 -18 0 -30 Z" fill="#E0A12E"/>
+      <text x="72" class="fact">Takes 2 hours to warm up</text>
+    </g>
+    <g id="f2" transform="translate(36 280)">
+      <circle cx="26" cy="-12" r="26" fill="#E6F2F1"/>
+      <path d="M26 -30 V6 M10 -21 L42 -3 M10 -3 L42 -21" stroke="#237F7C" stroke-width="4" stroke-linecap="round"/>
+      <text x="72" class="fact">Longer on cold days</text>
+    </g>
+    <g id="f3" transform="translate(36 350)">
+      <circle cx="26" cy="-12" r="26" fill="#ECEBF5"/>
+      <path d="M12 -8 L26 -22 L40 -8 V4 H12 Z" fill="#4E479D"/>
+      <text x="72" class="fact">You’re home by 18:00</text>
+    </g>
+    <line x1="36" y1="392" x2="664" y2="392" stroke="#DDDBEA" stroke-width="2"/>
+    <text id="today" x="36" y="438" class="muted">Today it’s 2° outside, so…</text>
+    <g id="decision" transform="translate(36 458)">
+      <rect width="440" height="56" rx="28" fill="#4E479D"/>
+      <text x="28" y="40" class="decide">heating on at 15:30</text>
+    </g>
+  </g>
+
+  <!-- the connection -->
+  <g id="flowIn">
+    <path id="inPath" d="M560 300 C680 150 860 140 990 190" fill="none" stroke="#237F7C" stroke-width="5" stroke-linecap="round"/>
+    <text x="790" y="150" class="flow" style="fill:#237F7C">temperature</text>
+  </g>
+  <g id="packets"></g>
+  <g id="flowOut">
+    <path id="outPath" d="M1000 530 C860 600 680 580 570 520" fill="none" stroke="#4E479D" stroke-width="5" stroke-linecap="round"/>
+    <text x="800" y="550" class="flow" style="fill:#4E479D">switch on</text>
+  </g>
+  <circle id="cmd" r="10" fill="#4E479D" opacity="0"/>
+
+  <!-- the three parts, named -->
+  <g id="n1"><circle cx="110" cy="640" r="26" fill="#237F7C"/><text x="110" y="651" class="num">1</text><text x="152" y="654" class="ttl">Physical entity</text></g>
+  <g id="n2"><circle cx="1036" cy="34" r="26" fill="#4E479D"/><text x="1036" y="45" class="num">2</text><text x="1078" y="48" class="ttl">Virtual replica</text></g>
+  <g id="n3"><circle cx="680" cy="660" r="26" fill="#1C1B33"/><text x="680" y="671" class="num">3</text><text x="722" y="674" class="ttl">Connection, both ways</text></g>
+</svg>
+<div id="hud"></div>
+<script src="../_shared/timeline.js"></script>
+<script src="scene.js"></script>
+</body>
+</html>

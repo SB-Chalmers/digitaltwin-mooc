@@ -4,7 +4,7 @@ Welcome to the Digital Twin MOOC repository! This repository contains course mat
 
 ## 📚 About the Course
 
-This MOOC provides an introduction on digital twin technology with a specific focus on the **Architecture, Engineering, and Construction (AEC)** sector. The course covers fundamental concepts, ontologies, data integration, and practical implementation strategies for digital twins in the built environment. Designed for facility managers, architects, BIM specialists, AEC students, and researchers, the course emphasizes constructive alignment between learning outcomes, activities, and assessments.
+This MOOC provides an introduction on digital twin technology with a specific focus on the **Architecture, Engineering, and Construction (AEC)** sector. The course covers fundamental concepts, ontologies, data integration, and practical implementation strategies for digital twins in the built environment. We follow one building through its whole life, from design and construction to operation and demolition, with most of our time in operation, because that's where a building and its twin spend most of their years. Along the way the same ideas are shown on building sites, bridges and districts, and the capstones can be set in any of them. Designed for facility managers, architects, BIM specialists, AEC students, and researchers, the course emphasizes constructive alignment between learning outcomes, activities, and assessments.
 
 
 ## 👥 Course Team
@@ -14,28 +14,29 @@ This MOOC provides an introduction on digital twin technology with a specific fo
 
 For questions or suggestions, please open an issue in this repository.
 
-## 🎨 Theming
+## 📂 What's here
 
-Switch the entire visual identity – slides, illustrations, and fonts – with one command:
+- [`SYLLABUS.md`](SYLLABUS.md): the seven weeks, videos, activities and assessment
+- [`LEARNING_OUTCOMES.md`](LEARNING_OUTCOMES.md): course and module learning outcomes
+- [`GLOSSARY.md`](GLOSSARY.md): the course's key terms
+- `modules/module-00/` to `modules/module-07/`: one folder per module (script, readings, quizzes, deck)
+- [`modules/capstones/`](modules/capstones/): the two capstones, their videos and starter kits
 
-```bash
-python tools/switch_theme.py              # list available themes
-python tools/switch_theme.py nordic       # apply a theme
-python tools/switch_theme.py --current    # show active theme
-./build-slides.sh html                    # rebuild slides after switching
-```
+## 🎨 Slides and branding
 
-| Theme | Vibe | Font |
-|---|---|---|
-| `blueprint` | Clean technical blue (default) | Inter |
-| `nordic` | Cool Scandinavian teal | IBM Plex Sans |
-| `earth` | Warm terracotta & forest green | Source Sans 3 |
-| `midnight` | Dark mode with neon accents | JetBrains Mono |
-| `coral` | Fresh coral & ocean blue | DM Sans |
+Lecture decks are PowerPoint files built from a shared Chalmers and DTCC template:
 
-Theme presets live in `resources/themes/`. Add a new JSON file to create your own.
+- Template, style guide and build scripts: `resources/templates/pptx/`
+- Logos: `resources/media/logo/`
+- Animated scenes (rendered to MP4 and embedded in the decks): `resources/media/animations/`
+- Each module's deck is built locally as `modules/module-0N/slides/module-0N.pptx` by that folder's build script. The `.pptx` files are not in the repository; the finished decks are shared through PowerPoint.
 
+
+
+## 📄 Licence
+
+Course content is [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and code is MIT, except the expert interviews, the logos and third-party figures. See [`LICENSE.md`](LICENSE.md).
 
 ---
 
-*Last updated: December 2025*
+*Last updated: November 2026*

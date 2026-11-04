@@ -1,0 +1,9 @@
+[
+  { "num": "01", "title": "Introduction & Context" },
+  { "num": "02", "title": "Understanding Digital Twin Concepts" },
+  { "num": "03", "title": "Digital Twin Technologies & Platforms" },
+  { "num": "04", "title": "Spatial Data & Multi-Scale Digital Twins" },
+  { "num": "05", "title": "Data, Ontologies, & Integration" },
+  { "num": "06", "title": "Expert Perspectives & Implementation" },
+  { "num": "07", "title": "Future Trends & Course Wrap-Up" }
+]

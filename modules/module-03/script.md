@@ -1,298 +1,318 @@
 # Module 3: Digital Twin Technologies & Platforms - Video Script
 
-**Target Duration:** 28 minutes  
-**Module:** 3 of 6  
-**Topic:** Digital Twin Technologies & Platforms  
-**Presenter:** [TBD]
+**Target duration:** ~27 minutes (7 short videos)
+**Module:** 3 of 7
+**Presenter:** Sanjay Somanath (everything recorded on camera)
+**Recurring case:** Alex, facility manager of a 20-building university campus, and Sam, the digital twin developer who builds Alex's pilot twin of the chemistry building (AHU-2, Labs 1–6)
+**Module learning outcomes:** MLO3.1 the core enabling technologies · MLO3.2 data management and IoT integration requirements · MLO3.3 compare platform capabilities · 🤖 MLO3.4 where AI fits in the architecture and what data it depends on
+
+> **Cues**
+> `[SLIDE: title]` is when a slide comes up. The text under it is what I say.
+> `[CAM: full]` me full screen, no slide. `[CAM: corner]` slide with me in the bottom-right corner. `[CAM: off]` slide only, voice over (diagrams and tables that need the whole screen).
+> This is a guide to talk from, not a text to read word for word. Say it your own way.
+
+> **Check the week you record:** the product names in 3.5 (Azure Digital Twins, Unreal Engine, FME and the GIS tools). Products get renamed and retired. The jobs they do won't change.
 
 ---
 
-## Section 1: Module Introduction [0:00-3:00]
+## Video 3.1: Who Builds It? [~2 min]
 
-### Script
+[SLIDE: Module 3 intro] `[CAM: off]`
 
-Welcome back to the Digital Twin MOOC. In Modules 1 and 2, we explored what digital twins are, how they're classified, and the conceptual frameworks that define them. Now it's time to roll up our sleeves and look at the technologies that make digital twins actually work.
+`[CAM: full]`
 
-[Visual: Title slide - "Module 3: Digital Twin Technologies & Platforms" with course branding]
+Welcome to Module 3. So far we've talked about what a twin is and how to tell a real one from a nice picture. This week we open the box and look at what's inside one.
 
-Let me set the scene with a scenario we'll return to throughout this module. Imagine you're a facility manager responsible for a large commercial building -- say, a ten-story office complex in the center of a busy city. Your job is to keep that building running smoothly, and that means monitoring **structural health**, tracking **energy consumption** across hundreds of zones, and understanding **occupancy patterns** that shift hour by hour, floor by floor.
+[SLIDE: Meet Sam] `[CAM: corner]`
 
-[Visual: Exterior shot of a modern commercial office building in an urban setting]
+At the end of last module, Alex got the go-ahead for a pilot twin of the chemistry building. But Alex isn't going to build it. Alex runs twenty buildings. The person who builds it is Sam.
 
-Right now, you're relying on periodic inspections, manual meter readings, and tenant complaints to know what's going on inside the building. But what if the building could tell you what it needs -- in real time?
+Sam is a digital twin developer on the university's digital team. You met Sam's picture of a twin last week: a model that actually runs AHU-2. Alex knows what the twin has to do. Sam has to work out what it's made of and put it together. And a lot of you will be in Sam's shoes, not Alex's, so this week we're going to follow Sam.
 
-[Visual: Interior systems montage -- HVAC ducts, temperature sensors on walls, electrical energy meters, occupancy counters at entry points]
+[SLIDE: Three pitches] `[CAM: corner]`
 
-That's the promise of a digital twin. But here's the key question for this module: **what technologies would you actually need to make this building's digital twin work?** What sensors go on the walls? Where does all that data go? How do you visualize and interact with a virtual version of the building? And how do you connect everything together so it scales?
+Sam's first week on the pilot, three vendors get in touch. One sells sensors. One sells a cloud platform. One sells a beautiful 3D viewer. And all three say the same thing: "we're your digital twin."
 
-[Visual: Four question prompts appearing on screen, one for each technology topic]
+They can't all be right. And actually, none of them is. Each one sells a piece. So the question for this module is Sam's question: what are the pieces, and which ones do we actually need?
 
-Those are exactly the four topics we'll cover today: **sensing and data capture**, **data management**, **platforms for visualization and simulation**, and **integration and cloud infrastructure**. By the end of this module, you'll have a clear map of the technology landscape that powers digital twins in the built environment -- and you'll understand how each piece fits into the bigger picture.
+`[CAM: full]`
 
-[Visual: Module outline slide showing the four topics with icons for each]
-
-Let's start by stepping back and looking at the full technology stack from a high level.
+Let's start with the whole picture, and then go through it piece by piece.
 
 ---
 
-## Section 2: Overview of Digital Twin Enabling Technologies [3:00-8:00]
+## Video 3.2: A Twin Is a Stack [~4 min]
 
-### Script
+[SLIDE: Remember the three parts] `[CAM: corner]`
 
-Before we dive into the details of any single technology, it helps to see how all the pieces fit together. Think of the technologies behind a digital twin as a **layered stack** -- each layer builds on the one below it, and together they create the complete system.
+In Module 1 we said every twin has three parts: the physical entity, the virtual replica, and the information mechanism that connects them. That's still true. But if you're Sam, it's not enough to build from. You can't buy "an information mechanism."
 
-[Visual: Layered architecture diagram appearing layer by layer from bottom to top, with the building shown alongside]
+So let's split it into the layers you'd actually build.
 
-Let's walk through these four layers using our building scenario.
+[SLIDE: Five layers] `[CAM: off]`
 
-The first layer, at the foundation, is **sensing and data capture**. This is how the building "talks" to its digital twin. In our commercial building, this layer includes temperature sensors in every zone, structural strain gauges embedded in load-bearing elements, occupancy counters at entrances and on each floor, and energy meters tracking consumption across mechanical and electrical systems. Without this layer, the digital twin has nothing to work with -- it would be a static model, not a living twin.
+I find it useful to think of five.
 
-[Visual: Building cutaway showing sensor locations -- temperature sensors in rooms, strain gauges on columns, counters at doors, meters in the electrical room]
+At the bottom, **sense**. Sensors and meters in and on the building: temperatures, airflow, power, vibration on AHU-2's fan, occupancy. This is how the building gets measured.
 
-The second layer is **data management and storage**. Our building generates a tremendous volume of data. Temperature readings coming in every few seconds from hundreds of sensors, energy consumption logged at regular intervals, occupancy counts updating continuously throughout the day. All of this data needs to be collected, organized, validated, and stored in a way that makes it accessible and useful. This layer handles the flow of information from raw sensor signals to structured, queryable datasets.
+Then **connect**. How those readings get off the sensors and somewhere useful: the building's own networks, a gateway on site, the internet, and the way back again.
 
-[Visual: Data flow diagram showing raw sensor data being collected, validated, and stored in organized databases, with volume indicators]
+Then **store**. Where the data lives, and how it's organised. Live readings, but also the BIM model, the drawings and the maintenance history.
 
-The third layer is **visualization and simulation platforms**. This is where the virtual building comes to life. Using the data flowing up from the layers below, platforms in this layer let you create and interact with a three-dimensional model of the building. You can see real-time conditions on every floor, run simulations to test what would happen if you changed the climate control strategy, or visualize energy usage patterns over time. This is the layer that turns raw data into actionable insight.
+Then **model and analyse**. This is where data turns into understanding: simulations, rules, and, more and more, machine learning. This is the "virtual replica" doing its work.
 
-[Visual: 3D rendered model of the building with color-coded floors showing temperature or energy data, interactive controls visible]
+And at the top, **see and act**. Dashboards and 3D views for people. And the arrow back down: new setpoints and schedules going back to the building's control system.
 
-The fourth and top layer is **integration and cloud infrastructure**. In practice, no single tool does everything. Our building's digital twin might use one system for sensor data collection, another for 3D visualization, and yet another for energy analytics. The integration layer is what connects all of these systems together, ensures data flows between them, and provides the scalable computing power to handle it all. Cloud infrastructure makes it possible to access the twin from anywhere and to scale up as the building's data grows.
+[SLIDE: Same idea, more detail] `[CAM: corner]`
 
-[Visual: Cloud architecture diagram showing multiple systems connected through integration middleware, with the building's digital twin at the center]
+If you lay that next to Module 1's three parts, sense is the physical side, store and model are the virtual replica, and connect, plus that arrow back down from the top, is the information mechanism. Same idea, just in enough detail to build.
 
-Now, here's an important point. These layers aren't isolated from each other. Data flows upward from sensors through storage into visualization, and decisions flow back down from the platforms to influence how data is captured or how the building operates. The architecture is **bidirectional**, just like the digital twin itself.
+And one more thing runs through all five layers: getting the pieces to work together. We'll come back to that at the end, because it's where most of the effort goes.
 
-[Visual: Layered architecture diagram with arrows showing data flowing upward and decisions flowing downward through all four layers]
+[SLIDE: Back to the pitches] `[CAM: corner]`
 
-Think of this layered diagram as our map for the rest of the module. We'll revisit it as we explore each layer in depth. For now, the key takeaway is this: a working digital twin in the built environment isn't a single technology -- it's an **ecosystem of technologies** working together across these four layers.
+Now look at Sam's three vendors again. The sensor company is the bottom layer. The cloud platform is connect and store, maybe a bit of analysis. The 3D viewer is the top. Nobody's selling the whole stack.
 
-[Visual: Complete layered architecture diagram with all four layers labeled, icons for each, and the building scenario integrated alongside -- this is the "reference diagram" that will recur throughout the module]
+`[CAM: full]`
 
-In the next section, we'll zoom into the data management layer and explore how real-time sensor data, static asset information, and event-driven data all come together to feed the digital twin.
-
----
-
-## Section 3: Data Management & IoT Integration [8:00-13:00]
-
-### Script
-
-Let's go back to our building. Remember, we've got a ten-story commercial building with sensors on every floor, meters tracking energy consumption, and counters monitoring who's coming and going. That's a lot of data. But here's the thing most people don't realize -- sensor data is only one piece of the puzzle. To build a digital twin that's actually useful, you need to think about data much more broadly.
-
-[Visual: Three-column comparison diagram with headers "Real-Time Sensor Streams," "Static Asset Data," and "Event-Driven Data," each column listing examples beneath]
-
-Let's break this down into three categories.
-
-The first is **real-time sensor streams**. This is the data most people think of when they hear "digital twin." In our building, it's temperature readings from every zone, occupancy counts updating throughout the day, and energy consumption flowing in from meters across the electrical and mechanical systems. This data is continuous, time-stamped, and changes constantly. It tells you what the building is doing right now.
-
-The second category is **static asset data**. This is the information that doesn't change very often -- or at all. Think of the building's geometry captured in a building information model, the material specifications for structural elements, design documents and floor plans, and equipment manuals for the mechanical systems. This data describes what the building *is*, not what it's doing at this moment.
-
-The third category is **event-driven data**. These are records tied to specific moments in time -- maintenance logs showing when equipment was serviced, inspection reports documenting the condition of structural elements, and incident records for things like water leaks, power outages, or fire alarms. Event data captures what has *happened* to the building over its lifetime.
-
-Here's the key point: a digital twin needs all three of these data types working together, not just sensor data. If all you have is a live temperature feed but no floor plans to map it onto and no maintenance history to give it context, you can't make good decisions. The real power of a digital twin comes from combining what the building is doing now, what it's made of, and what has happened to it in the past.
-
-Now, once you've identified the data you need, the next question is: how good does that data need to be? This is where **data quality** comes in, and there are four dimensions to think about.
-
-[Visual: Spectrum diagram showing a horizontal axis from "Low Frequency / Coarse Resolution" on the left to "High Frequency / Fine Resolution" on the right, with different use cases placed along the spectrum -- HVAC optimization on the left, structural monitoring during seismic events on the right, and other use cases distributed between them]
-
-**Accuracy** asks whether the sensor readings reflect the real conditions. **Frequency** asks how often data is collected. **Completeness** asks whether you're capturing data from all the sources you need. And **timeliness** asks whether the data reaches the digital twin fast enough to be useful.
-
-Here's what makes data quality tricky: the "right" level depends entirely on what you're trying to do. Let me give you two contrasting examples from our building.
-
-If you're using the digital twin for HVAC optimization -- deciding when to ramp heating up or down across the building -- temperature readings every ten minutes are perfectly adequate. The thermal mass of a large building means conditions change slowly. You don't need second-by-second updates.
-
-But now imagine a different scenario. Your building is in a seismically active region, and you're monitoring structural health during an earthquake. Suddenly, you need readings at millisecond resolution. Vibrations travel through the structure in fractions of a second, and capturing that movement accurately is the difference between detecting a problem and missing it entirely.
-
-Same building, same digital twin, completely different data quality requirements. The lesson here is that there's no universal standard for data quality in digital twins. You have to work backward from the decisions you're trying to support and figure out what level of accuracy, frequency, completeness, and timeliness each use case demands.
-
-Let's look at the third sub-topic: how does all this data actually flow from the physical building into the digital twin?
-
-[Visual: Flow diagram showing four stages from left to right -- "Sensors & Meters" at the building, then "Edge Gateway" for local processing, then "Centralized Storage" in the cloud, then "Digital Twin Platform" for modeling and analysis, with arrows connecting each stage]
-
-The pattern is straightforward at a conceptual level. It starts at the building itself, where **edge devices** sit close to the physical sensors and do the first round of processing. These devices collect raw signals, filter out noise, and perform basic validation right there on site. You don't want to send every single raw reading to the cloud -- that would be wasteful and slow. Instead, the edge layer handles the initial cleanup and summarization.
-
-From there, the processed data moves to **centralized storage** -- typically a cloud-based system that can handle the volume and variety of data coming from the building. This is where your real-time sensor streams, static asset data, and event-driven records all come together in one accessible location.
-
-Finally, the **digital twin platform** consumes data from that centralized storage layer. The platform pulls in the information it needs to keep the virtual model up to date, run simulations, and generate the insights that help you manage the building more effectively.
-
-The important thing to notice here is that data doesn't just pour straight from a sensor into a 3D model. There's a deliberate pipeline -- collection, processing, storage, and then consumption -- and each stage adds value by refining the data for its next use.
-
-Let me leave you with the key takeaway for this section. The hardest part of building a digital twin isn't picking the right platform -- it's getting the right data, at the right quality, from the right sources. Data management is the foundation that everything else depends on. Get it wrong, and even the most sophisticated visualization or simulation platform won't help you.
-
-Now that we understand the data side of the equation -- what types of data feed a digital twin, how to think about quality, and how data flows from the physical world into the virtual -- let's turn our attention to the platforms that actually consume this data and put it to work.
+So a useful first question for any vendor is simply: which layers do you cover? And what do I need for the rest?
 
 ---
 
-## Section 4: Platform Spotlight [13:00-19:00]
+## Video 3.3: From Sensor to Twin [~5 min]
 
-### Script
+[SLIDE: What's already there] `[CAM: corner]`
 
-In this section, we're going to spotlight four platforms that play very different roles in the digital twin ecosystem. For each one, I'll show you what it does and how it applies to our building scenario. These aren't the only platforms out there, but they represent four capabilities that come up again and again in AEC digital twin projects.
+Sam doesn't start from zero. Nobody does. The chemistry building already has a building management system, the BMS, with a few hundred sensor points. There's the BIM model from the 2019 refit. There's `drawings_2008.pdf`. And there's the maintenance contractor's log.
 
-Let's start with **Azure Digital Twins**.
+[SLIDE: Three kinds of data] `[CAM: off]`
 
-[Visual: Twin graph diagram showing building entities -- floors, rooms, HVAC zones, and equipment -- connected by relationship edges, with live data values displayed on individual nodes]
+That's actually three different kinds of data, and a twin needs all three.
 
-Azure Digital Twins is Microsoft's cloud service purpose-built for creating and managing digital twins at scale. The core concept is the **twin graph** -- a way of modeling the relationships between all the entities in a system. Instead of treating the building as a flat collection of sensor readings, you model it as a network of interconnected things. Each floor, each room, each HVAC zone, each piece of equipment -- they're all nodes in a graph, connected by relationships that describe how they relate to each other.
+**Live data**: the readings. Lab 3 is at 27 degrees right now. That tells you what the building is doing.
 
-Why does this matter for our building? Because it lets you ask questions that would be very difficult with a traditional database. Imagine querying: "Which rooms on the third floor are currently above 24 degrees?" The graph understands that rooms belong to floors and sensors belong to rooms, traverses those relationships, and gives you an answer instantly. That's what a facility manager needs -- not raw data, but data organized in a way that reflects how the building actually works. As sensors feed live data into the graph, the entire model stays current in real time.
+**Static data**: the BIM and the drawings. Lab 3 is on the second floor, and AHU-2 on the roof supplies it. That tells you what the building is.
 
-Now let's shift from graphs to geography. Our building doesn't exist in a vacuum -- it sits on a specific plot of land, in a specific neighborhood, connected to specific infrastructure. That context is where **GIS platforms** come in.
+**Event data**: the log. AHU-2's fan was serviced eighteen months ago, and there's a complaint about Lab 3 from last summer. That tells you what's happened to it.
 
-[Visual: Map view with the building footprint highlighted, surrounded by utility networks, transport routes, and a flood risk overlay shaded across the neighborhood]
+Any one of these on its own isn't much use. "27 degrees" means a lot more when you know which unit serves the room, and that it's overdue a service.
 
-GIS -- Geographic Information Systems -- adds the spatial dimension that building information modeling alone doesn't cover. A BIM model tells you everything about what's inside the building, but it typically stops at the property boundary. GIS picks up where BIM leaves off, situating the building within its broader environment: the street network, the stormwater drainage system, the electrical grid, the transit routes that bring occupants to the front door.
+[SLIDE: One reading's journey] `[CAM: off]`
 
-For our facility manager, this is critical context. If the city is planning road construction that will disrupt access to the loading dock, GIS data surfaces that. If a flood risk assessment shows the building sits in a newly reclassified inundation zone, GIS makes that visible. By integrating the building-level twin with city-scale geospatial data, you get a digital twin that understands not just what's happening inside the building, but the environment it operates in -- transport networks, utility connections, flood risk zones, all part of the picture.
+Now let's follow one reading, the supply air temperature from AHU-2, and see how it actually gets to the twin.
 
-When you combine a detailed building model with rich geospatial context, you can answer questions that neither system could answer alone.
+It starts at the sensor. The sensor is wired to a controller, and the controller talks to the BMS in a building protocol, usually BACnet. That's fine inside the building, but the BMS was never designed to talk to the cloud.
 
-Next, let's talk about seeing all of this data in a way that actually feels intuitive. That brings us to **Unreal Engine**.
+So Sam puts a small computer on site, an edge gateway. It reads the BMS points, checks them, drops obvious nonsense, and sends them on in a lighter format, often JSON over a protocol called MQTT, that cloud services understand.
 
-[Visual: 3D building interior rendered in real time, with temperature gradient overlays on walls transitioning from blue to red, occupancy heatmaps glowing in corridors, and a maintenance alert icon pinned to a specific piece of HVAC equipment]
+In the cloud, the reading is stored with a timestamp next to all the others. And the twin platform picks it up from there and updates the model.
 
-When most people hear "Unreal Engine," they think of video games. But in the AEC world, it has become a serious tool for real-time 3D visualization and simulation of digital twin data. The same rendering technology that creates immersive game worlds can create an interactive view of a building and its live operational data.
+[SLIDE: The pipeline] `[CAM: corner]`
 
-Here's what this looks like for our building. The facility manager opens an application -- or puts on a headset -- and "walks through" the building virtually. But this isn't a static 3D model. Live temperature data is rendered as color gradients on the walls: blue for comfortable zones, orange and red where things are getting too warm. Occupancy data appears as heatmaps in corridors, showing at a glance where people are concentrated. When a piece of equipment triggers a maintenance alert, an icon appears pinned directly to that unit in 3D space, so there's no ambiguity about which chiller or air handler needs attention.
+Sensor, gateway, cloud, twin. You'll see this shape in almost every project. What changes is what each step does and where it sits. Module 5 looks at the pipeline in more detail, how you check and transform the data on its way in.
 
-This transforms how people interact with building data. Instead of reading spreadsheets or scanning dashboard charts, you experience the data spatially -- the way the building itself is experienced. Patterns and problems become much easier to spot, especially for non-technical stakeholders who need to make decisions but don't want to parse raw numbers.
+[SLIDE: Is the reading true?] `[CAM: corner]`
 
-The fourth platform serves a very different purpose from the other three, but it might be the most essential for making them all work together. Let's talk about **FME -- the Feature Manipulation Engine**.
+But there's a question that comes before all of that. Is the reading actually true?
 
-[Visual: Data format conversion diagram with FME at the center, arrows converging inward from labeled sources -- IFC from BIM, shapefiles from GIS, JSON from IoT APIs, CSV from energy management systems -- and arrows flowing outward to target systems]
+Remember from Module 1: the sensors in the chemistry building went in in 2015, and nobody's calibrated them since. A temperature sensor doesn't usually break in an obvious way. It drifts. A tenth of a degree a year, maybe more. After ten years, it can be a degree or two off, and it looks completely normal on the dashboard.
 
-FME is a data integration and transformation tool -- the easiest way to think about it is as the "glue" between systems. Here's the problem it solves: each technology we've discussed speaks its own language. BIM models are stored in IFC format. GIS data comes in shapefiles or geodatabases. IoT platforms export JSON through their APIs. Energy management systems produce CSV reports. Connect these systems directly, and you immediately hit a wall of format incompatibility.
+Sensors also sit in the wrong place. A sensor next to a window, or right by the supply diffuser, tells you about that spot, not the room.
 
-FME sits in the middle and translates. It reads data from one format, transforms it -- restructuring, filtering, enriching, reprojecting coordinates -- and writes it out in whatever format the target system expects. For our building's digital twin, FME is the reason the BIM model, the real-time sensor feeds, and the GIS context can actually talk to each other. Without it, each system would be an island, and the "integrated digital twin" would be integrated in name only.
+So before Sam connects anything, the job is to walk the building: check which sensors are where, calibrate the ones that matter, and add a few where there's nothing. For the pilot that's maybe twenty points on AHU-2 and the six labs it serves, not all four hundred. Boring work. And it decides how good everything above it can be.
 
-This might sound unglamorous compared to 3D visualization or graph-based reasoning. But data integration is where many digital twin projects succeed or fail. Moving data reliably between systems, in the right format, at the right time, is what turns a collection of tools into a functioning digital twin.
+`[CAM: full]`
 
-[Visual: The layered architecture diagram from Section 2, now annotated -- Azure Digital Twins placed in the data management and integration layer, GIS platforms spanning the data and visualization layers, Unreal Engine placed in the visualization and simulation layer, and FME placed in the integration layer, with each platform name clearly labeled in its corresponding position]
-
-Let me tie this together. These four platforms are **not** competing tools -- they occupy different layers in the technology stack we outlined in Section 2. Azure Digital Twins organizes and relates data. GIS provides spatial context. Unreal Engine brings everything to life visually. FME ensures data can flow between all of them. A real AEC digital twin project for a building like ours might use all four of these together, each handling the part of the problem it was designed for. The key insight is that no single platform does everything. The power of a digital twin comes from how these layers work in concert.
-
-Now let's zoom out from individual platforms and look at the bigger picture: how do you connect all of these technologies together, and what infrastructure do you need to make it work at scale?
+A twin can only be as good as the data at the bottom of the stack.
 
 ---
 
-## Section 5: Integration Strategies & Cloud Computing [19:00-25:00]
+## Video 3.4: 🤖 Where AI Fits [~4 min]
 
-### Script
+[SLIDE: AI in the stack] `[CAM: corner]`
 
-So far, we've talked about individual technologies and platforms -- sensors capturing data, databases storing it, platforms modeling and visualizing it. But here's a reality check: in a real project, none of these systems exist in isolation. Our building's digital twin isn't one tool. It's a collection of tools that have to work together. And making them work together is arguably the hardest part of the whole endeavor.
+You've probably wondered where AI fits into all this. On the stack, it mostly lives in the "model and analyse" layer. It's another way of turning data into understanding, next to simulation and plain rules.
 
-[Visual: Edge-cloud architecture diagram showing the building with local edge devices at the base, a network connection in the middle, and cloud services at the top, with data flowing in both directions]
+Let's look at four jobs it can do for Sam and Alex.
 
-Let's start with the infrastructure question: where does the computing actually happen?
+[SLIDE: Four jobs] `[CAM: off]`
 
-For our commercial building, there's a continuous stream of data flowing out of the building at all hours. Temperature readings, occupancy counts, energy consumption, equipment status -- it never stops. You need somewhere to store all of that data, and you need computing power to analyze it. That's the basic case for **cloud computing** in AEC digital twins. Cloud platforms provide scalable storage and on-demand compute that would be impractical to maintain on-site.
+**Spotting what's unusual.** AHU-2's fan has a vibration sensor. A model learns what normal vibration looks like, day and night, summer and winter. When the pattern starts to creep, a few days or weeks before a bearing fails, it flags it. That's the predictive maintenance we promised Alex in Module 1. It's called anomaly detection.
 
-But there's another factor that makes cloud especially relevant for buildings: **multiple stakeholders**. Think about who needs access to our building's digital twin. The building owner wants portfolio-level performance dashboards. The facility manager needs real-time operational views. Tenants might want comfort and air quality data for their floors. External contractors need access during maintenance projects. These people are in different locations, on different networks, with different needs -- and cloud infrastructure is what makes it possible for all of them to access the same twin from wherever they are.
+**Forecasting.** How much heat will the chemistry building need on Monday morning, given the weather and the timetable? A model trained on last year's data can predict that, so the heating starts at the right time, not just early to be safe.
 
-[Visual: Building portfolio dashboard mockup showing multiple buildings with key performance indicators, accessible from different user devices -- laptop, tablet, phone -- each showing a different stakeholder view]
+**Fast stand-ins for slow simulations.** A proper airflow simulation of Lab 3 can take hours. You can train a model on a few hundred of those runs, and then it gives a good-enough answer in seconds. That's called a surrogate model. It's what lets the twin test "what if" while Alex is still on the phone.
 
-Now, saying "put it in the cloud" sounds simple, but the reality is more nuanced. Not every decision can wait for a round trip to a remote data center. Some things need to happen right at the building, in real time. This is the **edge versus cloud** distinction.
+**Reading the real world.** Remember `drawings_2008.pdf`? Sam can scan the plant room with a laser scanner or just a phone, and computer vision picks out the ducts, pipes and equipment in the point cloud. That's a quick way to an up-to-date model where the drawings are wrong.
 
-Here's a concrete example. Imagine occupancy on the fifth floor spikes unexpectedly -- a large unscheduled meeting pulls 80 people into a conference area designed for 40. The HVAC system needs to respond immediately, increasing airflow and cooling to that zone before the space becomes uncomfortable. That decision has to happen in seconds, at the building, using local processing on an edge device. You can't afford the latency of sending the data to the cloud, running an analysis, and sending a command back.
+[SLIDE: On the building site] `[CAM: off]`
 
-On the other hand, consider a different question: across a portfolio of 30 buildings managed by the same organization, which ones are consistently underperforming on energy efficiency, and what operational patterns correlate with that underperformance? That kind of analysis benefits from cloud-scale computing. You need to aggregate data from dozens of buildings, run complex analytics, and generate insights that no single edge device could produce.
+And the same trick works before a building is finished. In 2035, when the labs are refitted and the new wing goes up, the contractor scans the site every week. The scan is compared with the design BIM, so a duct in the wrong place gets caught before the ceiling goes on, and everyone can see how far along the work really is. Same sensors, same software, just earlier: that's the construction twin from Module 2.
 
-So the architecture isn't "edge or cloud" -- it's **edge and cloud**, each handling the decisions that match their strengths. Real-time, latency-sensitive operations stay at the edge. Large-scale analytics, long-term storage, and multi-stakeholder access live in the cloud.
+[SLIDE: What AI needs] `[CAM: corner]`
 
-[Visual: Split diagram -- left side shows "Edge Processing" with examples (HVAC adjustments, anomaly alerts, local safety responses) and a label "seconds"; right side shows "Cloud Analytics" with examples (portfolio optimization, trend analysis, cross-building benchmarking) and a label "minutes to hours"]
+All four have one thing in common: they learn from data. So they depend on it more than anything else in the stack.
 
-There's one more dimension to scalability worth mentioning. Building a digital twin for a single building is one thing. But organizations that manage dozens or hundreds of buildings need infrastructure that scales horizontally -- adding more buildings without rebuilding the system from scratch. Cloud platforms are designed for exactly this. You define the architecture once, and it can grow to accommodate new buildings as they come online. That kind of scalability is simply not feasible with on-premises infrastructure alone.
+They need enough history. A year at least, if seasons matter, and for buildings they do. They need the data to be true. And for some jobs they need labels: someone has to say "this was a fault" and "this was fine."
 
-Now let's turn to the challenge that sits right at the heart of all this: **interoperability**.
+[SLIDE: The wrong normal] `[CAM: off]`
 
-[Visual: Data format mismatch diagram -- four boxes labeled "BIM (IFC)," "GIS (CityGML / Shapefiles)," "IoT (MQTT / JSON)," and "Azure Digital Twins (DTDL)" with red "X" marks between them indicating incompatibility, then a transition showing middleware connecting them with green check marks]
+Here's what that looks like when it goes wrong. Say Sam trains the anomaly detector on two years of data from the old, drifted sensors. The model doesn't know they're wrong. It learns that this is normal. So when something really does start to go wrong, the readings still look normal to it, because it learned normal from bad data.
 
-Here's the core problem. BIM speaks IFC. GIS speaks CityGML or shapefiles. IoT platforms communicate through protocols like MQTT and export data as JSON. Azure Digital Twins uses its own schema language called DTDL. Each of these systems was designed independently, by different communities, for different purposes. They were never intended to talk to each other natively.
+Garbage in, garbage out. It's an old phrase, and with AI it matters even more, because the output looks so confident.
 
-So how do you bridge the gaps? The most common approach today is **API-based integration**. Each platform exposes an application programming interface -- a structured way for external systems to read from and write to it. Middleware sits between the platforms and orchestrates the data flow: pulling data from one system's API, transforming it into the format another system expects, and pushing it through. This is exactly the role FME plays -- remember from Section 4, it's the translation layer that makes different data formats compatible.
+[SLIDE: Two more things it needs] `[CAM: corner]`
 
-[Visual: Integration middleware diagram showing FME in the center with bidirectional API connections to BIM, GIS, IoT, and cloud twin platforms, with labeled data transformations happening at each connection point]
+Two more things, which we'll come back to. The AI also needs to know what things are and how they're connected: that AHU-2 serves Labs 1 to 6, and that Labs 2 and 5 have fume cupboards. That's Module 5. And someone has to decide what it's allowed to do on its own. That's Module 7.
 
-But APIs and middleware only solve the mechanical problem of moving data between systems. There's a deeper challenge: **semantic interoperability** -- making sure the systems actually understand each other's data, not just receive it. When BIM calls something a "space" and IoT calls the same thing a "zone" and the facilities management system calls it a "room," are they talking about the same thing? Without a shared vocabulary, integration becomes fragile and error-prone.
+`[CAM: full]`
 
-This is where **open standards** come in, and the AEC industry has been making real progress here. The buildingSMART organization has been driving **openBIM** standards -- open, vendor-neutral specifications for exchanging building data. IFC itself is a buildingSMART standard. There are also efforts to standardize how digital twin data is structured and exchanged across the lifecycle of a building.
-
-The honest assessment is this: the industry is moving in the right direction, but we're not there yet. Full interoperability between all the systems in an AEC digital twin remains aspirational. In practice, integration still requires significant effort, custom development, and careful planning. But the trajectory is clear -- open standards and common data environments are the path forward.
-
-[Visual: Logos for buildingSMART, openBIM, and IFC, alongside a timeline showing standards adoption trajectory from "current state: partial interoperability" toward "goal: seamless data exchange"]
-
-Let me leave you with the key takeaway for this section. **The technology to build AEC digital twins exists today.** The platforms are capable, the cloud infrastructure is mature, and the data is available. But integration -- connecting all of these pieces into a coherent, working system -- remains the biggest practical challenge. It's where most of the project effort goes, and it's where things most often go wrong. Understanding that reality is essential for anyone working in this space.
-
-This challenge of integration and data interoperability sets up the next step in our journey perfectly. If the problem is that different systems don't understand each other's data, then we need a structured way to give that data shared meaning. That's exactly what Module 4 will address.
+For now: AI sits on top of your data, not instead of it. That's why Sam calibrated the sensors first.
 
 ---
 
-## Section 6: Module Recap & Summary [25:00-28:00]
+## Video 3.5: Platforms by the Job They Do [~5 min]
 
-### Script
+[SLIDE: Sam's platform] `[CAM: corner]`
 
-Let's come back to where we started: our ten-story commercial building and the facility manager who wants to know what's really going on inside it.
+So Sam has the data coming in. Now they need software to build the twin on. There are a lot of products out there, and they change every year, so rather than a product tour, let's look at the jobs that need doing, with one well-known example for each.
 
-[Visual: Building scenario recap diagram -- the same commercial building from Section 1, now surrounded by the technology layers we've covered, with annotations pointing to each layer: sensors on the building, data pipelines flowing to storage, platform logos at the visualization layer, and cloud/integration infrastructure connecting everything]
+I'll show you all this on a made-up platform, so we can focus on what each part does, not on whose menu is where.
 
-At the beginning of this module, we asked a simple question: what technologies would you actually need to make this building's digital twin work? Now you have the answer -- and it's not a single product or a single platform. It's an ecosystem.
+[SLIDE: Job 1 · A model of how things connect] `[CAM: corner]`
 
-From **Section 3**, you know the building needs **sensors and data sources** capturing its state: temperature, occupancy, energy, structural health. You understand that the data isn't just real-time sensor streams -- it's also static asset data from BIM models and event-driven records from maintenance logs. And you know that data quality isn't one-size-fits-all; it depends entirely on what decisions the twin is supposed to support.
+The first job is keeping a model of what's in the building and how it's connected. Not geometry, relationships: AHU-2 serves Lab 3, Lab 3 is on floor two, this sensor measures that room. That's usually stored as a graph, things and the links between them, with the live readings attached.
 
-From **Section 4**, you know the building needs **platforms** to model, visualize, and query the twin. Azure Digital Twins organizes the relationships between building entities. GIS provides the spatial context that situates the building in its environment. Unreal Engine brings the data to life in immersive 3D. And FME translates between all the different data formats so these platforms can actually exchange information.
+Microsoft's **Azure Digital Twins** is a well-known example. With a graph, Sam can ask "which rooms served by AHU-2 are above 24 degrees right now?" and the platform follows the links to answer. In a normal table of sensor readings, that's surprisingly hard. What goes into that graph, and how you design it, is Module 5.
 
-From **Section 5**, you know the building needs **cloud infrastructure and integration strategies** to connect it all. Edge computing handles the real-time decisions that can't wait. Cloud platforms provide the scalable storage, compute, and multi-stakeholder access the system requires. And open standards are the long-term path toward making all of these technologies work together without custom glue code for every connection.
+[SLIDE: Job 2 · Where things are] `[CAM: corner]`
 
-[Visual: Complete technology stack diagram from Section 2, fully populated with all the specific technologies, platforms, and concepts discussed throughout the module, each layer labeled and annotated]
+The second job is location. The chemistry building is one of twenty, on a campus, in a city, next to roads, district heating pipes and a river. That's what GIS does, geographic information systems, like **ArcGIS** or the open-source **QGIS**. BIM tells you what's inside the building; GIS tells you where it sits. Module 4 is all about this, so I'll leave it there for now.
 
-Here's the key message I want you to take away from this module: **digital twins are not a single product you buy.** They are an assembly of technologies working together, spanning sensing, data management, visualization, simulation, and integration. And it's the integration -- connecting all those pieces into a coherent system -- where the real work lives. That's the hard part, and it's the part that separates a collection of tools from a functioning digital twin.
+[SLIDE: Job 3 · Seeing it] `[CAM: corner]`
 
-[Visual: Module 4 preview slide -- "Module 4: Ontologies & Data Integration" with a preview of concepts like semantic models, linked data, and knowledge graphs]
+The third job is showing it to people. Game engines like **Unreal Engine** are now used to render buildings in real time, with live data painted on: Lab 3 in orange because it's warm, an alert pinned on AHU-2. For people who don't read dashboards for a living, the director or a lab manager, that can make a big difference.
 
-Now that you understand the technology landscape, the next module takes us deeper into a question we touched on today: how do you structure the data itself so that all these systems can truly understand each other? Module 4 dives into **ontologies and semantic models** -- the frameworks that give meaning and structure to all the information flowing through these platforms. If this module showed you the tools, Module 4 shows you the language those tools need to share.
+But remember the campus model on the lobby screen from Module 2. A good-looking view is the top layer. On its own, it's still just a nice picture.
 
-[Visual: Call to action slide with three items listed]
+[SLIDE: Job 4 · Moving and translating data] `[CAM: corner]`
 
-Before you move on, here's what I'd like you to do. First, **complete the module quizzes** to check your understanding of the technology stack and platform roles we've covered. Second, **explore the recommended readings** -- we've included resources on each of the platforms discussed today so you can go deeper on the ones most relevant to your work. And third, **participate in the discussion forum**. I'd especially like to hear about your own experiences with integration challenges in AEC projects -- what worked, what didn't, and what you wish the tools did better.
+The fourth job is the least glamorous and maybe the most important: moving data between systems and converting it along the way. The BIM is in IFC. The BMS speaks BACnet. The maintenance log comes out as a spreadsheet. Tools like **FME** read one format, reshape it and write it in another, on a schedule, without someone doing it by hand every week.
 
-Thank you for working through Module 3. I'll see you in Module 4, where we tackle the data structures that make digital twins truly intelligent.
+[SLIDE: Back on the stack] `[CAM: off]`
 
-[Visual: End screen with course branding, Module 3 title, and a preview link to Module 4]
+Now put them on the stack. The graph sits in store and model. GIS spans store and see. The game engine is see. FME works across the layers, connecting them.
 
----
+No single product covers all of it. A real project almost always combines a few, plus some code that Sam writes to glue them together.
 
-## Technical Notes for Recording
+[SLIDE: Choosing] `[CAM: corner]`
 
-### Visual Requirements
-- **Title slides**: Use course branding template
-- **Animations**: Smooth transitions between concepts, especially for architecture diagrams and data flow visualizations
-- **Examples**: High-quality images of real AEC digital twin implementations, platform interface screenshots
-- **Graphics**: Clean, professional diagrams, especially the layered architecture and twin graph
-- **Text overlays**: Key terms and definitions for emphasis
+So how does Sam choose? A few questions I'd ask.
 
-### Presenter Notes
-- **Pacing**: Maintain conversational but professional tone; slow down for platform descriptions
-- **Emphasis**: Stress that platforms are complementary, not competing; integration is the key challenge
-- **Pauses**: Leave brief pauses after introducing each platform for comprehension
-- **Energy**: Keep enthusiasm through platform spotlight; more measured for integration challenges
-- **Examples**: Use hand gestures or pointer when referring to architecture diagrams
+Which layer, and which job? Start from what Alex needs the twin to do, not from the features list.
 
-### Recording Considerations
-- **Background**: Professional, uncluttered setting
-- **Lighting**: Even, well-lit face
-- **Audio**: Clear, professional microphone
-- **Camera**: Eye level, centered framing
-- **Takes**: Plan for multiple takes of each section, especially platform spotlight
+Does it fit what's already there? The BMS, the BIM, the university's IT.
 
-### Post-Production
-- **Captions**: Add closed captions for accessibility
-- **Chapters**: Mark chapters at each major section
-- **Graphics**: Ensure all platform diagrams and architecture visuals are clearly visible at standard resolution
-- **Branding**: Consistent course branding throughout
-- **Length**: Edit to target 28 minutes (acceptable range: 26:00-30:00)
+Can we get our data back out, in an open format? Because the platform will probably change before the building does. We'll come back to that in Module 7.
+
+`[CAM: full]`
+
+Buy or build per layer, and keep the data yours.
 
 ---
 
-*Script version: 1.0*
-*Last updated: February 2026*
-*Status: Draft - Ready for review*
+## Video 3.6: Edge, Cloud, and Getting Systems to Talk [~5 min]
+
+[SLIDE: Where does the computing happen?] `[CAM: corner]`
+
+Sam's got data, a pipeline and some platforms. One more decision: where does the computing actually happen? On site, or in the cloud?
+
+[SLIDE: On site, in seconds] `[CAM: off]`
+
+Take the fume cupboards in Labs 2 and 5. If one loses airflow, the alarm has to go off and the extract has to respond in seconds. You do not want that waiting on an internet connection to a data centre and back. So that logic runs on site, in the controller or on the edge gateway. If the internet goes down, it still works. That's edge computing.
+
+[SLIDE: In the cloud, overnight] `[CAM: off]`
+
+Now take a different question: which of Alex's twenty buildings uses the most energy per square metre, and why? That needs data from all twenty buildings, a lot of history and a lot of computing, but nobody needs the answer in a second. Overnight is fine. That's what the cloud is good at. It also means Alex, Sam, the contractor and the director can all reach the same twin from wherever they are.
+
+[SLIDE: Edge and cloud] `[CAM: corner]`
+
+So it's not edge or cloud, it's both. Anything urgent, or that has to keep working when the network doesn't, stays on site. Anything big, slow or shared goes to the cloud. And the gateway Sam put in back in 3.3 is where the two meet.
+
+[SLIDE: Every system speaks its own language] `[CAM: corner]`
+
+And now the part that takes most of the time in real projects: getting the systems to talk to each other.
+
+Every system Sam's connected was built by a different community, for a different purpose. The BIM speaks IFC. The BMS speaks BACnet. The gateway sends JSON over MQTT. Azure Digital Twins has its own modelling language, DTDL. The maintenance system has an export button and a lot of hope.
+
+[SLIDE: APIs] `[CAM: corner]`
+
+The usual way to connect them is through APIs, application programming interfaces. A documented way for one program to ask another for data, or send it some. Most modern platforms have one. Sam's job is largely writing, or configuring, the bits in between: read from this API, convert, write to that one. That's where tools like FME come in.
+
+[SLIDE: Format is not meaning] `[CAM: off]`
+
+But converting formats only solves half of it. Say the BMS calls our room "Lab 3". The BIM calls it "C3.012". And the room booking system calls it "CHEM-2.12". Once everything is in JSON, the format matches. But nothing tells the computer that those three are the same room.
+
+That's the difference between format and meaning. Tools like FME fix the format. Fixing the meaning needs a shared description of what things are, and that's what Module 5 is about. Open standards help a lot here too, IFC from buildingSMART is the big one for buildings, and we'll keep coming back to them.
+
+`[CAM: full]`
+
+Honestly, if you remember one thing from this video: the technology to build a twin exists today. Making it work together is where the effort goes. Plan for it.
+
+---
+
+## Video 3.7: Sam's Pilot [~2 min]
+
+[SLIDE: Sam's pilot, assembled] `[CAM: off]`
+
+Let's look at what Sam's put together. Calibrated sensors on AHU-2 and the six labs. A gateway on site, which also handles the fume cupboard alarms. Data in the cloud, with the BIM and the maintenance log next to the live readings. A graph that knows what serves what. An anomaly model watching the fan. And a 3D view for Alex, with Lab 3 glowing orange when it's too warm.
+
+None of it came from one vendor. And every layer has a name next to it: who looks after it, and where the data goes if the product changes.
+
+[SLIDE: Three takeaways] `[CAM: corner]`
+
+Three things from this week.
+
+One, a twin isn't a product, it's a stack: sense, connect, store, model and analyse, see and act. Ask any vendor which layers they cover.
+
+Two, it all rests on the data at the bottom. Live, static and events, and readings you can trust. AI makes that more true, not less.
+
+Three, the hard part is getting it to work together. Formats can be translated; meaning takes more. That's coming in Module 5.
+
+[SLIDE: Next: Module 4] `[CAM: corner]`
+
+Next week, someone new knocks on the door. Robin, an energy planner at the city, is working on the 2035 district heating plan. They want each campus building's heat demand, on the city's map. So the twin has to step outside the chemistry building. That's Module 4.
+
+[SLIDE: Before you move on] `[CAM: corner]`
+
+Before that: the readings, the practice quiz, and the discussion. Pick a building, a bridge or a building site you know, and sketch its stack: what you'd sense, where the data goes, and which layer you'd find hardest. Then the graded quiz. Three attempts, as before.
+
+[SLIDE: Module 3 outro] `[CAM: off]`
+
+See you in Module 4.
+
+---
+
+## Recording notes
+
+| Video | Section | Duration | Camera |
+|-------|---------|----------|--------|
+| 3.1 | Who Builds It? | 2 min | Full camera to open and close, corner over Sam and the pitches |
+| 3.2 | A Twin Is a Stack | 4 min | Corner; the five layers slide only; full camera for the vendor question |
+| 3.3 | From Sensor to Twin | 5 min | Corner; three kinds of data and the reading's journey slide only; full camera for the last line |
+| 3.4 | 🤖 Where AI Fits | 4.5 min | Corner; four jobs and the wrong normal slide only; full camera to close |
+| 3.5 | Platforms by the Job They Do | 5 min | Corner over the mock platform; the stack slide only; full camera to close |
+| 3.6 | Edge, Cloud, and Getting Systems to Talk | 5 min | Corner; edge, cloud and format vs meaning slide only; full camera to close |
+| 3.7 | Sam's Pilot | 2 min | Assembled pilot slide only, then corner |
+| | **Total** | **~27.5 min** | |
+
+- **Cast:** Alex (they/them) uses and owns the twin. Sam (they/them), digital twin developer on the university's digital team, is introduced here and builds the twin on a mock platform; Module 4 carries on with Sam on the same platform. Robin (they/them), energy planner at the city, is teased here and introduced in Module 4.
+- **Case details:** Lab 3 is "Lab 3" in the BMS, "C3.012" in the BIM and "CHEM-2.12" in room booking (the same names Modules 4 and 5 use). AHU-2 on the chemistry roof serves Labs 1–6; fume cupboards only in Labs 2 and 5; Lab 3 at 27° (21° as designed); BMS sensors from 2015, never calibrated; `drawings_2008.pdf`; BIM from the 2019 refit.
+- **Callbacks kept for later modules:** "sensors on AHU-2 calibrated and live" and the fan's vibration trend (Module 7's replay); "the AI also needs to know what the fan serves" (Module 5); "who decides what it may do" and "keep the data yours" (Module 7).
+- **Left to other modules:** sync rate and temporal resolution (Module 2); coordinate systems, CityGML and BIM–GIS (Module 4); pipeline quality checks, batch vs streaming and semantics (Module 5).
+- **Cut from v1:** the ten-storey office building, the earthquake example, the four data-quality dimensions (now split between 3.3 and Module 5), the Module 4 ontology preview.
+- **Animations** (resources/media/animations/): m03-meet-sam (3.1); m03-stack (3.2); m03-three-kinds-of-data, m03-one-reading, m03-drifting-sensor (3.3); m03-ai-jobs, m03-scan-vs-design, m03-wrong-normal (3.4); m03-platform-jobs (3.5, on the shared mock platform in _kit/platform.js, which Module 4 extends); m03-edge-or-cloud, m03-format-vs-meaning (3.6); m03-sams-pilot (3.7). The stack drawing is shared in m03-stack/layers.js.
+
+---
+
+*Script version: 2.0 · Last updated: 31 October 2026*

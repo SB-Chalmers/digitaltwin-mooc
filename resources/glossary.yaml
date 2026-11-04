@@ -1,0 +1,454 @@
+# Course glossary: the single source of truth for key terms.
+#
+# Each term is shown as a KEY TERM chip on the slide where the narration first EXPLAINS it
+# (not where it is first name-dropped as a forward reference), and listed in GLOSSARY.md and
+# in the "Key terms" section of that module's readings.md. Both lists are generated:
+#   python resources/tools/course_terms.py          # writes GLOSSARY.md + readings Key terms
+#   python resources/tools/course_terms.py --check  # checks chips, first mentions and footnotes
+#
+# Fields
+#   term        what the glossary shows (and the chip, unless label is set)
+#   label       optional shorter text for the chip (28 characters at most)
+#   module      the module where it is first explained (1-7)
+#   slide       the [SLIDE: …] cue in that module's script.md where the chip appears
+#   says        words the narration uses on that slide (lowercase; the checker looks for one of them)
+#   definition  one learner-facing sentence
+#   source      optional: a reading key from that module's readings.md
+#
+# Rule of thumb: one chip per slide; the term on screen is the word the presenter says.
+
+terms:
+
+# ---------------------------------------------------------------- Module 1
+- term: Digital twin
+  module: 1
+  slide: The ISO definition
+  says: [digital twin]
+  definition: A digital representation of a target entity with data connections that enable convergence between the physical and digital states at an appropriate rate of synchronization.
+  source: iso30173
+- term: Physical entity
+  module: 1
+  slide: 1 · Physical entity
+  says: [physical entity]
+  definition: The real thing a twin represents, such as a building, bridge, tunnel or district.
+- term: Virtual replica
+  module: 1
+  slide: 2 · Virtual replica
+  says: [virtual replica]
+  definition: The digital side of a twin. Geometry, how the systems are connected, simulations and analysis, kept up to date with operational data.
+- term: Information mechanism
+  module: 1
+  slide: 3 · Information mechanism
+  says: [information mechanism]
+  definition: The connection between the physical and the digital side. Data coming in from sensors, and decisions going back.
+- term: What-if analysis
+  module: 1
+  slide: What if?
+  says: [what-if analysis]
+  definition: Testing a change on the digital side before making it in the real building.
+- term: Predictive maintenance
+  module: 1
+  slide: What if?
+  says: [predictive maintenance]
+  definition: Fixing equipment before it fails, using trends in its data such as vibration and temperature.
+  chip: false          # same slide as what-if analysis; glossary only
+- term: Digital model
+  module: 1
+  slide: Digital model
+  says: [digital model]
+  definition: A digital representation with no automatic data flow in either direction; everything is updated by hand.
+- term: Digital shadow
+  module: 1
+  slide: Digital shadow
+  says: [digital shadow]
+  definition: Automatic data flow from the physical to the digital side only; action goes back through a person.
+- term: Closing the loop
+  module: 1
+  slide: Digital twin
+  says: [closes the loop]
+  definition: Data flowing automatically both ways, so what the twin decides goes back to the building by itself, with safeguards.
+
+# ---------------------------------------------------------------- Module 2
+- term: Synchronous / asynchronous
+  module: 2
+  slide: How often?
+  says: [synchronous]
+  definition: Data exchanged more or less continuously, or at intervals. Neither is better; the rate should suit the use.
+- term: Temporal resolution
+  module: 2
+  slide: Temporal resolution
+  says: [temporal resolution]
+  definition: How finely data is kept over time (every second, every 15 minutes, daily). Choose the coarsest that still answers your question.
+- term: Maturity level
+  module: 2
+  slide: Maturity levels
+  says: [maturity levels]
+  definition: How far a twin is embedded in operations, from replication through connection, synchronisation, interaction and automation to interoperability. "Twin" starts at level 4.
+  source: klar2024
+- term: Five checks
+  module: 2
+  slide: Five checks
+  says: [five checks, here they are]
+  definition: "This course's synthesis of the standards: virtual representation, two-way flow, kept in sync, whole lifecycle, clear purpose."
+- term: Component, asset, system and urban twin
+  label: Component to urban twin
+  module: 2
+  slide: Start from the question
+  says: [component twin]
+  definition: Twins classified by scale, from one fan to a building, a campus and a city.
+- term: Instance / aggregate twin
+  module: 2
+  slide: Instance and aggregate
+  says: [instance twin, aggregate]
+  definition: A twin of one specific asset, and a view across many instance twins that lets you compare them.
+  source: grieves2017
+- term: Federated twin
+  module: 2
+  slide: Federation
+  says: [federated twin]
+  definition: Separately owned twins that keep their owners but agree on what to share, so a loop can close across them.
+  source: gemini2018
+- term: Interconnected / integrated
+  module: 2
+  slide: Interconnected or integrated
+  says: [interconnected, integrated]
+  definition: Twins linked through translators between their own models, or through one shared vocabulary such as a common data model or ontology.
+- term: Lifecycle phases
+  module: 2
+  slide: A twin's life
+  says: [creation, operation, evolution, retirement]
+  definition: "The life of a twin: creation, operation, evolution (kept in step with the building) and retirement."
+- term: Design twin
+  module: 2
+  slide: Design twin
+  says: [design twin]
+  definition: The twin during design. The design model plus simulation, checked against data measured in the existing building or a similar one.
+- term: Scan-vs-BIM
+  module: 2
+  slide: Planned against actual
+  says: [scan-vs-bim]
+  definition: Comparing regular scans of a building site with the design BIM, so that what was built is checked against what was planned while it can still be fixed.
+  source: bosche2010
+- term: Construction twin
+  module: 2
+  slide: One twin, three phases
+  says: [construction twin]
+  definition: The twin during construction. It compares planned with actual on site, for example through scan-vs-BIM, and hands an as-built model to operations.
+- term: Handover rule
+  module: 2
+  slide: Who keeps it alive?
+  says: [at every handover]
+  definition: At every handover, name who owns the twin, who updates it and who may act on it.
+
+# ---------------------------------------------------------------- Module 3
+- term: Stack
+  module: 3
+  slide: Five layers
+  says: [sense, connect, store, model and analyse, see and act]
+  definition: "The five layers of a working twin: sense, connect, store, model and analyse, see and act."
+- term: Live, static and event data
+  module: 3
+  slide: Three kinds of data
+  says: [live data, static data, event data]
+  definition: What the building is doing now (readings), what it is (BIM, drawings) and what has happened to it (maintenance, incidents).
+- term: Edge gateway
+  module: 3
+  slide: One reading's journey
+  says: [edge gateway]
+  definition: A small computer on site that reads local systems such as the BMS, checks the data and sends it on.
+- term: BACnet, MQTT and JSON
+  module: 3
+  slide: One reading's journey
+  says: [bacnet, mqtt]
+  definition: A building automation protocol (BACnet), and a lightweight messaging protocol and text format (MQTT, JSON) used to send sensor data to the cloud.
+  chip: false          # same slide as edge gateway; glossary only
+- term: BMS
+  module: 3
+  slide: What's already there
+  says: [building management system]
+  definition: Building management system. The building's own control and monitoring system.
+- term: Calibration and drift
+  module: 3
+  slide: Is the reading true?
+  says: [calibrate, drifts]
+  definition: Checking a sensor against a known reference; drift is the slow loss of accuracy over time.
+- term: Anomaly detection
+  module: 3
+  slide: Four jobs
+  says: [anomaly detection]
+  definition: A model that learns normal behaviour and flags departures from it.
+  source: lu2020anomaly
+- term: Surrogate model
+  module: 3
+  slide: Four jobs
+  says: [surrogate model]
+  definition: A fast, trained stand-in for a slow simulation.
+  chip: false          # same slide as anomaly detection; glossary only
+- term: Garbage in, garbage out
+  module: 3
+  slide: The wrong normal
+  says: [garbage in, garbage out]
+  definition: A model trained on wrong data learns the wrong normal, and its output still looks confident.
+- term: Twin graph
+  module: 3
+  slide: Job 1 · A model of how things connect
+  says: [graph]
+  definition: A model of things and the relationships between them, with live data attached.
+  source: azuredt
+- term: GIS
+  module: 3
+  slide: Job 2 · Where things are
+  says: [geographic information systems]
+  definition: Geographic information systems. Software that stores and analyses where things are.
+- term: Edge computing
+  module: 3
+  slide: On site, in seconds
+  says: [edge computing]
+  definition: Processing on or near site, for anything urgent or that must work without the network.
+- term: Cloud computing
+  module: 3
+  slide: In the cloud, overnight
+  says: [cloud]
+  definition: Storage and computing on demand over the internet, for anything big, slow or shared.
+- term: API
+  module: 3
+  slide: APIs
+  says: [application programming interfaces]
+  definition: Application programming interface. A documented way for one program to read from or write to another.
+- term: Format vs meaning
+  module: 3
+  slide: Format is not meaning
+  says: [format and meaning]
+  definition: Converting data into the same format (syntax) doesn't make systems agree on what it refers to (semantics).
+
+# ---------------------------------------------------------------- Module 4
+- term: Coordinate reference system (CRS)
+  label: Coordinate reference system
+  module: 4
+  slide: Coordinate systems
+  says: [coordinate reference system]
+  definition: "What your coordinates mean: where zero is, which way the axes point, and the units. For example WGS 84, SWEREF 99 TM, or a BIM model's local system."
+  source: qgis
+- term: Georeferencing
+  module: 4
+  slide: Georeferencing
+  says: [georeferencing]
+  definition: Pinning a model to the earth with a known point, the direction to north and the height system.
+- term: Vector / raster data
+  module: 4
+  slide: Vector and raster
+  says: [vector data, raster data]
+  definition: Things as points, lines and polygons with attributes (vector), or a grid of cells each holding a value (raster).
+  source: qgis
+- term: Scale
+  module: 4
+  slide: What changes as you zoom out
+  says: [scale]
+  definition: How much of the world a twin covers. As it grows, the resolution drops, the objects multiply, updates slow down and the owners change.
+  source: ketzler2020
+- term: WMS / OGC API – Features / 3D Tiles
+  label: WMS, OGC API, 3D Tiles
+  module: 4
+  slide: A picture or the data?
+  says: [web map service, ogc api features, 3d tiles]
+  definition: Web standards that return a map picture, the features themselves as data, and a streamed 3D city.
+- term: CityGML / CityJSON
+  module: 4
+  slide: CityGML
+  says: [citygml]
+  definition: The OGC standard for 3D city models with meaning attached; CityJSON is a lighter encoding of the same model.
+  source: kutzner2020
+- term: Level of Detail (LoD)
+  module: 4
+  slide: Level of detail
+  says: [level of detail]
+  definition: LoD0 footprint, LoD1 block, LoD2 roof shape, LoD3 outer details; CityGML 3.0 can add indoor spaces at any LoD.
+  source: kutzner2020
+- term: Open Urban Platform
+  module: 4
+  slide: An open urban platform
+  says: [open urban platform]
+  definition: DIN SPEC 91357, a reference architecture for a city data platform that many organisations can plug into through open interfaces.
+- term: IFC
+  module: 4
+  slide: IFC and CityGML
+  says: [ifc]
+  definition: Industry Foundation Classes, the open buildingSMART standard for building information (ISO 16739).
+- term: IfcMapConversion
+  module: 4
+  slide: Where BIM and GIS don't match
+  says: [ifcmapconversion]
+  definition: The part of IFC4 that stores where a BIM model sits on earth.
+
+# ---------------------------------------------------------------- Module 5
+- term: Twin the process
+  module: 5
+  slide: Twin the process
+  says: [twin the process]
+  definition: Model the process a building supports (with its purpose and measure), not only the assets in it.
+- term: Ontology
+  module: 5
+  slide: What an ontology is
+  says: [ontology]
+  definition: A shared, written-down vocabulary of the kinds of things in a domain (classes), how they relate (properties) and the rules they follow.
+  source: noy2001
+- term: Class, property and rule
+  module: 5
+  slide: What an ontology is
+  says: [classes, properties, rules]
+  definition: A kind of thing (Room); a link between things or a value on a thing (a booking is for a room); something that must hold and can be checked.
+  chip: false          # same slide as ontology; glossary only
+- term: Competency question
+  module: 5
+  slide: Five steps
+  says: [competency questions]
+  definition: A question the ontology must be able to answer; the starting point for design and the test at the end.
+  source: noy2001
+- term: ERD (entity relationship diagram)
+  label: Entity relationship diagram
+  module: 5
+  slide: Reading an ERD
+  says: [entity relationship diagram]
+  definition: Boxes for entities, named lines for relations, marks for cardinality.
+- term: Cardinality
+  module: 5
+  slide: Reading an ERD
+  says: [cardinality]
+  definition: How many of one thing can relate to another (one room, many bookings).
+  chip: false          # same slide as ERD; glossary only
+- term: BOT, Brick, SOSA, RealEstateCore
+  label: BOT, Brick, SOSA, REC
+  module: 5
+  slide: Don't start from scratch
+  says: [bot, brick, sosa, realestatecore]
+  definition: Published ontologies to reuse for building topology, equipment and points, sensors and observations, and real estate such as bookings.
+  source: rasmussen2021
+- term: Knowledge graph
+  module: 5
+  slide: Sam's platform
+  says: [graph]
+  definition: An ontology filled with real instances and data.
+- term: ETL
+  module: 5
+  slide: Extract, transform, load
+  says: [extract, transform, load]
+  definition: Extract, transform, load; the path data takes into the twin.
+- term: Mapping
+  module: 5
+  slide: Extract, transform, load
+  says: [mapping]
+  definition: The rule that turns a field in a source system into a class or property in the ontology.
+  chip: false          # same slide as ETL; glossary only
+- term: Privacy by design
+  module: 5
+  slide: Personal data
+  says: [data protection done in the design]
+  definition: Leaving out personal data the twin doesn't need, at the point where it comes in, rather than removing it later.
+- term: Data quality checks
+  module: 5
+  slide: Four traps
+  says: [completeness, consistency, timeliness, provenance]
+  definition: "Four checks where data is joined: completeness, consistency, timeliness and provenance."
+- term: Batch / streaming
+  module: 5
+  slide: Batch or streaming
+  says: [once a night, as they happen]
+  definition: Data loaded at intervals, or as it happens. Pick the speed from the decision it supports.
+- term: Grounding
+  module: 5
+  slide: Ask the twin
+  says: [ground]
+  definition: Making an AI model answer from a trusted source, such as the twin's graph, and show where each fact came from.
+  source: pan2024
+
+# ---------------------------------------------------------------- Module 6
+- term: Tactical / strategic twin
+  module: 6
+  slide: Twin 1 buys the platform
+  says: [tactical twin, strategic one]
+  definition: A twin that fixes one problem in one building, or a platform every building plugs into, where each new twin costs less.
+- term: Silent data
+  module: 6
+  slide: Silence is data too
+  says: [silent data]
+  definition: What people do, or choose not to do, that no sensor records.
+- term: Data space
+  module: 6
+  slide: A data space
+  says: [data space]
+  definition: A way to share data across organisations where each owner keeps its data and a connector checks every request against the owner's usage rules.
+  source: dssc
+- term: Roadmap, phase and gate
+  module: 6
+  slide: Twenty buildings, one step at a time
+  says: [roadmap]
+  definition: A plan in phases, each with a goal, a gate that must be passed before the next phase starts, and the people who join.
+  source: arup2019
+- term: Owner, runner, builder
+  module: 6
+  slide: Who owns it, who runs it
+  says: [owns it, runs it]
+  definition: Owning a twin (priorities, budget, accountability), running it day to day, and building and updating it are different jobs.
+
+# ---------------------------------------------------------------- Module 7
+- term: LLM (large language model)
+  label: Large language model
+  module: 7
+  slide: Can we put ChatGPT on the campus twin?
+  says: [large language models]
+  definition: An AI model trained on large amounts of text that can read and write language and code, and increasingly use tools.
+- term: AI agent
+  module: 7
+  slide: LLMs in 2026
+  says: [ai agents]
+  definition: An AI system that carries out multi-step tasks by using tools, not just answering.
+- term: Decision layer
+  module: 7
+  slide: AI as the decision layer
+  says: [decision layer]
+  definition: AI on top of a twin that turns its data into recommendations or actions.
+- term: Levels of autonomy
+  module: 7
+  slide: Four levels
+  says: [informs, recommends, acts with approval, acts alone]
+  definition: "How far an AI decides: it informs, recommends, acts with approval, or acts alone. The level follows the risk."
+- term: EU AI Act
+  module: 7
+  slide: The EU AI Act
+  says: [ai act]
+  definition: The EU regulation that sets risk-based rules for AI; high-risk uses need human oversight, logging and documentation.
+  source: aiact
+- term: Open-weight model
+  module: 7
+  slide: Cloud or local?
+  says: [open-weight models]
+  definition: A model whose trained weights are published, so anyone can run it on their own hardware, locally or self-hosted.
+- term: Token
+  module: 7
+  slide: Every question has a price
+  says: [tokens]
+  definition: The unit of text a model reads and writes; cloud models are billed per token.
+- term: Vendor lock-in
+  module: 7
+  slide: Open beats locked in
+  says: [vendor lock-in]
+  definition: Being unable to change supplier without rebuilding, because hardware, software or data only work with that supplier.
+- term: EPBD
+  module: 7
+  slide: The EPBD
+  says: [energy performance of buildings directive]
+  definition: The EU Energy Performance of Buildings Directive, recast in 2024.
+  source: epbd
+- term: Renovation passport / digital building logbook
+  label: Passport and logbook
+  module: 7
+  slide: Passport and logbook
+  says: [renovation passport, digital building logbook]
+  definition: A step-by-step renovation plan for a specific building, and one place for the relevant data about a building throughout its life.
+  source: epbd
+- term: Data Act
+  module: 7
+  slide: Data you can get and share
+  says: [data act]
+  definition: The EU regulation that gives users the right to the data their connected devices produce, and makes it easier to switch cloud providers.
+  source: dataact

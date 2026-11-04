@@ -20,29 +20,29 @@ Upon successful completion of this MOOC, participants will be able to:
 **LO1: Describe the fundamental concept of a digital twin within the AEC field**
 - Articulate a clear definition of digital twins within Architecture, Engineering, and Construction
 - Explain the three fundamental components: physical entity, virtual replica, and information mechanism
-- Reference industry standards (DIN, ISO) for digital twin definitions
+- Reference industry standards (ISO/IEC 30173, DIN) for digital twin definitions
 
-**LO2: Differentiate between a digital model, digital shadow, ontology, and digital twin**
+**LO2: Differentiate between a digital model, a digital shadow and a digital twin by their data flows and level of integration**
 - Distinguish digital representations based on data flow characteristics
 - Identify different types of digital twins (e.g., federated digital twins)
 - Explain integration levels and temporal resolution concepts
 
-**LO3: Explain key international standards (DIN, ISO, OGC) relevant to digital twins**
+**LO3: Explain the key international standards (ISO, DIN, OGC) and EU rules that shape digital twins**
 - Apply DIN standards criteria to evaluate digital twin implementations
 - Describe ISO and OGC standards for spatial data and information models
-- Understand EU policies (INSPIRE, Data Act, GAIA-X) relevant to digital twins
+- Explain what EU rules (INSPIRE, data spaces and Gaia-X, the Data Act, the EPBD, the AI Act) ask of a twin
 
 ### Application & Analysis
 
-**LO4: Identify when and why to develop a digital twin for specific use cases**
+**LO4: Judge when and why a digital twin is worth developing for a specific use case, and when a simpler solution is enough**
 - Analyze common problems in AEC that digital twins can address
 - Evaluate when a digital twin is appropriate vs. when simpler solutions suffice
 - Assess cost-benefit tradeoffs and funding considerations
 
-**LO5: Recognize the technical platforms, spatial data, and human resources necessary to implement a digital twin**
+**LO5: Select the technical platforms, spatial data and human roles needed to implement a digital twin, and justify the choice**
 - Identify technical resources needed (sensors, platforms, data infrastructure)
-- Recognize human resources and roles required (BIM specialists, data scientists)
-- Understand platform capabilities (Azure Digital Twins, GIS, Unreal Engine, FME)
+- Name the roles a twin needs: who owns it, runs it, builds and updates it, and who is in the loop
+- Choose platforms by the job they do (twin graph, GIS, real-time 3D, data translation) and keep the data portable
 
 **LO6: Analyze data requirements across different scales (building, campus, urban)**
 - Explain geospatial data fundamentals and formats
@@ -61,21 +61,28 @@ Upon successful completion of this MOOC, participants will be able to:
 - Select appropriate technologies and define data requirements
 - Develop implementation roadmaps with team composition
 
+### AI thread (Modules 3, 5, 7)
+
+**LO9: Analyze where AI and machine learning add value in a digital twin, and what they require of data, semantics and governance**
+- Locate AI and machine learning components in a digital twin architecture (Module 3)
+- Explain why ontologies and knowledge graphs ground AI, and validate AI-assisted ontology work (Module 5)
+- Evaluate the benefits and risks of LLMs in a twin, how far AI should decide, and its governance, including the EU AI Act (Module 7)
+
 ## Module-Specific Learning Outcomes
 
 ### Module 1: Introduction & Context
 
 **By the end of this module, participants will be able to:**
-- MLO1.1: Explain why digital twins are relevant in AEC (supports LO1, LO4)
+- MLO1.1: Explain why digital twins are relevant in AEC, and when they are not (supports LO1, LO4)
 - MLO1.2: Define what constitutes a digital twin and its core components (supports LO1, LO2)
-- MLO1.3: Distinguish between digital models and digital twins (supports LO2)
+- MLO1.3: Classify a given AEC system as a digital model, shadow or twin by its data flows (supports LO2)
 
 **Key Topics:**
-- Common problems in AEC that digital twins address
-- Three-component model: physical entity, virtual replica, information mechanism
-- Data flow differences (Kritzinger et al.)
-- Cost vs. value considerations
-- DIN and ISO standards overview
+- The recurring case: the campus and its chemistry building, with Alex (facility manager, uses the twin), Sam (digital team, builds it) and Robin (city energy planner)
+- Common problems in AEC that digital twins address; cost vs. value
+- Twins across AEC phases: design, construction, infrastructure and operation (the course's main focus)
+- Three-component model and the ISO/IEC 30173 definition
+- Model, shadow and twin as a data-flow spectrum (formalised in Module 2)
 
 **Assessment:** Ungraded quiz (5 questions) + Graded module quiz (5 questions)
 
@@ -84,15 +91,17 @@ Upon successful completion of this MOOC, participants will be able to:
 ### Module 2: Understanding Digital Twin Concepts
 
 **By the end of this module, participants will be able to:**
-- MLO2.1: Define key digital twin terminology accurately (supports LO2)
-- MLO2.2: Apply DIN standards criteria to evaluate digital twin implementations (supports LO3)
-- MLO2.3: Describe the digital twin lifecycle phases (supports LO1, LO5)
+- MLO2.1: Use key digital twin terminology to characterise a system: sync, resolution, maturity, scale, federation (supports LO2)
+- MLO2.2: Apply standards-based criteria (ISO/IEC 30173, DIN SPEC 91607) to evaluate digital twin implementations (supports LO3)
+- MLO2.3: Describe the digital twin lifecycle phases and who keeps the twin alive at each handover (supports LO1, LO8)
 
 **Key Topics:**
 - Digital shadow, asynchronous, temporal resolution terminology
-- DIN standards qualification criteria
-- Types of digital twins (federated, interconnected)
+- Kritzinger integration levels in depth; maturity models
+- Standards-based qualification criteria (ISO/IEC 30173, DIN SPEC 91607)
+- Types of digital twins (scale, instance and aggregate, federated, interconnected or integrated)
 - Digital twin lifecycle: creation, operation, evolution, retirement
+- The asset's lifecycle and the twin across it: design twin, construction twin, operations twin
 
 **Assessment:** Ungraded quiz (5 questions) + Graded module quiz (5 questions)
 
@@ -104,20 +113,21 @@ Upon successful completion of this MOOC, participants will be able to:
 - MLO3.1: Identify core enabling technologies for digital twins (supports LO5)
 - MLO3.2: Explain data management and IoT integration requirements (supports LO5, LO6)
 - MLO3.3: Compare digital twin platform capabilities (supports LO5)
+- 🤖 MLO3.4: Explain where AI and machine learning fit in a digital twin architecture and what data they depend on (supports LO9)
 
 **Key Topics:**
-- Core technology components and architecture
-- Data requirements, types, and quality
-- IoT architecture and data flow patterns
-- Platform spotlight: Azure Digital Twins, GIS, Unreal Engine, FME
-- Cloud computing and integration strategies
+- The five-layer stack: sense, connect, store, model and analyse, see and act
+- Live, static and event data; sensor to twin pipeline; calibration and drift
+- Reality capture on site: weekly scan-vs-BIM during construction
+- 🤖 AI in the stack: anomaly detection, forecasting, surrogate models, computer vision for reality capture; what AI needs from the data
+- Platforms by job: twin graph (Azure Digital Twins), GIS, real-time 3D (Unreal Engine), data translation (FME)
+- Edge and cloud; APIs and interoperability; format vs meaning
 
 **Assessment:** Ungraded quiz (5 questions) + Graded module quiz (5 questions)
 
 ---
 
 ### Module 4: Spatial Data & Multi-Scale Digital Twins
-*Content Partner: GATE Institute, Bulgaria*
 
 **By the end of this module, participants will be able to:**
 - MLO4.1: Explain geospatial data fundamentals and common formats (supports LO5, LO6)
@@ -125,15 +135,16 @@ Upon successful completion of this MOOC, participants will be able to:
 - MLO4.3: Apply international standards for spatial digital twins (supports LO3)
 
 **Key Topics:**
-- Coordinate systems, vector vs. raster data, common formats
-- Scales: component → building → campus → urban (choosing the right scale)
-- ISO/OGC standards overview and CityGML basics
-- BIM-GIS convergence and integration challenges
+- Storyline: the city's energy planner asks the campus for heat demand on the city's map (2035 district heating plan)
+- Coordinate reference systems, georeferencing, vector vs. raster data, common formats
+- What changes in the data across scales (component → building → campus → city), and how to choose the scale
+- ISO 19100 and OGC standards (WMS, OGC API – Features, 3D Tiles), CityGML 3.0 and LoD, DIN SPEC 91357
+- BIM-GIS integration: coordinate alignment and simplifying for the audience
+- A design BIM on the city map: planning with a building before it's built; IFC 4.3 for infrastructure
 
 **Supplementary Content (Optional):**
-- EU Data Spaces (Green Deal, Built Environment, Mobility)
-- GAIA-X and data sovereignty principles
-- INSPIRE Directive details
+- INSPIRE Directive and open spatial data
+- EU Data Spaces and GAIA-X (taught in Module 6)
 
 **Assessment:** Ungraded quiz (5 questions) + Graded module quiz (5 questions)
 
@@ -143,51 +154,58 @@ Upon successful completion of this MOOC, participants will be able to:
 *Content Partner: Steve Brown*
 
 **By the end of this module, participants will be able to:**
-- MLO5.1: Explain what makes ontology-driven digital twins different (supports LO2, LO7)
+- MLO5.1: Explain what makes ontology-driven digital twins different (supports LO7)
 - MLO5.2: Design an ontology shaped around processes and existing data (supports LO7)
 - MLO5.3: Apply data integration principles to digital twin workflows (supports LO5, LO6)
+- 🤖 MLO5.4: Assess how AI tools can help draft, map and query an ontology, and how their output must be validated (supports LO7, LO9)
 
 **Key Topics:**
-- Part 1: Ontology-driven digital twins, avoiding hardcoded data, creating ontologies
-- Part 2: Shaping ontologies around processes and existing data, semantic standards (ISO 21597, W3C, bSDD)
-- Part 3: Data integration principles, creativity in design, success factors
+- Twin the process, not the asset (the thread through the module)
+- Ontology-driven digital twins: shared vocabulary instead of point-to-point adapters; classes, properties and rules
+- Designing an ontology in five steps from a process and its competency questions; ERDs; reusing BOT, Brick, SOSA and RealEstateCore; semantic standards (W3C RDF/OWL, bSDD, ISO 21597)
+- Data integration: mappings and ETL, personal data, quality where data is joined, batch and streaming
+- 🤖 AI, knowledge graphs and ontologies: grounding AI answers, plain-language queries, validating AI-drafted ontologies
 
 **Assessment:** 
 - Ungraded quiz (5 questions) + Graded module quiz (5 questions)
-- **Capstone Project 1 released** (due Week 6)
+- **Capstone Project 1 released** (due end of week 6)
 
 ---
 
-### Module 6: Expert Perspectives
+### Module 6: Expert Perspectives & Implementation
 
 **By the end of this module, participants will be able to:**
 - MLO6.1: Evaluate real-world digital twin implementations critically (supports LO4, LO8)
 - MLO6.2: Synthesize expert insights into implementation considerations (supports LO5, LO8)
+- MLO6.3: Develop a phased digital twin implementation roadmap (supports LO8)
 
 **Key Topics:**
 - Industry expert perspectives (Steve Brown): what works, challenges, funding
 - Social perspectives (Navid Christensen): human factors, organizational change
-- Research/policy perspectives (Dessislava Petrova-Antonova): federated data spaces, EU policy, standardisation
+- Sharing with the city: data spaces, federated twins, usage rules
+- From insights to a roadmap: phased implementation, roles and team structure
 
 **Assessment:** 
 - Reflection questions (submitted)
 - Discussion forum participation
 - **Capstone Project 1 due**
+- **Capstone Project 2 released** (due end of week 7)
 
 ---
 
 ### Module 7: Future Trends & Course Wrap-Up
 
 **By the end of this module, participants will be able to:**
-- MLO7.1: Identify emerging technologies shaping digital twin evolution (supports LO5)
-- MLO7.2: Develop a digital twin implementation roadmap (supports LO8)
+- MLO7.1: Explain how open technologies, falling costs and EU policy affect how a digital twin should be future-proofed (supports LO3, LO5)
+- 🤖 MLO7.2: Evaluate the benefits and risks of using LLMs in a digital twin, including how far AI should decide, cloud versus local models, accountability and cost (supports LO9)
 
 **Key Topics:**
-- Emerging technologies: edge computing, 5G
-- AI, ML, and advanced analytics integration
-- Implementation roadmaps and phased approaches
-- Future of AEC and digital twins
-- Sustainability and climate applications
+- Storyline: "Can we put ChatGPT on the campus twin?"
+- 🤖 LLMs in 2026: what they can do for a twin, and why they need clean data and an ontology
+- 🤖 AI as the decision layer: levels of autonomy, accountability, security, ethics, EU AI Act
+- Cloud versus local LLMs, falling hardware and software costs, open hardware and software, vendor lock-in
+- EU policy: EPBD, renovation passport and digital building logbook, data spaces, open data, Data Act
+- Future-proofing as the course recap
 
 **Assessment:** 
 - Ungraded quiz (5 questions) + Graded module quiz (5 questions)
@@ -219,14 +237,16 @@ Following constructive alignment principles, each assessment directly measures s
 | Assessment | Learning Outcomes | Bloom's Level |
 |------------|------------------|---------------|
 | **Quiz 1** (Module 1) | LO1, LO2, LO4 | Remember, Understand |
-| **Quiz 2** (Module 2) | LO2, LO3 | Understand, Apply |
-| **Quiz 3** (Module 3) | LO5 | Understand, Apply |
+| **Quiz 2** (Module 2) | LO1, LO2, LO3, LO6 | Understand, Apply |
+| **Quiz 3** (Module 3) | LO5, LO6, LO9 | Understand, Apply |
 | **Quiz 4** (Module 4) | LO3, LO5, LO6 | Understand, Apply |
-| **Quiz 5** (Module 5) | LO2, LO5, LO6, LO7 | Apply, Analyze |
-| **Quiz 7** (Module 7) | LO5, LO8 | Understand, Apply |
-| **Capstone Project 1** (Ontology Design) | LO2, LO7 | Apply, Create |
-| **Capstone Project 2** (Project Specification) | LO4, LO5, LO8 | Analyze, Evaluate, Create |
-| **Module 6 Reflection** | LO4, LO8 | Analyze, Evaluate |
+| **Quiz 5** (Module 5) | LO6, LO7, LO9 | Apply, Analyze |
+| **Quiz 7** (Module 7) | LO3, LO5, LO9 | Understand, Evaluate |
+| **Capstone Project 1** (Ontology Design) | LO7 | Apply, Create |
+| **Capstone Project 2** (Project Specification) | LO4, LO5, LO6, LO8, LO9 | Analyze, Evaluate, Create |
+| **Module 6 Reflection** | LO3, LO4, LO8 | Analyze, Evaluate |
+
+Capstone 1 is released in week 5 (due end of week 6) and Capstone 2 in week 6 (due end of week 7). Both are graded by Sanjay Somanath and Vasilis Nasarentin using the rubrics in the syllabus.
 
 ### Note on Academic Integrity
 
@@ -234,7 +254,7 @@ As Large Language Models (LLMs) become more prevalent, this course employs sever
 
 **Implementation Strategies:**
 1. **Contextualization**: Quiz questions and projects require application to specific AEC contexts and personal/professional scenarios
-2. **Domain Expertise**: Assessments emphasize AEC-specific knowledge (BIM integration, facility management, construction workflows) that requires domain understanding beyond generic AI responses
+2. **Domain Expertise**: Assessments emphasize AEC-specific knowledge (BIM integration, facility management, the design-to-operation handover, scenarios from design, construction and infrastructure) that requires domain understanding beyond generic AI responses
 3. **Reflection and Justification**: Capstone projects require detailed justifications for design decisions and technology choices
 4. **Peer Discussion**: Discussion forums encourage critical engagement with peers, making copy-paste responses evident
 5. **ERD and Technical Diagrams**: Projects require creation of Entity-Relationship Diagrams and technical specifications that demonstrate applied understanding
@@ -268,7 +288,7 @@ In addition to technical knowledge, this course develops:
 
 These learning outcomes align with competencies required for:
 - **Facility Managers**: Operational optimization and predictive maintenance
-- **Architects**: Digital representation of designs and lifecycle management
+- **Architects**: Using measured data from existing buildings in design, and planning a twin from the design brief
 - **BIM Specialists**: Advanced Building Information Modeling and data integration
 - **AEC Students**: Foundational knowledge for emerging careers
 - **AEC Researchers**: Understanding of current state and research opportunities
@@ -293,4 +313,4 @@ Learning outcomes are regularly reviewed and updated based on:
 
 ---
 
-*Last updated: February 2026*
+*Last updated: October 2026*

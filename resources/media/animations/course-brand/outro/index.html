@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Course outro</title>
+<link rel="stylesheet" href="../../_shared/stage.css">
+<style>
+  .eyebrow { font-size: 36px; font-weight: 700; fill: #4E479D; letter-spacing: 2px; }
+  .next { font-size: 96px; font-weight: 700; letter-spacing: -1.5px; }
+  .bignum { font-size: 400px; font-weight: 800; fill: #DDDBEA; text-anchor: end; letter-spacing: -10px; }
+  .thanks { font-size: 108px; font-weight: 700; fill: #FFFFFF; letter-spacing: -1.5px; }
+  .thanksSub { font-size: 44px; fill: #FFFFFF; opacity: 0.85; }
+</style>
+</head>
+<body>
+<svg id="stage" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1920" height="1080" fill="#FFFFFF"/>
+  <g id="nextUp">
+    <g><g id="bignum"><text x="1840" y="760" class="bignum"></text></g></g>
+    <g><g id="eyebrow"><text x="80" y="400" class="eyebrow">NEXT UP</text></g></g>
+    <g><g id="next"><text x="80" y="510" class="next"></text></g></g>
+  </g>
+  <g id="bands"></g>
+  <g id="thanksG">
+    <g><g id="thanks"><text x="80" y="470" class="thanks"></text></g></g>
+    <g><g id="thanksSub"><text x="80" class="thanksSub">Chalmers ACE × Digital Twin Cities Centre</text></g></g>
+  </g>
+  <g id="logos"></g>
+</svg>
+<div id="hud"></div>
+<script src="../../_shared/timeline.js"></script>
+<script src="../brand.js"></script>
+<script src="scene.js"></script>
+</body>
+</html>

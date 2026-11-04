@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Course intro</title>
+<link rel="stylesheet" href="../../_shared/stage.css">
+<style>
+  .num { font-size: 240px; font-weight: 800; fill: #4E479D; letter-spacing: -6px; }
+  .title { font-size: 96px; font-weight: 700; letter-spacing: -1.5px; }
+  .course { font-size: 40px; fill: #5D5C72; }
+  .presenter { font-size: 32px; font-weight: 700; }
+</style>
+</head>
+<body>
+<svg id="stage" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1920" height="1080" fill="#FFFFFF"/>
+  <g id="hero"></g>
+  <g id="text">
+    <g><g id="num"><text x="72" y="330" class="num"></text></g></g>
+    <g><g id="title"><text x="80" y="470" class="title"></text></g></g>
+    <g><g id="course"><text x="80" class="course"></text></g></g>
+    <g><g id="presenter"><text x="80" y="900" class="presenter"></text></g></g>
+  </g>
+  <g id="logosTop"></g>
+  <g id="bands"></g>
+  <g id="logosPanel"></g>
+</svg>
+<div id="hud"></div>
+<script src="../../_shared/timeline.js"></script>
+<script src="../brand.js"></script>
+<script src="../hero.js"></script>
+<script src="scene.js"></script>
+</body>
+</html>

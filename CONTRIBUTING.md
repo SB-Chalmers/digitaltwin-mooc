@@ -1,159 +1,33 @@
-# Contributing to Digital Twin MOOC
+# Contributing to the Digital Twin MOOC
 
-Thank you for your interest in contributing to the Digital Twin MOOC! This document provides guidelines for collaborating on course content development.
+Thanks for helping improve the course. Corrections, better examples, broken links and accessibility fixes are all welcome. Please open an issue first for anything larger than a small fix, so we can agree on it before you put in the work.
 
-## 🎯 Contribution Goals
+## How to contribute
 
-We welcome contributions that:
-- Improve course content quality and clarity
-- Add relevant examples and case studies
-- Update technical information and best practices
-- Enhance learning materials and activities
-- Fix errors or inconsistencies
-- Improve documentation and accessibility
+1. Fork the repository and create a branch for your change.
+2. Make the change, keeping to the conventions below.
+3. Open a pull request that says what you changed and why.
 
-## 📋 Getting Started
+## Where things live
 
-### 1. Set Up Your Environment
+- `SYLLABUS.md`, `LEARNING_OUTCOMES.md`: the course plan, outcomes and assessment.
+- `GLOSSARY.md`: the course's key terms. Use these words, and add new terms here.
+- `modules/module-0N/`: one folder per module.
+  - `README.md`: overview, videos, activities and how the module connects to the others.
+  - `script.md`: the video script, with `[SLIDE]` and `[CAM]` cues.
+  - `resources/`: readings and quizzes.
+  - `slides/`: the Python script that builds the deck (`module-0N.pptx`). Built `.pptx` files are git-ignored; the decks are shared through PowerPoint.
+- `modules/capstones/`: the capstone videos and starter kits.
+- `resources/templates/pptx/`: the slide template, `STYLE_GUIDE.md` and the shared build scripts.
+- `resources/media/animations/`: the animated scenes embedded in the decks.
 
-```bash
-# Fork and clone the repository
-git clone https://github.com/SB-Chalmers/digitaltwin-mooc.git
-cd digitaltwin-mooc
+## Conventions
 
-# Create a new branch for your contribution
-git checkout -b feature/your-contribution-name
-```
+- **The case.** Every module follows the same campus and cast: Alex (facility manager), Sam (digital twin developer) and Robin (city energy planner), all they/them. Keep names, rooms, dates and figures consistent with the existing scripts.
+- **Scripts.** Short sentences, first person, plain language. Explain a technical term the first time it appears. No hype.
+- **Slides.** Don't edit a `.pptx` by hand: change the module's build script and rebuild, so the deck stays in step with the script. See `resources/templates/pptx/STYLE_GUIDE.md`.
+- **Sources.** Readings and claims must cite real, traceable sources.
 
-### 2. Understand the Structure
+## Licence
 
-- **SYLLABUS.md**: Course overview and schedule
-- **LEARNING_OUTCOMES.md**: Learning objectives
-- **modules/**: Individual module content
-- **resources/**: Supporting materials
-
-### 3. Review Existing Content
-
-Before contributing, familiarize yourself with:
-- The overall course objectives
-- The module you're working on
-- Existing style and formatting conventions
-
-## ✍️ Content Guidelines
-
-### Writing Style
-
-- **Clear and Concise**: Use simple, direct language
-- **Accessible**: Explain technical terms when first introduced
-- **Engaging**: Use examples and real-world applications
-- **Inclusive**: Use inclusive language and diverse examples
-- **Professional**: Maintain academic standards while being approachable
-
-### Markdown Formatting
-
-All content is written in Markdown. Follow these conventions:
-
-#### Headings
-```markdown
-# Module Title (H1 - use once per file)
-## Main Section (H2)
-### Subsection (H3)
-#### Minor Section (H4)
-```
-
-#### Lists
-```markdown
-- Unordered list item
-- Another item
-  - Nested item
-
-1. Ordered list item
-2. Second item
-```
-
-#### Code Blocks
-```markdown
-\`\`\`python
-# Python code example
-def hello_world():
-    print("Hello, Digital Twin!")
-\`\`\`
-```
-
-#### Links and References
-```markdown
-[Link text](URL)
-![Image alt text](path/to/image.png)
-```
-
-#### Emphasis
-```markdown
-**Bold text**
-*Italic text*
-`inline code`
-```
-
-### Module Structure
-
-Each module should follow this structure:
-
-```
-modules/module-XX/
-├── README.md           # Module overview and objectives
-├── script.md          # Video narration script
-├── slides/            # Presentation materials
-│   └── slides.pptx
-├── activities/        # Hands-on exercises
-│   └── activity.md
-└── resources/         # Additional materials
-    └── references.md
-```
-
-### Script Writing Guidelines
-
-When writing video scripts (`script.md`):
-
-1. **Introduction (30-60 seconds)**
-   - Welcome viewers
-   - State the topic and objectives
-   - Preview what will be covered
-
-2. **Main Content (25-28 minutes)**
-   - Break into logical segments
-   - Use clear transitions
-   - Include examples and visuals
-   - Maintain conversational tone
-
-3. **Conclusion (30-60 seconds)**
-   - Summarize key points
-   - Preview next module
-   - Call to action (quiz, assignment, etc.)
-
-**Script Format:**
-```markdown
-# Module X: [Title]
-
-## Script for Video Recording
-
-**Duration:** 10-12 minutes
-
-### Introduction [0:00-0:45]
-
-Hello and welcome to Module X of the Digital Twin MOOC...
-
-[Visual: Title slide]
-
-### Section 1: [Topic] [0:45-3:00]
-
-In this section, we'll explore...
-
-[Visual: Diagram showing...]
-
-### Conclusion [10:00-10:45]
-
-To summarize, we've covered...
-```
-
----
-
-*Last updated: December 2025*
+By contributing, you agree that your content is licensed under CC BY 4.0 and your code under MIT, as described in [`LICENSE.md`](LICENSE.md).

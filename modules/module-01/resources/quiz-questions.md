@@ -1,298 +1,207 @@
-# Module 1: Quiz Questions
+# Module 1: Quizzes
 
-## Quiz Overview
+Two quizzes, both written against the Module 1 learning outcomes and the v5.1 script. The graded quiz uses AEC scenarios rather than recall (see the assessment table in `SYLLABUS.md`).
 
-- **Number of Questions**: 10
-- **Question Types**: Multiple choice
-- **Passing Score**: 70% (7/10 correct)
-- **Attempts**: Unlimited
-- **Time Limit**: None (untimed)
-- **Resources**: Closed book (rely on module content)
+| | Practice quiz | Graded quiz 1 |
+|---|---|---|
+| Questions | 5 multiple choice | 5 multiple choice, drawn from a pool of 11 |
+| Counts towards the grade | No | Yes (part of the 40% for module quizzes) |
+| Attempts | Unlimited | Up to 3 |
+| Feedback | Explanation after each answer | Score after each attempt; explanations after the last attempt |
 
----
+**How the graded pool works.** Each graded slot (G1 to G5) has two versions, a and b (G1 has a third, c, set on a construction site), that test the same outcome at the same level with a different scenario. Each attempt draws one version per slot, so a learner sees five questions and the attempts differ. Shuffle the answer options, except where a question says *Keep the options in this order*.
 
-## Question Bank
-
-### Question 1: Definition
-
-**What is the most accurate definition of a digital twin?**
-
-A) A 3D computer model of a physical object  
-B) A digital representation of a target entity with bidirectional data connections at an appropriate rate of synchronization  
-C) A simulation that predicts future behavior  
-D) A database that stores information about a product  
-
-**Correct Answer**: B
-
-**Explanation**: A digital twin is characterised by the bidirectional data connection between the physical and digital entities, enabling convergence at an appropriate rate of synchronization (ISO/IEC 30173). The synchronization rate does not have to be real-time – it depends entirely on the use case. While it may include 3D models and simulations, those alone don't make it a digital twin.
+**Learning outcomes**
+- MLO1.1: Explain why digital twins are relevant in AEC, and when they are not (supports LO1, LO4)
+- MLO1.2: Define what constitutes a digital twin and its core components (supports LO1, LO2)
+- MLO1.3: Classify a given AEC system as a digital model, shadow or twin by its data flows (supports LO2)
 
 ---
 
-### Question 2: Components
+## Practice quiz (ungraded)
 
-**Which of the following are the three essential components of a digital twin? (Select all that apply)**
+### P1. The three parts (MLO1.2 · Remember)
 
-A) Physical entity  
-B) Marketing materials  
-C) Virtual entity  
-D) Data connection  
-E) User manual  
+**Which three parts does every digital twin have?**
 
-**Correct Answers**: A, C, D
+A) A 3D model, a sensor network and a live dashboard
+B) Sensors, a cloud platform and a machine learning model
+C) A physical entity, a virtual replica and an information mechanism
+D) A BIM model, a maintenance schedule and a cost plan for the building's life
 
-**Explanation**: The three essential components are: (1) the physical entity (real-world object), (2) the virtual entity (digital representation), and (3) the data connection (bidirectional information flow between them).
+**Answer: C.** The physical entity is the real thing (for Alex, the chemistry building), the virtual replica is the digital side, and the information mechanism connects the two in both directions. 3D models, sensors and platforms can be part of a twin, but none of them is a part on its own.
 
----
+### P2. Alex's dashboard (MLO1.3 · Apply)
 
-### Question 3: Historical Context
+**Temperature and airflow from the chemistry building show up on Alex's building management dashboard automatically. When a lab overheats, someone has to see it and turn the ventilation up. What is the dashboard?**
 
-**Where did the concept of digital twins originate?**
+*Keep the options in this order.*
 
-A) Manufacturing industry in the 1990s  
-B) NASA's space program  
-C) Automotive industry in the 2000s  
-D) Silicon Valley tech startups  
+A) A digital model
+B) A digital shadow
+C) A digital twin
+D) None of these
 
-**Correct Answer**: B
+**Answer: B.** Data flows in automatically (physical to digital), but action only goes back through a person. That one-way automatic flow is a digital shadow.
 
-**Explanation**: The roots of digital twin technology trace back to NASA's space program, where they needed ways to simulate and monitor spacecraft remotely. The formal term "digital twin" came later, but the concept originated with NASA's mission control and virtual replicas.
+### P3. "An appropriate rate of synchronization" (MLO1.2 · Understand)
 
----
+**The ISO/IEC 30173 definition talks about "an appropriate rate of synchronization" rather than "real time". What does that mean in practice?**
 
-### Question 4: Data Flow
+A) Data must be updated at least once a second, which is what real time means
+B) The twin only needs updating when the building is renovated
+C) Synchronization is optional, as long as the model is accurate
+D) How often data must flow depends on what the twin is used for
 
-**What distinguishes a digital twin from a digital shadow?**
+**Answer: D.** For Alex's ventilation, minutes matter. For checking the condition of a façade, once a month might be fine. The rate follows the use.
 
-A) Digital twins are more expensive  
-B) Digital twins use AI while digital shadows don't  
-C) Digital twins have bidirectional data flow; digital shadows only flow from physical to digital  
-D) Digital shadows are newer technology  
+### P4. When a twin isn't worth it (MLO1.1 · Understand)
 
-**Correct Answer**: C
+**Which of these is least likely to need a digital twin?**
 
-**Explanation**: The key distinction is data flow direction. A digital shadow has one-way flow from physical to digital (monitoring), while a digital twin has bidirectional flow, allowing the digital representation to influence the physical object through optimization and control.
+A) A storage shed with no mechanical systems
+B) A hospital's ventilation system
+C) A university lab building with fume cupboards and high energy use
+D) A road tunnel with ventilation and fire safety systems
 
----
+**Answer: A.** With nothing to monitor or control, a BIM model (or a drawing) is plenty. The cost of sensors, data infrastructure and keeping a twin up to date would never pay off.
 
-### Question 5: Characteristics
+### P5. The handed-over BIM model (MLO1.3 · Apply)
 
-**Which of the following is NOT a key characteristic of a digital twin?**
+**Alex has an accurate BIM model of a new building. When a lab is refitted, someone has to update the model by hand. What is it?**
 
-A) Systematic data synchronization at an appropriate rate  
-B) Lifecycle perspective  
-C) Offline-only operation  
-D) Integration of multiple data sources  
+A) A digital model
+B) A digital shadow
+C) A digital twin
+D) A digital twin, because it's accurate
 
-**Correct Answer**: C
-
-**Explanation**: Digital twins are characterised by connectivity and systematic data synchronization. Offline-only operation contradicts the fundamental concept of a digital twin, which requires a data connection between physical and digital entities. The synchronization rate can vary from real-time to periodic, depending on the use case.
-
----
-
-### Question 6: Classification
-
-**A fitness tracker sends data to a smartphone app, but the app cannot control the tracker. This is an example of:**
-
-A) A digital twin  
-B) A digital shadow  
-C) A digital model  
-D) None of the above  
-
-**Correct Answer**: B
-
-**Explanation**: This is a digital shadow because there is automated data flow from the physical device to the digital app, but no automated feedback or control from the app back to the device. It's one-way data flow.
+**Answer: A.** Nothing flows automatically in either direction, so it's a digital model. That doesn't make it less useful, it's just not a twin.
 
 ---
 
-### Question 7: Applications
+## Graded quiz 1 (pool of 11, five drawn per attempt)
 
-**Which of the following is a primary benefit of digital twins for building operations?**
+### G1a. Bridge monitoring (MLO1.3 · Apply)
 
-A) Eliminating the need for physical inspections entirely  
-B) Predicting equipment failures and optimizing energy use before problems occur  
-C) Replacing facility managers with AI  
-D) Making building construction faster  
+**Strain gauges on a road bridge send readings every ten minutes to a dashboard. When the readings look unusual, the engineers decide whether to send out an inspection team. What is this system?**
 
-**Correct Answer**: B
+A) A digital twin, because the engineers act on what the readings show
+B) A digital model, because nothing is sent back to the bridge
+C) It can't be classified without a 3D model of the bridge
+D) A digital shadow: data flows in automatically, people decide and act
 
-**Explanation**: A key benefit of digital twins in building operations is predictive maintenance - detecting HVAC or equipment issues before they cause failures - and running what-if analyses to optimize energy consumption. Digital twins complement, not replace, human expertise and physical systems.
+**Answer: D.** Data flows automatically from the bridge to the digital side, but nothing flows back automatically: people decide and act. It isn't a model (B), because the inflow is automatic, and the classification depends on data flow, not geometry (C).
 
----
+### G1b. The stormwater tunnel (MLO1.3 · Apply)
 
-### Question 8: Technology Enablers
+**Water levels in a stormwater tunnel are sent every five minutes to the city's control room. When levels rise, an operator decides whether to open the overflow gates. What is this system?**
 
-**Which technological advancement has been MOST crucial in making digital twins practical and widespread?**
+A) A digital shadow: data flows in automatically, people decide and act
+B) A digital twin, because the operator can open the gates remotely from the control room
+C) A digital model, because a person makes the decision
+D) It can't be classified until we know the update rate
 
-A) Faster processors  
-B) Affordable IoT sensors and connectivity  
-C) Better graphic design software  
-D) Social media platforms  
+**Answer: A.** The levels flow in automatically; the gates only move when a person decides. Being able to act remotely (B) doesn't close the loop if a person still makes every decision, and the update rate (D) doesn't change the direction of the flows.
 
-**Correct Answer**: B
+### G1c. The site progress dashboard (MLO1.3 · Apply)
 
-**Explanation**: While multiple technologies contribute to digital twins, the explosion of affordable IoT sensors and connectivity has been the most crucial enabler, making it feasible to collect real-time data from physical objects at scale.
+**On a construction site, a scanning robot walks the floors every week and uploads its scan automatically. A platform compares each scan with the design BIM and flags anything out of place, such as a duct hung 120 mm too low. The site manager decides whether it gets fixed before the ceiling is closed. What is this system?**
 
----
+A) A digital twin, because the scan is compared with the design automatically
+B) A digital shadow: scans flow in automatically, people decide on fixes
+C) A digital model, because the BIM is the design and not the building
+D) It can't be classified, because the building isn't finished yet
 
-### Question 9: Use Case
+**Answer: B.** The site's state flows in automatically every week, but nothing flows back: the site manager decides and people do the work. The automatic comparison (A) happens on the digital side, so it isn't a flow back. The scan is real data from the site, so it isn't just a model (C). And a building under construction can be twinned like any other physical asset (D). This is a *construction twin* in the making (Module 2).
 
-**A company creates a detailed CAD model of a bridge before construction, but the model doesn't receive any data after the bridge is built. This is:**
+### G2a. The office building (MLO1.3 · Apply)
 
-A) A digital twin  
-B) A digital shadow  
-C) A digital model  
-D) Not a valid digital representation  
+**In an office building, occupancy sensors feed a platform that predicts how many people will be in each zone. Within limits set by the facility team, the platform sends new ventilation setpoints straight to the building automation system. What is this system?**
 
-**Correct Answer**: C
+A) A digital shadow, because people set the limits
+B) A digital model, because it uses predictions rather than measurements
+C) A digital twin: data flows both ways automatically, within set limits
+D) A digital shadow, because occupancy is estimated, not measured
 
-**Explanation**: This is a digital model - a static representation without automated data exchange with the physical object. It's a valid and useful representation for design purposes, but without data connection, it's not a digital shadow or digital twin.
+**Answer: C.** Data flows automatically both ways: from the sensors into the platform, and from the platform back to the building as setpoints. People setting the safeguards (A) doesn't change that, and predictions built on live measurements (B, D) are still part of the loop.
 
----
+### G2b. The green roof (MLO1.3 · Apply)
 
-### Question 10: Concept Understanding
+**Soil moisture sensors on a campus green roof send readings every 15 minutes. When the readings and the weather forecast show the roof drying out, the system opens the irrigation valves itself. The grounds team gets a weekly report. What is this system?**
 
-**Why is bidirectional data flow important in a digital twin?**
+A) A digital model, because the grounds team only reads a weekly report
+B) A digital twin: readings flow in and valve commands flow back
+C) A digital shadow, because people still read the reports
+D) Not a digital twin, because a green roof isn't a building
 
-A) It makes the system more expensive, justifying higher budgets  
-B) It allows the digital twin to influence and optimize the physical system  
-C) It's required by international standards  
-D) It prevents unauthorized access  
+**Answer: B.** The loop closes without a person: sensors in, valve commands out. The weekly report (A, C) is extra, not the loop, and a twin can be of any physical asset (D).
 
-**Correct Answer**: B
+### G3a. Testing a claim (MLO1.2 · Apply)
 
-**Explanation**: Bidirectional data flow is crucial because it enables the digital twin to not just monitor but actively influence the physical system through optimization, control adjustments, and predictive insights. This creates a true partnership between physical and digital.
+**A contractor shows you a very detailed 3D model of a new hospital and calls it a digital twin. Which question best tests that claim?**
 
----
+A) How detailed is the geometry, and to what level of detail was it modelled?
+B) Does data flow automatically between hospital and model, and which way?
+C) Which software was it made in, and is the format open?
+D) How many people can view it at the same time?
 
-## Additional Practice Questions
+**Answer: B.** "Where's the data flow?" is what separates a model, a shadow and a twin. Detail, software and access say nothing about the connection.
 
-### Question 11: Real-World Example
+### G3b. The vendor demo (MLO1.2 · Apply)
 
-**An aircraft engine sends real-time data to ground systems, which analyze performance and send back optimization parameters. This is best described as:**
+**A vendor demo shows a campus "digital twin" with live temperatures on a 3D model. Which follow-up question best tells you whether it's a shadow or a twin?**
 
-A) A digital model  
-B) A digital shadow  
-C) A digital twin  
-D) A simulation  
+A) Are the temperatures shown in real time?
+B) How many sensors are connected?
+C) Can anything it works out go back to the buildings automatically?
+D) Was the 3D model built from the as-built BIM, or from a new laser scan?
 
-**Correct Answer**: C
+**Answer: C.** Live temperatures already show the inflow. What separates a shadow from a twin is the flow back to the building. More sensors (B) or faster updates (A) only make a better shadow.
 
----
+### G4a. Where a twin pays off (MLO1.1 · Evaluate)
 
-### Question 12: Terminology
+**Your organisation can fund one digital twin. Which project makes the strongest case?**
 
-**The term "digital twin" was first introduced in which context?**
+A) A new office block whose BMS already alarms when a zone overheats, and nobody is asking for more
+B) A well-documented 1990s school with stable energy use and a yearly maintenance contract
+C) A lab building where the facility team will use live data to cut ventilation energy safely
+D) A landmark city hall whose detailed 3D model would impress visitors
 
-A) Video game development  
-B) Product Lifecycle Management  
-C) Social media analytics  
-D) Weather forecasting  
+**Answer: C.** It has systems worth monitoring and controlling, a clear benefit and someone who will use it. In A, a simpler solution (the BMS alarm) already does the job. In B, there's no decision a twin would improve. In D, the value is in the geometry, and a twin isn't needed for that.
 
-**Correct Answer**: B
+### G4b. When simpler is enough (MLO1.1 · Evaluate)
 
----
+**Alex is asked to consider a twin for each of these. Which one is the best case for not building a twin?**
 
-### Question 13: Lifecycle
+A) The chemistry building's ventilation, which uses about three times the campus median energy
+B) The campus heating plant, whose schedule affects all twenty buildings
+C) The lecture halls, which overheat whenever they're fully booked
+D) The library lighting, which runs on timers and motion sensors and gets no complaints
 
-**At which stage(s) can a digital twin exist?**
+**Answer: D.** The library lighting already works with simple controls and there's no problem to solve, so a twin would cost more than it could return. The other three have a real problem, high costs or decisions that a twin could improve.
 
-A) Only during the design phase  
-B) Only during operation  
-C) Throughout the entire lifecycle from design to disposal  
-D) Only after the physical object is built  
+### G5a. From shadow to twin (MLO1.2, MLO1.3 · Understand)
 
-**Correct Answer**: C
+**Alex's building management dashboard is a digital shadow. What does it mainly take to turn it into a digital twin?**
 
----
+A) A safe link into the controls, plus analytics to decide what to send
+B) More detailed 3D geometry of the building, down to every duct and damper
+C) Sensors in more rooms, read more often, with a faster network
+D) A new, up-to-date BIM model
 
-### Question 14: Data Integration
+**Answer: A.** Going from a model to a shadow means sensors and data pipelines. Going from a shadow to a twin means closing the loop: analytics, simulation and a safe link into the control systems. That's the bigger step.
 
-**Why do digital twins typically integrate multiple data sources?**
+### G5b. The air-quality dashboard (MLO1.2, MLO1.3 · Understand)
 
-A) To increase storage costs  
-B) To provide a holistic view enabling sophisticated analysis  
-C) To comply with data retention laws  
-D) To slow down processing speed  
+**A city's air-quality dashboard shows live readings from 40 street sensors, so it's a digital shadow. The city wants a twin. Which addition would make it one?**
 
-**Correct Answer**: B
+A) Sensors on every street corner, reporting every minute instead of every hour
+B) A detailed 3D model of the whole city
+C) Publishing the readings as open data so anyone can build an app on them
+D) Traffic signals that retime themselves when pollution is forecast to peak
 
----
-
-### Question 15: Technology Enablers
-
-**Which combination of technologies enabled the current digital twin moment in AEC?**
-
-A) Blockchain, augmented reality, and 5G  
-B) Affordable IoT sensors, cloud computing, AI/ML, and open standards  
-C) Virtual reality, social media, and mobile apps  
-D) 3D printing, drones, and robotics  
-
-**Correct Answer**: B
-
-**Explanation**: The convergence of affordable IoT sensors (for data collection), cloud computing (for storage and processing), AI/machine learning (for pattern extraction), and open standards like IFC and CityGML (for interoperability) is what made practical digital twins feasible in AEC. Each thread was necessary - together they created the tipping point.
+**Answer: D.** Only D closes the loop: the digital side acts back on the physical city without waiting for a person. More sensors (A), geometry (B) or open data (C) improve the shadow but don't add a way back.
 
 ---
 
-## Quiz Implementation Notes
-
-### For Course Administrators:
-
-**Question Pool Strategy:**
-- Use 10 questions from the bank above
-- Randomize order for each student
-- Can rotate questions for multiple attempts
-- Consider difficulty progression
-
-**Scoring:**
-- Each question worth 10 points
-- Total: 100 points
-- Passing: 70 points (70%)
-
-**Feedback Settings:**
-- Show correct answers after submission
-- Provide explanations for learning
-- Allow immediate retakes
-
-**Time Recommendations:**
-- No strict time limit
-- Average completion: 15-20 minutes
-- Most students finish in 10-25 minutes
-
-### Question Distribution:
-
-- **Knowledge/Definition**: Q1, Q2, Q5, Q8
-- **Historical/Context**: Q3, Q12
-- **Classification/Types**: Q4, Q6, Q9, Q11
-- **Application/Understanding**: Q7, Q10, Q13, Q14, Q15
-
-### Difficulty Balance:
-
-- **Easy** (60%): Q1, Q2, Q3, Q5, Q6, Q9
-- **Medium** (30%): Q4, Q7, Q8, Q13
-- **Challenging** (10%): Q10, Q14
-
----
-
-## Study Tips for Students
-
-1. **Review the video lecture** - Most quiz content comes from the main lecture
-2. **Complete the readings** - Additional context helps with deeper questions
-3. **Try the activities first** - Hands-on practice reinforces concepts
-4. **Understand, don't memorize** - Focus on concepts, not exact wording
-5. **Use the discussion forum** - Ask questions before taking the quiz
-6. **Don't rush** - Take your time to read each question carefully
-7. **Review explanations** - After completing, review all explanations even for correct answers
-
-## Common Mistakes to Avoid
-
-- Confusing digital twins with regular simulations or 3D models
-- Not recognizing the importance of bidirectional data flow
-- Mixing up digital models, shadows, and twins
-- Focusing too much on specific technologies rather than concepts
-- Overlooking the lifecycle perspective
-
----
-
-*Quiz designed for Module 1: Introduction to Digital Twins*  
-*Difficulty: Introductory*  
-*Last updated: December 2025*
+*Quiz bank version 4 · 1 November 2026 · graded pool of eleven (G1c added for AEC breadth); correct letters A2 B3 C3 D3, never the longest option*

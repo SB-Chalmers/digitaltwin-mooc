@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>M01 · Why now?</title>
+<link rel="stylesheet" href="../_shared/stage.css">
+<style>
+  .lane { font-size: 22px; font-weight: 700; letter-spacing: 1px; fill: #5D5C72; }
+  .yr { font-size: 22px; font-weight: 700; fill: #5D5C72; text-anchor: middle; }
+  .era { font-size: 26px; font-weight: 700; text-anchor: middle; }
+  .cap { font-size: 36px; font-weight: 700; text-anchor: middle; }
+  .panelT { font-size: 28px; font-weight: 700; }
+  .info { font-size: 22px; font-weight: 700; fill: #4E479D; text-anchor: middle; }
+  .tag { font-size: 30px; font-weight: 800; fill: #FFFFFF; text-anchor: middle; }
+  .twin { font-size: 40px; font-weight: 800; fill: #4E479D; text-anchor: middle; }
+  .now { font-size: 40px; font-weight: 800; fill: #FFFFFF; text-anchor: middle; }
+  .nowSub { font-size: 24px; font-weight: 700; fill: #DDDBEA; text-anchor: middle; }
+  .dash { font-size: 24px; font-weight: 700; fill: #237F7C; }
+</style>
+</head>
+<body>
+<svg id="stage" viewBox="0 0 1760 720" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <marker id="hT" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#237F7C"/></marker>
+    <marker id="hP" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#4E479D"/></marker>
+    <clipPath id="spaceClip"><rect x="140" y="280" width="480" height="320" rx="24"/></clipPath>
+  </defs>
+  <g id="lanes"></g>
+  <g id="aero"></g>
+  <g id="aec"></g>
+  <text id="cap" x="730" y="684" class="cap"></text>
+</svg>
+<div id="hud"></div>
+<script src="../_shared/timeline.js"></script>
+<script src="scene.js"></script>
+</body>
+</html>

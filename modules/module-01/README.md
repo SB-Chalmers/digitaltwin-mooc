@@ -1,155 +1,38 @@
 # Module 1: Introduction & Context
 
-## Overview
+**Week 1 · six short videos, about 22 minutes · plus readings, a forum post and two quizzes (3 to 4 hours in total)**
 
-Welcome to the first module of the Digital Twin MOOC! This module introduces the fundamental concepts of digital twins specifically within the **Architecture, Engineering, and Construction (AEC)** context. You'll learn what digital twins are, why they matter in AEC, when they're appropriate solutions, and how they differ from other digital representations. The module establishes a strong foundation by connecting theory to real-world problems in the built environment.
+Module 1 opens with a real problem: Alex, the facility manager of a 20-building university campus, gets a call that the ventilation in the chemistry building is down. From there it builds an intuition for what a digital twin is, how to tell a model, a shadow and a twin apart, and why twins are only now becoming practical in AEC.
 
-## Learning Objectives
+## Learning outcomes
 
-By the end of this module, you will be able to:
-- Articulate the motivation and intended learning outcomes of the course
-- Identify common problems in AEC that digital twins can address (siloed data, repetitive tasks, lack of single source of truth)
-- Define digital twins using the three-component model (physical entity, virtual replica, information mechanism)
-- Distinguish between digital models and digital twins based on data flow characteristics
-- Explain when digital twins are appropriate solutions and when they are not
-- Assess cost vs. value considerations for digital twin implementations
-- Describe the historical evolution of digital twins in the AEC context
-- Reference DIN and ISO standards for digital twin definitions
+By the end of this module you will be able to:
 
-## Content Structure
+- **MLO1.1** Explain why digital twins are relevant in AEC, and when they are not
+- **MLO1.2** Define what constitutes a digital twin and its core components
+- **MLO1.3** Classify a given AEC system as a digital model, shadow or twin by its data flows
 
-### Video Lectures (~29 minutes total)
+## Videos
 
-1. **Course Overview (2 min)**
-   - Welcome and motivation
-   - Intended learning outcomes
-   - Course format and evaluation
+| | Video | Length | What it covers |
+|---|---|---|---|
+| 1.1 | Welcome | 1 min | "How is this building actually doing?" (how the course works is in Module 0) |
+| 1.2 | The problem | 5 min | Meet Alex; three persistent problems; what twins promise; when a twin isn't the answer; who's involved: Alex, Sam and Robin |
+| 1.3 | What is a digital twin? | 5 min | A smart thermostat; the three parts; the ISO/IEC 30173 definition; the loop in Alex's building |
+| 1.4 | Model, shadow or twin? | 4 min | One overheating lab, three ways; where's the data flow?; start with a shadow |
+| 1.5 | Why now? | 4 min | Apollo 13 and Grieves, CAD → BIM → sensors, and the four enablers |
+| 1.6 | Your learning journey | 3 min | Three takeaways and the road ahead |
 
-2. **History & Evolution in AEC (6 min)**
-   - Origins: NASA Apollo program and Dr. Michael Grieves
-   - AEC parallel evolution: CAD → BIM → IoT → convergence
-   - Contemporary examples and industry expert perspectives
+## Activities
 
-3. **The "Why" of Digital Twins in AEC (5 min)**
-   - Common problems in AEC: repetitive tasks, siloed data, single source of truth
-   - Benefits: what-if analysis, predictive maintenance, faster decision making, improved collaboration
-   - When digital twins may not be the right solution
-   - Cost vs. value considerations
+- [Readings](resources/readings.md): about an hour
+- Discussion forum: introduce yourself, and classify one "digital twin" from your own work
+- [Practice quiz and graded quiz 1](resources/quiz-questions.md): 5 questions each; the graded quiz allows up to 3 attempts
 
-4. **What Are Digital Twins? (6 min)**
-   - Fundamental definition and components
-   - Physical entity, virtual replica, information mechanism
-   - Reference standards: DIN, ISO
+## Files
 
-5. **Digital Models vs. Digital Twins (6 min)**
-   - Data flow differences based on Kritzinger et al.
-   - Digital model, digital shadow, digital twin classification
+- `script.md`: the video script with slide and camera cues (v5.4)
+- `slides/`: the PowerPoint deck and the script that builds it (see `slides/README.md`)
+- `resources/`: readings and quizzes
 
-6. **Course Objectives & Roadmap (4 min)**
-   - Module overview and progression
-
-### Reading Materials (20-30 minutes)
-- DIN and ISO standards for digital twins
-- Kritzinger et al. on digital twin classification
-- Contemporary AEC digital twin case studies
-- Industry examples and expert interviews
-
-### Interactive Activities (30-45 minutes)
-- **Discussion Forum**: AEC Problems and Solutions
-  - Identify problems in your AEC context that digital twins might address
-  - Discuss when digital twins are (and aren't) appropriate
-  
-- **Reflection Exercise**: Cost-Benefit Analysis
-  - Consider a potential digital twin project in your context
-  - Evaluate cost vs. value tradeoffs
-
-### Assessment
-- **Ungraded Quiz**: 5 multiple-choice questions for self-assessment (unlimited attempts)
-- **Graded Module Quiz**: 5 multiple-choice questions
-- **Passing Score**: 70%
-- **Attempts**: Up to 3 attempts per graded quiz
-
-## Estimated Time
-
-| Activity | Duration |
-|----------|----------|
-| Video Lectures | 29 minutes |
-| Reading Materials | 20-30 minutes |
-| Interactive Activities | 30-45 minutes |
-| Quizzes | 20 minutes |
-| **Total** | **~2-2.5 hours** |
-
-## Prerequisites
-
-- None - this is the first module
-- Familiarity with AEC industry practices (helpful but not required)
-- Interest in digital transformation in the built environment
-
-## Key Terms
-
-- **Digital Twin**: A virtual representation of a physical asset or system with bidirectional data flow
-- **Physical Entity**: The real-world building, infrastructure, or system being represented
-- **Virtual Replica**: The digital model or simulation of the physical entity
-- **Information Mechanism**: The data connection and flow between physical and virtual entities
-- **Digital Shadow**: One-way data flow from physical to virtual (monitoring only, no feedback)
-- **Digital Model**: A static digital representation without automated data exchange
-- **AEC**: Architecture, Engineering, and Construction sector
-- **BIM**: Building Information Modeling
-- **DIN/ISO Standards**: German and international standards defining digital twin terminology
-- **Kritzinger et al.**: Research framework for classifying digital twins by data flow (manufacturing context)
-
-## Resources
-
-### Required Resources
-All materials are provided within this module through the course platform.
-
-### Additional Resources
-- [Digital Twin Consortium](https://www.digitaltwinconsortium.org/) - Industry standards and definitions
-- Research papers available in the resources/references folder
-- Optional reading: "Digital Twins: A New Paradigm for Design and Engineering"
-
-### Tools and Software
-No special tools required for this module. Future modules will introduce practical tools.
-
-## Module Structure in Repository
-
-```
-module-01/
-├── README.md              # This file - module overview
-├── script.md             # Video narration script
-├── slides/               # Presentation slides
-│   └── module-01-slides.pptx
-├── activities/           # Hands-on exercises
-│   ├── activity-01-identify-components.md
-│   └── activity-02-scavenger-hunt.md
-└── resources/            # Additional materials
-    ├── readings.md
-    └── quiz-questions.md
-```
-
-## Next Module
-
-**Module 2: Understanding Digital Twin Concepts**
-- Technical terminology overview
-- Digital shadow, asynchronous, temporal resolution
-- Key characteristics of digital twins (DIN standards)
-- Types of digital twins and federated systems
-
-## Getting Help
-
-- Use the discussion forum for questions
-- Review the FAQ section
-- Contact course support for technical issues
-
-## Instructor Notes
-
-*For course developers and instructors:*
-- This module sets the foundation for all subsequent modules
-- Emphasize the three-component model throughout
-- Use diverse examples to show broad applicability
-- Keep technical details accessible to beginners
-- Encourage active participation in discussions
-
----
-
-*Last updated: December 2025*
+Animations for the deck are in `resources/media/animations/m01-*`.

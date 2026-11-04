@@ -74,3 +74,13 @@ config.local.*
 
 # Theme state (auto-generated)
 .active-theme
+
+# Reference papers and standards (copyrighted; kept locally, not published)
+resources/references/*
+
+# PowerPoint decks (built locally by the build scripts and shared through PowerPoint, not git).
+# The template .potx stays tracked.
+*.pptx
+
+# Local render previews and checks
+.preview/
