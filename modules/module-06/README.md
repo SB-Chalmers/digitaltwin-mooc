@@ -1,6 +1,6 @@
 # Module 6: Expert Perspectives & Implementation
 
-**Week 6 · about 38 minutes of video · 2 to 2.5 hours in total**
+**Week 6 · about 46 minutes of video · 2 to 2.5 hours in total**
 
 The chemistry building's twin works, and Alex wants to take it to all twenty buildings on campus by 2028. This module tests that plan from three sides: technology and money (an interview with Steve Brown), people (an interview with Navid Christensen) and the city (a video on data spaces, with Robin's district heating request). Then it turns the plan into a phased roadmap with gates and named roles, which is the core of Capstone 2.
 
@@ -16,8 +16,8 @@ By the end of this module, you will be able to:
 | Video | Title | Length | What happens |
 |---|---|---|---|
 | 6.1 | Alex's proposal | 3 min | "Twenty buildings by 2028", tested from three sides. What to listen for. |
-| 6.2 | Steve Brown | 12 min | Interview (Head of Digital Twins, Sweco), with a short lead-in and lead-out: twin 1 buys the platform, twins 2 to 20 buy buildings. |
-| 6.3 | Navid Christensen | 10 min | Interview (architect and methodology lead, White Arkitekter): the human layer and silent data. |
+| 6.2 | Steve Brown | 16 min | Interview (Head of Digital Twins, Sweco), with a short lead-in and lead-out: twin 1 buys the platform, twins 2 to 20 buy buildings. |
+| 6.3 | Navid Christensen | 14 min | Interview (architect, White Arkitekter): people as part of the system, a Malmö street rebuilt for bikes, and what a social twin needs to succeed. |
 | 6.4 | Sharing with the city | 5 min | Robin asks for the campus's heat demand. One big database or a data space? |
 | 6.5 | From insights to a roadmap | 6 min | Alex's campus in five phases (define, shadow, close the loop, roll out, federate), who owns and who runs the twin, and the template for your own. |
 | 6.6 | Recap | 2 min | The plan that passes all three tests, and the hand-off to Module 7. |
@@ -33,7 +33,11 @@ By the end of this module, you will be able to:
 | Scene | Video | Shows |
 |---|---|---|
 | `m06-expert-lenses` | 6.1, 6.6 | Alex's plan through three lenses; only the overlap works |
+| `m06-lifecycle-twin` | 6.2 | Cutaway in Steve's interview: design, build, operate, change on the new wing; twins often start at the end |
+| `m06-bridge-cameras` | 6.2 | Cutaway in Steve's interview: the bridge cameras whose blind spot was caught in the model before go-live |
 | `m06-cost-per-twin` | 6.2 | Cost per building falls as the ontology and pipelines are reused; tactical vs strategic |
+| `m06-street-shared` | 6.3 | Cutaway in Navid's interview: fragmented information about one street brought into a shared map |
+| `m06-street-rhythms` | 6.3 | Cutaway in Navid's interview: the twin updates daily (fences), weekly (deliveries), monthly (clinic) |
 | `m06-human-layer` | 6.3 | The twin says all is well; people say otherwise; silent data |
 | `m06-data-spaces` | 6.4 | One central database vs a data space with connectors and usage rules |
 | `m06-roadmap` | 6.5 | Five phases with goals, gates and roles, then the empty template |

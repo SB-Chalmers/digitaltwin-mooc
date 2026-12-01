@@ -89,7 +89,7 @@ Post your Capstone 1 system, its process and how you'd measure it, five competen
 - **Cardinality:** How many of one thing can relate to another (one room, many bookings).
 - **BOT, Brick, SOSA, RealEstateCore:** Published ontologies to reuse for building topology, equipment and points, sensors and observations, and real estate such as bookings.
 - **Knowledge graph:** An ontology filled with real instances and data.
-- **ETL:** Extract, transform, load; the path data takes into the twin.
+- **ETL:** Extract, transform, load: moving data from a source system into the twin through a mapping. Needed when the source doesn't share the twin's vocabulary, so each mapping is upkeep.
 - **Mapping:** The rule that turns a field in a source system into a class or property in the ontology.
 - **Privacy by design:** Leaving out personal data the twin doesn't need, at the point where it comes in, rather than removing it later.
 - **Data quality checks:** Four checks where data is joined: completeness, consistency, timeliness and provenance.

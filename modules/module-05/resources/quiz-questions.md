@@ -4,12 +4,12 @@ Two quizzes, both written against the Module 5 learning outcomes and the v2.0 sc
 
 | | Practice quiz | Graded quiz 5 |
 |---|---|---|
-| Questions | 5 multiple choice | 5 multiple choice, drawn from a pool of 10 |
+| Questions | 5 multiple choice | 5 multiple choice, drawn from a pool of 11 |
 | Counts towards the grade | No | Yes (part of the 40% for module quizzes) |
 | Attempts | Unlimited | Up to 3 |
 | Feedback | Explanation after each answer | Score after each attempt; explanations after the last attempt |
 
-**How the graded pool works.** Each graded slot (G1 to G5) has two versions, a and b (G2 also has a third, c, set on a construction site), that test the same outcome at the same level with a different scenario. Each attempt draws one version per slot, so a learner sees five questions and the attempts differ. Shuffle the answer options, except where a question says *Keep the options in this order*.
+**How the graded pool works.** Each graded slot (G1 to G5) has two versions, a and b (G2 also has a third, c, set on a construction site), that test the same outcome at the same level with a different scenario. Each attempt draws one version per slot, so a learner sees five questions and the attempts differ. Don't shuffle the answer options: the explanations refer to them by letter, and the correct letters are already balanced across the pool. When a question asks for the negative or the opposite (not, least, on site rather than in the cloud), that word is in bold so it can't be missed.
 
 **Learning outcomes**
 - MLO5.1: Explain what makes ontology-driven digital twins different (supports LO7)
@@ -67,7 +67,7 @@ D) Timeliness
 
 ### P5. Grounding (MLO5.4 · Understand)
 
-**Why does a campus assistant give better answers when it's grounded in the twin's knowledge graph?**
+**Why does a campus AI assistant give better answers when it's grounded in the twin's knowledge graph?**
 
 A) It answers from facts it can look up and cite
 B) The graph makes the AI model larger
@@ -78,7 +78,7 @@ D) It stops the assistant from answering questions about rooms it doesn't know
 
 ---
 
-## Graded quiz 5 (pool of 10, five drawn per attempt)
+## Graded quiz 5 (pool of 11, five drawn per attempt)
 
 ### G1a. A new analytics tool (MLO5.1 · Apply)
 
@@ -115,7 +115,7 @@ D) A complaint class with a free-text field, linked to the building, the floor a
 
 ### G2b. The cost of comfort (MLO5.2 · Analyse)
 
-**Alex asks: what does comfort cost per square metre in the chemistry building compared with the library? Why can't a list of assets and their energy meters answer that?**
+Alex asks: what does comfort cost per square metre in the chemistry building, compared with the library? A list of assets and their energy meters **can't** answer this. Why not?
 
 A) The meters measure energy, not cost, so they need a price feed before they can answer
 B) Comfort is a service: it must be modelled, linking rooms, use, energy and conditions
@@ -128,10 +128,10 @@ D) It needs a 3D model of both buildings
 
 **During the 2035 refit, the contractor must check every new duct and fume cupboard exhaust before the ceilings close, and the twin should show what's still open. Which is the best starting point for its ontology?**
 
-A) One class per drawing sheet, so every inspection can point to a sheet
-B) An inspection process with a measure (open defects when a ceiling closes), linked to spaces, ducts, inspections and defects, each defect located in a space
-C) The contractor's spreadsheet columns, each turned into a class
-D) A list of every duct with its size and supplier
+A) One class per drawing sheet, so every inspection, photo and comment can point to a sheet
+B) An inspection process with a measure (open defects when a ceiling closes), linked to ducts, spaces and defects
+C) The contractor's spreadsheet columns, each turned into a class with the same name
+D) A list of every duct and exhaust in the new wing, with its size, supplier, location, installation date and inspector
 
 **Answer: B.** The thing that can fail is a process, closing ceilings with defects still open, so the process and its measure come first, with only the classes it needs. A duct list (D) and spreadsheet columns (C) describe things or one tool's storage, not what the twin is for. Modelled this way, the checked ducts hand over to the operations twin as a verified as-built.
 
@@ -181,7 +181,7 @@ D) Ask the BMS vendor to switch the units to Celsius in every building on campus
 
 ### G5a. AI-drafted ontology (MLO5.4 · Evaluate)
 
-**An assistant drafts an ontology from complaint tickets. It includes "Draught" as a type of Room and the relation Room isAbout Complaint. What should the team do?**
+**An AI assistant drafts an ontology from complaint tickets. It includes "Draught" as a type of Room and the relation Room isAbout Complaint. What should the team do?**
 
 A) Accept it, because the AI read all the tickets
 B) Have someone who knows the building fix it, then run the rules
@@ -192,7 +192,7 @@ D) Ask a second AI to approve it
 
 ### G5b. AI-drafted mappings (MLO5.4 · Evaluate)
 
-**Sam asks an assistant to map 412 BMS point names to the ontology. It finishes in a minute. A spot check finds "SAT" (supply air temperature) mapped to "Saturday" on three points. What's the best next step?**
+**Sam asks an AI assistant to map 412 BMS point names to the ontology. It finishes in a minute. A spot check finds "SAT" (supply air temperature) mapped to "Saturday" on three points. What's the best next step?**
 
 A) Accept the mapping, since three errors in 412 points is under one per cent
 B) Discard it and map all 412 points by hand
@@ -203,4 +203,4 @@ D) Ask a larger model to do the mapping again
 
 ---
 
-*Quiz bank version 3 · 31 October 2026 · graded pool of ten; answer letters balanced (see the quiz review)*
+*Quiz bank version 3 · 31 October 2026 · graded pool of eleven (G2 has a third version); answer letters balanced (see the quiz review)*

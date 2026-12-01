@@ -9,7 +9,7 @@ Two quizzes, both written against the Module 4 learning outcomes and the v1.0 sc
 | Attempts | Unlimited | Up to 3 |
 | Feedback | Explanation after each answer | Score after each attempt; explanations after the last attempt |
 
-**How the graded pool works.** Each graded slot (G1 to G5) has two versions, a and b, that test the same outcome at the same level with a different scenario. Each attempt draws one version per slot, so a learner sees five questions and the attempts differ. Shuffle the answer options, except where a question says *Keep the options in this order*.
+**How the graded pool works.** Each graded slot (G1 to G5) has two versions, a and b, that test the same outcome at the same level with a different scenario. Each attempt draws one version per slot, so a learner sees five questions and the attempts differ. Don't shuffle the answer options: the explanations refer to them by letter, and the correct letters are already balanced across the pool. When a question asks for the negative or the opposite (not, least, on site rather than in the cloud), that word is in bold so it can't be missed.
 
 **Learning outcomes**
 - MLO4.1: Explain geospatial data fundamentals and common formats (supports LO5, LO6)

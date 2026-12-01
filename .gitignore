@@ -84,3 +84,12 @@ resources/references/*
 
 # Local render previews and checks
 .preview/
+
+# Interview recordings and transcripts: never in git (heavy, and not ours to publish)
+modules/*/*.mp4
+modules/*/*.mov
+modules/*/*.srt
+modules/*/*.vtt
+modules/*/*.crdownload
+modules/*/slides/.posters/
+modules/*/slides/.cutaways/

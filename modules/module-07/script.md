@@ -23,11 +23,11 @@
 
 Welcome to the last module. Seven weeks ago we started with Alex getting a call about the ventilation in the chemistry building. Since then we've built up a pretty complete picture of what a twin is, what it's made of and how you'd plan one.
 
-[SLIDE: Can we put ChatGPT on the campus twin?] `[CAM: corner]`
+[SLIDE: Can we put an AI assistant on the campus twin?] `[CAM: corner]`
 
-So let's finish with a question Alex actually gets. At the end of Module 6, Alex handed the estates director the roadmap. The director read it, but has also been reading about AI, like everyone, and comes back to Alex and Sam with one question: "Can we put ChatGPT on the campus twin?"
+So let's finish with a question Alex actually gets. At the end of Module 6, Alex handed the estates director the roadmap. The director read it, but has also been reading about AI, like everyone, and comes back to Alex and Sam with one question: "Can we put an AI assistant on the campus twin?"
 
-It's a fair question. LLMs, the large language models behind tools like ChatGPT, are all anyone talks about right now. And answering it properly turns out to use pretty much everything in this course.
+It's a fair question. LLMs, the large language models behind today's AI assistants and chatbots, are all anyone talks about right now. And answering it properly turns out to use pretty much everything in this course.
 
 [SLIDE: Five questions] `[CAM: corner]`
 
@@ -67,7 +67,11 @@ Now, here's the important part. Every one of those worked because of what was al
 
 The answer about AHU-2 was right because the sensor data was clean and calibrated. That's Module 3. The assistant knew AHU-2 serves Lab 3 because the twin has an ontology that says so. That's Module 5. And Alex checked the ontology changes before they went in.
 
-Take those away and the AI doesn't stop answering. It just guesses, and it guesses confidently. So the honest answer to "what can AI do for our twin?" is: a lot, if the twin underneath is good.
+Take those away and the AI doesn't stop answering. It just guesses, and it guesses confidently. So the honest answer to "what can AI do for our twin?" is: a lot, if the twin underneath is good. Steve Brown, who you met in Module 6, has watched a lot of AI promises come and go. Here's how he sees it.
+
+[SLIDE: Steve Brown on AI] `[CAM: off]`
+
+[CLIP: Steve Brown, about 45 s. IN 00:22:33.0 "So I think moving forwards, you aren't going to see somebody say, magically produce me a digital twin…" OUT 00:23:18.0 "…without those constraints." Shorter version: OUT 00:23:12.6 "…put into an ontology that helps you then drive it." (about 40 s). Source: modules/module-06/DTMOOC_SteveTranscript.srt]
 
 `[CAM: full]`
 
@@ -113,6 +117,12 @@ Ethics. Sensor data in a building is often data about people: who's in which roo
 
 In Europe there's now law on this too: the EU AI Act. It takes a risk-based approach: the higher the risk of the use, the stricter the rules. AI that acts on safety-critical systems, for example as a safety component in critical infrastructure like heating or electricity supply, can count as high-risk. Then you need things like human oversight, logging and documentation. The rules are being phased in over the next couple of years, so check where they stand for your project.
 
+Navid Christensen, the architect you met in Module 6, has a good way of putting where the human fits.
+
+[SLIDE: Navid Christensen on AI] `[CAM: off]`
+
+[CLIP: Navid Christensen, two pieces with a cut, about 31 s. Piece 1: IN 00:16:31.2 "But an AI generated summary should not be confused with an objective representation of what people think." OUT 00:16:45.0 "…not silently decide what that information means." (about 14 s). Piece 2: IN 00:17:26.6 "I don't necessarily see agents as autonomous decision makers." OUT 00:17:44.0 "…help us notice things and ask better questions." (about 17 s). Source: modules/module-06/DTMOOC_NavidTranscript.vtt]
+
 `[CAM: full]`
 
 So yes, use AI in the twin, but decide on purpose how far it goes. And if we're going to rely on it, the next question is: who actually controls it?
@@ -123,7 +133,7 @@ So yes, use AI in the twin, but decide on purpose how far it goes. And if we're 
 
 [SLIDE: Who owns your twin?] `[CAM: corner]`
 
-When the director says "ChatGPT", they mean a cloud service. And that's one way to do it. But it's not the only one, and the choice says a lot about who controls your twin.
+When the director says "an AI assistant", they're picturing one of the big cloud services. And that's one way to do it. But it's not the only one, and the choice says a lot about who controls your twin.
 
 [SLIDE: Cloud or local?] `[CAM: off]`
 
@@ -263,11 +273,11 @@ Thanks for spending these seven weeks with me. I hope you go and build something
 | 7.6 | What Lasts | 3 min | Corner, the seven principles and Alex's replay slide only, full camera for the sign-off |
 | | **Total** | **~24 min** | |
 
-- **Storyline:** the director's question "Can we put ChatGPT on the campus twin?" runs through the module. Each video ends on the question the next one answers. Keep those last lines when you say it your own way.
+- **Storyline:** the director's question "Can we put an AI assistant on the campus twin?" runs through the module. Each video ends on the question the next one answers. Keep those last lines when you say it your own way.
 - **Camera rule of thumb:** as in Module 1. A slide that shows something is never full camera; full camera only for beats with no slide.
 - **Recurring cast:** Alex uses the twin, Sam builds it, Robin plans the city's heat with it (all they/them, shared across the course; Sam from Module 3, Robin from Module 4). Alex, the chemistry building, and AHU-2 serving Labs 1 to 6, with fume cupboards in Labs 2 and 5 (as in the shared animation kit and Modules 1 to 6). Lab 3 is the room that gets a new sensor in 7.2; the lab refit stays in 2035, as in Modules 2 and 4.
 - **Facts to check before recording:** the model names in 7.2 and 7.4; the AI Act application dates in 7.3; the EPBD dates in 7.5 (2028 public, 2030 all new buildings, transposition May 2026).
-- **Optional:** if the Steve Brown and Navid Christensen recordings turn up, a 20 to 40 second clip from each fits at the end of 7.3, as two directions the decision layer could go.
+- **Interview clips:** Steve Brown in 7.2 and Navid Christensen at the end of 7.3, both from the Module 6 recordings and both left out of the Module 6 edit, so nothing repeats. The exact trims are in the `[CLIP]` lines; the deck has a clip slide for each piece with the trims in its notes. Together they add about 1 min 25 s with the lead-ins.
 
 ---
 

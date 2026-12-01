@@ -9,7 +9,7 @@ Two quizzes, both written against the Module 7 learning outcomes and the v1 scri
 | Attempts | Unlimited | Up to 3 |
 | Feedback | Explanation after each answer | Score after each attempt; explanations after the last attempt |
 
-**How the graded pool works.** Each graded slot (G1 to G5) has two versions, a and b, that test the same outcome at the same level with a different scenario. Each attempt draws one version per slot, so a learner sees five questions and the attempts differ. Shuffle the answer options, except where a question says *Keep the options in this order*.
+**How the graded pool works.** Each graded slot (G1 to G5) has two versions, a and b, that test the same outcome at the same level with a different scenario. Each attempt draws one version per slot, so a learner sees five questions and the attempts differ. Don't shuffle the answer options: the explanations refer to them by letter, and the correct letters are already balanced across the pool. When a question asks for the negative or the opposite (not, least, on site rather than in the cloud), that word is in bold so it can't be missed.
 
 **Learning outcomes**
 - MLO7.1: Explain how open technologies, falling costs and EU policy affect how a digital twin should be future-proofed (supports LO3, LO5)
@@ -122,12 +122,12 @@ D) "Logs are deleted after 24 hours to protect privacy."
 
 **Answer: B.** A named person owns each decision, and a log shows what the AI suggested and why. A confidence threshold (C) quietly turns "act with approval" into "act alone", and deleting the logs (D) removes the record accountability depends on.
 
-### G3a. A campus assistant (MLO7.2 · Evaluate)
+### G3a. A campus AI assistant (MLO7.2 · Evaluate)
 
-**The university wants a campus assistant that answers about 5,000 questions a day from staff and students, using room bookings, occupancy and the twin's sensor data. Which setup best fits the advice in this module?**
+**The university wants a campus AI assistant that answers about 5,000 questions a day from staff and students, using room bookings, occupancy and the twin's sensor data. Which setup best fits the advice in this module?**
 
 A) A local open-weight model, plus a cloud model for rare tasks with no personal data
-B) A cloud model for everything, because it's the most capable and needs no hardware
+B) A cloud model for everything, because it's the most capable and needs no hardware on campus
 C) A cloud model that checks every sensor reading every minute, so nothing is missed
 D) No AI at all, because local models make mistakes
 
@@ -181,7 +181,7 @@ D) During design and construction, by the design team and the contractor
 
 **The university wants an AI to adjust the lab ventilation by itself. What should it expect under the EU AI Act's risk-based approach?**
 
-A) Nothing: the AI Act only covers chatbots
+A) Nothing: the AI Act only covers chatbots and other AI that talks to the public
 B) It may be high-risk, bringing duties like human oversight and logging
 C) AI is banned from controlling buildings in the EU
 D) It only applies if the model was trained in the EU

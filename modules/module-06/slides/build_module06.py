@@ -285,6 +285,407 @@ class M06(Deck):
         return s
 
 
+    @staticmethod
+    def _kicker(card):
+        """First paragraph of an overlay card is a small purple kicker."""
+        from pptx.enum.dml import MSO_THEME_COLOR
+        p = card_tf(card).paragraphs[0]
+        for r in p.runs:
+            r.font.size = Pt(16)
+            r.font.color.theme_color = MSO_THEME_COLOR.ACCENT_1
+        p.space_after = Pt(6)
+
+    def interview_cut(self, v, name, role, cut, video=None):
+        """An interview as edited clips: a chapter card before each clip, and a clip slide whose edit note
+        gives the source in and out points. The edit note is named !!Edit note: delete it before recording."""
+        plan, total = cut_plan(cut)
+        chapters = [i for i, c in enumerate(cut) if i == 0 or c.get('card', True)]
+        for i, (c, a, b, dur) in enumerate(plan):
+            ch = sum(1 for j in chapters if j <= i)
+            if i in chapters and i:
+                s = self.slide('18 Title only'); s.shapes.title.text = ''
+                self.box(s, 'Chapter background', 0, 0, 1920, 1080, 'tx1')
+                self.box(s, 'Chapter number', 120, 330, 1200, 60, None, text=f'{name.upper()} · {ch} OF {len(chapters)}',
+                         text_style=dict(size=20, bold=True, col='accent5'))
+                self.box(s, 'Chapter rule', 120, 410, 120, 8, 'accent2')
+                # one line of title: 30 characters fit at 44 pt even in a wide fallback font (1 grid px = 0.5 pt); keep titles that short
+                assert len(c['title']) <= 30, c['title']
+                tsize = 44
+                self.box(s, 'Chapter title', 120, 440, 1720, 130, None, text=c['title'], anchor='ctr',
+                         text_style=dict(size=tsize, bold=True, col='bg1'))
+                if c['quote']:
+                    self.box(s, 'Chapter quote', 120, 610, 1680, 200, None, text=f'“{c["quote"]}”',
+                             text_style=dict(size=28, col='bg1'))
+                self.finish(s, fade_transition())
+                s.notes_slide.notes_text_frame.text = (f'Chapter card {ch} of {len(chapters)}, on screen for {CARD_S} s at '
+                                                       f'{_mmss(a - CARD_S)} in the edited interview.')
+            s = self.slide('13 Expert interview')
+            self.fill(s, 11, name); self.fill(s, 12, role)
+            note = [f'VIDEO PLACEHOLDER · {name} · clip {i + 1} of {len(cut)} · {_mmss(dur)}',
+                    f'Trim IN  {c["tin"]}  “{c["first"]}”', f'Trim OUT {c["tout"]}  “{c["last"]}”',
+                    f'Programme {_mmss(a)}–{_mmss(b)} of {_mmss(total)}']
+            if c.get('cutaway'):
+                note.append('Cutaway: ' + c['cutaway'])
+            tl, ov_notes = OverlayTimeline(), []
+            linked = link_video(s, video, c, i) if video else None
+            if linked:
+                tl.auto(dict(spid=linked, kind='play', dur=int(dur * 1000)))
+                # the name card fades in after the cut and out again, rather than staying on
+                names = [ph.shape_id for ph in s.placeholders if ph.placeholder_format.idx in (11, 12)]
+                tl.at(0.8, [linked + 1, linked + 2] + names, LT_HOLD)
+            else:
+                # stands in for the video until it's available; stops above the lower third
+                self.box(s, '!!Video placeholder', 40, 40, 1840, 740, 'bg2', line_c='accent5', line_w=3, dash=True,
+                         text=note, anchor='b', inset=40, text_style=dict(size=20, col='tx2'))
+            for k, o in enumerate(c.get('overlays', [])):
+                at = _sec(o['at']) - _sec(c['tin'])
+                if o.get('anim'):
+                    # a full-frame cutaway: the speaker keeps talking underneath, the animation plays over them
+                    clip = cutaway_clip(o['anim'], o.get('clips', [1]))
+                    if clip:
+                        back = self.box(s, f'Cutaway {k + 1} backdrop', 0, 0, 1920, 1080, 'bg1')
+                        mv = s.shapes.add_movie(clip, *(Emu(emu(x)) for x in (80, 180, 1760, 720)),
+                                                poster_frame_image=cutaway_poster(o['anim'], o.get('clips', [1])), mime_type='video/mp4')
+                        mv.name = f'Cutaway {k + 1} {o["anim"]}'
+                        mv._element.nvPicPr.cNvPr.set('descr', f'Animation: {o["kicker"]}. {o["text"]}')
+                        for tm in s._element.findall('{http://schemas.openxmlformats.org/presentationml/2006/main}timing'):
+                            s._element.remove(tm)
+                        ms = clip_ms(clip)
+                        tl.at(at, [back, mv.shape_id], ms + 1500, extra=[dict(spid=mv.shape_id, kind='play', dur=ms)])
+                        ov_notes.append(f'Cutaway {k + 1} at {o["at"]} (clip {_mmss(at)}), {ms / 1000:.0f} s: animation '
+                                        f'{o["anim"]} ({o["kicker"]}) over the interview audio')
+                        continue
+                card = self.box(s, f'Overlay {k + 1}', OV[0], OV[1], OV[2], OV[3], 'bg1', geom='roundRect',
+                                text=[o['kicker'].upper(), o['text']], inset=36, anchor='ctr',
+                                text_style=dict(size=24, bold=True, col='tx1'))
+                self._kicker(next(x for x in s.shapes if x.shape_id == card))
+                rule = self.box(s, f'Overlay {k + 1} rule', OV[0], OV[1], 14, OV[3], 'accent2')
+                tl.at(at, [card, rule], OV_HOLD)
+                ov_notes.append(f'Overlay {k + 1} at {o["at"]} (clip {_mmss(at)}), {OV_HOLD // 1000} s: '
+                                f'{o["kicker"]}: {o["text"]}')
+            self.finish(s, fade_transition(), tl)
+            how = ([f'Interview clip {i + 1} of {len(cut)}. The video is LINKED, not embedded: {os.path.basename(video)} '
+                    f'in the module folder, trimmed in PowerPoint to {c["tin"]}–{c["tout"]} (Playback > Trim Video to '
+                    'adjust). It starts with the slide, and the overlays are timed to it. If PowerPoint can’t find the '
+                    'file, keep the video at that path or re-link it.', ''] if linked else None)
+            s.notes_slide.notes_text_frame.text = '\n'.join(how + note + ([''] + ov_notes if ov_notes else [])) if how else '\n'.join(
+                [f'Interview clip {i + 1} of {len(cut)}. Insert the interview video into the video placeholder (behind '
+                 f'the dashed box), then Playback > Trim Video: start {c["tin"]}, end {c["tout"]}, Start: Automatically. '
+                 'In the Animation Pane, drag the video to the top and set it to With Previous, so the overlays stay '
+                 'in time with it. Then delete the dashed !!Video placeholder box.', ''] + note +
+                ([''] + ov_notes if ov_notes else []))
+        return total
+
+
+# ------------------------------------------------------------------ interview overlays
+OV = (1060, 80, 800, 220)  # overlay card on the 1920 x 1080 grid: top right, clear of the lower third
+OV_HOLD = 7000             # ms each overlay stays on screen
+LT_HOLD = 6000             # ms the name card stays on at the start of each clip
+
+
+def card_tf(shape_or_id):
+    return shape_or_id.text_frame
+
+
+class OverlayTimeline(Timeline):
+    """Timeline with timed overlays: each fades in at a time after the slide starts and fades out after hold ms.
+    Adds a fade-out exit, which the shared xmlkit Timeline doesn't have."""
+
+    def __init__(self):
+        super().__init__()
+        self._t = 0
+
+    def at(self, t_s, spids, hold, extra=()):
+        ids = [x.shape_id if hasattr(x, 'shape_id') else x for x in spids]
+        d = max(0, int(t_s * 1000) - self._t)
+        self.auto(*[dict(spid=x, kind='fade', delay=d, dur=500) for x in ids],
+                  *[dict(e, delay=d + 500) for e in extra])
+        self.auto(*[dict(spid=x, kind='fade-out', delay=hold, dur=500, bld=False) for x in ids])
+        self._exits = getattr(self, '_exits', []) + ids
+        self._t += d + 500 + hold + 500
+
+    def xml(self):
+        out = super().xml()
+        extra = ''.join(f'<p:bldP spid="{x}" grpId="1" animBg="1"/>' for x in getattr(self, '_exits', []))
+        return out.replace('</p:bldLst>', extra + '</p:bldLst>') if extra else out
+
+    def _effect(self, e, node_type):
+        if e.get('kind') != 'fade-out':
+            return super()._effect(e, node_type)
+        tgt, delay, dur = self._tgt(e['spid'], e.get('para')), e.get('delay', 0), e.get('dur', 500)
+        eid, a, b = self._nid(), self._nid(), self._nid()
+        return (f'<p:par><p:cTn id="{eid}" presetID="10" presetClass="exit" presetSubtype="0" fill="hold" grpId="1" '
+                f'nodeType="{node_type}"><p:stCondLst><p:cond delay="{delay}"/></p:stCondLst><p:childTnLst>'
+                f'<p:animEffect transition="out" filter="fade"><p:cBhvr><p:cTn id="{a}" dur="{dur}"/>'
+                f'<p:tgtEl>{tgt}</p:tgtEl></p:cBhvr></p:animEffect>'
+                f'<p:set><p:cBhvr><p:cTn id="{b}" dur="1" fill="hold"><p:stCondLst><p:cond delay="{dur - 1}"/>'
+                f'</p:stCondLst></p:cTn><p:tgtEl>{tgt}</p:tgtEl><p:attrNameLst><p:attrName>style.visibility'
+                f'</p:attrName></p:attrNameLst></p:cBhvr><p:to><p:strVal val="hidden"/></p:to></p:set>'
+                f'</p:childTnLst></p:cTn></p:par>')
+
+
+# ------------------------------------------------------------------ linked interview videos
+# The recordings are big (1080p, 3 GB+) and stay out of git, so the deck LINKS to them and trims each clip in
+# PowerPoint (p14:trim) instead of embedding or re-encoding. Set DTMOOC_VIDEO_DIR to the folder PowerPoint will
+# open them from; by default it's the module folder in Sanjay's clone on the Mac.
+VIDEO_DIR = os.environ.get('DTMOOC_VIDEO_DIR', '/Users/ssanjay/GitHub/digitaltwin-mooc/modules/module-06')
+STEVE_VIDEO = '20260526_DigitalTwins_Steve v01.mp4'
+NAVID_VIDEO = '20260826 Navid Christensen v01.prproj.mp4'
+POSTERS = os.path.join(HERE, '.posters')  # git-ignored frames from the video, used as poster images
+RT_VIDEO = 'http://schemas.openxmlformats.org/officeDocument/2006/relationships/video'
+RT_MEDIA = 'http://schemas.microsoft.com/office/2007/relationships/media'
+
+
+def _local(video):
+    """Where the build can read the video (same folder as this module), or None."""
+    path = os.path.join(HERE, '..', video)
+    return path if os.path.exists(path) else None
+
+
+def _duration(path):
+    import subprocess
+    out = subprocess.run(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', path],
+                         capture_output=True, text=True)
+    return float(out.stdout.strip())
+
+
+def _poster(path, t, key):
+    import subprocess
+    os.makedirs(POSTERS, exist_ok=True)
+    out = os.path.join(POSTERS, f'{key}.jpg')
+    if not os.path.exists(out):
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', f'{t:.2f}', '-i', path, '-frames:v', '1',
+                        '-vf', 'scale=1280:-2', '-q:v', '4', out], check=True)
+    return out
+
+
+CUTS = os.path.join(HERE, '.cutaways')  # git-ignored: scene clips joined for one cutaway
+
+
+def cutaway_clip(scene, nums):
+    """The scene's rendered clip, or several clips joined into one file (no re-encode)."""
+    import subprocess
+    files = [os.path.join(ANIM, scene, 'render', f'{scene}-{n:02d}.mp4') for n in nums]
+    if not all(os.path.exists(f) for f in files):
+        return None
+    if len(files) == 1:
+        return files[0]
+    os.makedirs(CUTS, exist_ok=True)
+    out = os.path.join(CUTS, f'{scene}-{"-".join(map(str, nums))}.mp4')
+    if not os.path.exists(out) or os.path.getmtime(out) < max(os.path.getmtime(f) for f in files):
+        lst = out + '.txt'
+        open(lst, 'w').write(''.join(f"file '{f}'\n" for f in files))
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', lst, '-c', 'copy', out], check=True)
+    return out
+
+
+def cutaway_poster(scene, nums):
+    """The first frame of the cutaway: the end frame of the clip before it, or the scene's first still."""
+    n = nums[0]
+    prev = os.path.join(ANIM, scene, 'render', f'{scene}-{n - 1:02d}.png')
+    return prev if n > 1 and os.path.exists(prev) else os.path.join(ANIM, scene, 'render', f'{scene}-{n:02d}.png')
+
+
+def link_video(s, video, c, i):
+    """Put the interview video full-frame at the back of the slide as a LINKED file, trimmed to the clip.
+    Returns the shape id, or None if the video isn't next to the deck (then a placeholder box is used)."""
+    from urllib.parse import quote
+    path = _local(video)
+    if not path:
+        return None
+    total = _duration(path)
+    st, en = _sec(c['tin']), _sec(c['tout'])
+    url = 'file://' + quote(os.path.join(VIDEO_DIR, video))
+    r_video = s.part.relate_to(url, RT_VIDEO, is_external=True)
+    r_media = s.part.relate_to(url, RT_MEDIA, is_external=True)
+    key = re.sub(r'\W+', '-', os.path.splitext(video)[0]).strip('-') + f'-{i + 1:02d}'
+    _, r_img = s.part.get_or_add_image_part(_poster(path, st + 0.5, key))
+    sp = s.shapes._spTree
+    sid = max(int(x.get('id')) for x in sp.iter('{http://schemas.openxmlformats.org/presentationml/2006/main}cNvPr')) + 1
+    pic = parse_xml(
+        f'<p:pic {NS} xmlns:p14="http://schemas.microsoft.com/office/powerpoint/2010/main">'
+        f'<p:nvPicPr><p:cNvPr id="{sid}" name="Interview video clip {i + 1}" descr="Interview video, clip {i + 1}">'
+        '<a:hlinkClick r:id="" action="ppaction://media"/></p:cNvPr>'
+        '<p:cNvPicPr><a:picLocks noChangeAspect="1"/></p:cNvPicPr>'
+        f'<p:nvPr><a:videoFile r:link="{r_video}"/><p:extLst><p:ext uri="{{DAA4B4D4-6D71-4841-9C94-3DE7FCFB9230}}">'
+        f'<p14:media r:link="{r_media}"><p14:trim st="{int(st * 1000)}" end="{int(max(0, total - en) * 1000)}"/>'
+        '</p14:media></p:ext></p:extLst></p:nvPr></p:nvPicPr>'
+        f'<p:blipFill><a:blip r:embed="{r_img}"/><a:stretch><a:fillRect/></a:stretch></p:blipFill>'
+        f'<p:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="{emu(1920)}" cy="{emu(1080)}"/></a:xfrm>'
+        '<a:prstGeom prst="rect"><a:avLst/></a:prstGeom></p:spPr></p:pic>')
+    sp.insert(2, pic)  # right after nvGrpSpPr and grpSpPr: behind everything else on the slide
+    for ph in list(s.placeholders):  # the empty video placeholder would sit on top of the linked video
+        if ph.placeholder_format.idx == 10:
+            ph._element.getparent().remove(ph._element)
+    # the layout's lower-third card sits behind the video, so repeat it on the slide, just above the video
+    from xmlkit import shape as xshape
+    for k, (nm, x, w, col) in enumerate([('Lower third card', 80, 900, 'bg1'), ('Lower third bar', 80, 12, 'accent2')]):
+        sp.insert(3 + k, parse_xml(f'<p:wrap {NS}>{xshape(sid + 1 + k, nm, x, 820, w, 150, col, user_drawn=False)}</p:wrap>')[0])
+    return sid
+
+
+# ------------------------------------------------------------------ Steve's edit (from DTMOOC_SteveTranscript.srt)
+# Each clip: chapter title, source in/out (from the subtitles), the words it starts and ends on, and any cutaway.
+# Cut points inside a subtitle are given to the word; times there are approximate (±0.5 s).
+STEVE_CUT = [
+    dict(title='Meet Steve', quote='', tin='00:00:00.0', tout='00:00:42.8',
+         first='Hi, my name is Steve Brown.', last='…where I was the CTO.'),
+    dict(title='What is a digital twin?', quote='Digital twins often start at the end, which is the wrong place.',
+         overlays=[dict(at='00:02:40.4', anim='m06-lifecycle-twin', kicker='Where does a twin start?',
+                        text='Design → build → operate → change; twins often start at the end')],
+         tin='00:01:39.6', tout='00:03:26.6',
+         first='The question of what a digital twin is…', last='…then you’re in the right ballpark.'),
+    dict(title='Why AEC is different', quote='We’re still treating every project as unique.',
+         tin='00:04:45.2', tout='00:05:35.3',
+         first='In the AEC space, that’s not there yet.', last='…a lot more worthwhile when we eventually get there.'),
+    dict(title='Twin the process', quote='Saving time is really essential for having a cost-effective digital twin.',
+         tin='00:07:24.5', tout='00:08:38.6',
+         first='So if we explore that a little bit…', last='…otherwise the business cases don’t stack up.',
+         cutaway='m06-cost-per-twin clips 2–3 over “not having to start from scratch every time” (about 00:08:15)',
+         overlays=[dict(at='00:08:14.7', anim='m06-cost-per-twin', clips=[2, 3], kicker='Twin 2 costs less than twin 1',
+                        text='reuse what’s common, focus on the differences')]),
+    dict(title='Who pays, who owns', quote='Funded at a strategic level, but bought in at a tactical level.',
+         tin='00:12:33.4', tout='00:15:05.0',
+         first='So now you’ve understood a little bit more…', last='…federated digital twin for multiple ownership.',
+         cutaway='m06-cost-per-twin clip 4 over “funded at a strategic level” (about 00:13:22)',
+         overlays=[dict(at='00:13:21.8', anim='m06-cost-per-twin', clips=[4], kicker='Tactical or strategic',
+                        text='funded strategically, bought in tactically'),
+                   dict(at='00:14:23.3', kicker='Who owns it, who runs it', text='Owner: a chief digital officer. Operator: IT.')]),
+    dict(title='Where to start', quote='Use the business case to drive where you start.',
+         overlays=[dict(at='00:16:45.5', kicker='Module 2’s handover rule', text='Plan the handover to the next phase')],
+         tin='00:15:15.5', tout='00:18:07.0',
+         first='Let’s think about where do you start?', last='…depending on where you are in the lifecycle.'),
+    dict(title='Mistakes, and a save', quote='Too much on the asset, too much on the 3D, and too much on yourself.',
+         overlays=[dict(at='00:19:50.8', anim='m06-bridge-cameras', kicker='The bridge save',
+                        text='camera views fixed in the model before go-live')],
+         tin='00:18:07.0', tout='00:20:55.5',
+         first='So the classic one is the department…', last='…and too much on yourself.'),
+    dict(title='The skill to learn', quote='It’s not about the technology.',
+         overlays=[dict(at='00:21:49.1', kicker='Read next', text='Model-based systems engineering (MBSE)')],
+         tin='00:20:55.5', tout='00:22:02.2',
+         first='In terms of skills that you as students…', last='…the most crucial skill that I can recommend.'),
+]
+CARD_S = 4  # seconds each chapter card is on screen
+
+
+def _sec(tc):
+    h, m, x = tc.split(':')
+    return int(h) * 3600 + int(m) * 60 + float(x)
+
+
+def _mmss(x):
+    return f'{int(x // 60):02d}:{x % 60:04.1f}'
+
+
+def cut_plan(cut=STEVE_CUT, card=CARD_S):
+    """Programme time for each clip and chapter card: [(clip, prog_in, prog_out, dur)], total seconds."""
+    t, out = 0.0, []
+    for i, c in enumerate(cut):
+        if i and c.get('card', True):
+            t += card
+        dur = _sec(c['tout']) - _sec(c['tin'])
+        out.append((c, t, t + dur, dur)); t += dur
+    return out, t
+
+
+def write_edit_list(path=os.path.join(HERE, '..', 'steve-edit-list.md'), cut=None, name='Steve Brown',
+                    source='`DTMOOC_SteveTranscript.srt` (24:07)', left_out=None):
+    cut = cut or STEVE_CUT
+    left_out = left_out if left_out is not None else STEVE_LEFT_OUT
+    plan, total = cut_plan(cut)
+    cards = sum(1 for i, c in enumerate(cut) if i and c.get('card', True))
+    rows = [f'# {name} interview: edit list', '',
+            f'Source: {source}. Cut: {len(cut)} clips and {cards} chapter cards '
+            f'of {CARD_S} s, **{_mmss(total)} in total**. Generated by `slides/build_module06.py`; the deck has the '
+            'same cuts as slides with video placeholders.', '',
+            'Cut points inside a subtitle are given to the word, so the times there are approximate (±0.5 s). '
+            'Cut on the word. "(cut)" means a straight cut with no chapter card.', '',
+            '| # | Chapter card | Source in | Source out | Length | Programme time | Starts on | Ends on | Cutaway |',
+            '|---|---|---|---|---|---|---|---|---|']
+    for i, (c, a, b, dur) in enumerate(plan):
+        head = c['title'] if i and c.get('card', True) else ('(none, lower third only)' if not i else '(cut)')
+        rows.append(f"| {i + 1} | {head} | {c['tin']} | {c['tout']} | "
+                    f"{_mmss(dur)} | {_mmss(a)}–{_mmss(b)} | {c['first']} | {c['last']} | {c.get('cutaway', '')} |")
+    rows += ['', 'Left out: ' + left_out, '']
+    rows += ['## On-screen overlays', '',
+             f'Used sparingly: at most one per clip, none where the chapter card already says it. Each stays '
+             f'{OV_HOLD // 1000} s, top right, and is timed on the clip slide in the deck.', '',
+             '| Clip | Source time | Programme time | Overlay |', '|---|---|---|---|']
+    for i, (c, a, b, dur) in enumerate(plan):
+        for o in c.get('overlays', []):
+            rows.append(f"| {i + 1} | {o['at']} | {_mmss(a + _sec(o['at']) - _sec(c['tin']))} | "
+                        f"{o['kicker']}: **{o['text']}** |")
+    rows.append('')
+    open(path, 'w', encoding='utf-8').write('\n'.join(rows))
+    return path, total
+
+
+STEVE_LEFT_OUT = ('00:42–01:39 (more career history), 03:27–04:45 (manufacturing vs AEC in general), '
+                  '05:35–07:24 (how his definition evolved), 08:38–12:33 (ontologies and knowledge graphs in depth, '
+                  'covered in Module 5), 22:02–24:07 (AI and LLMs, offered to Module 7).')
+
+# ------------------------------------------------------------------ Navid's edit (from DTMOOC_NavidTranscript.vtt)
+# The recording has the interviewer's questions and some production talk (05:17–06:16, 07:09–08:13): all cut.
+NAVID_CUT = [
+    dict(title='Meet Navid', quote='', tin='00:00:00.0', tout='00:00:44.6',
+         first='…my name is Navid Christensen.', last='…physical environment information and people and experiences.'),
+    dict(title='People are part of the system',
+         quote='The human perspective is not really an additional layer on top of the digital twin.',
+         tin='00:01:47.6', tout='00:02:47.8',
+         first='Bringing a human or social perspective into a digital twin…', last='…built into the digital twins for the inhabitants.'),
+    dict(title='One interface per scale', quote='Everyday people that cross paths during a normal Wednesday.',
+         tin='00:03:00.4', tout='00:03:37.9',
+         first='I think it’s important to remember that digital twins can exist in different scales…',
+         last='…during a normal Wednesday.'),
+    dict(title='A street in Malmö', quote='The street means different things to different people.',
+         tin='00:03:50.0', tout='00:04:24.2',
+         first='So [street name] is one of Malmö’s most important…', last='…from car street to bicycle street.'),
+    dict(title='', quote='', card=False, tin='00:04:37.6', tout='00:05:15.0',
+         first='The problem that this digital twin is trying to address…', last='…in the same spatial environment.',
+         overlays=[dict(at='00:04:42.9', anim='m06-street-shared', kicker='One street, many pictures of it',
+                        text='fragmented information brought into one shared street')]),
+    dict(title='What it’s worth', quote='Just because something is difficult to measure doesn’t mean it’s not important.',
+         tin='00:06:16.7', tout='00:07:08.8',
+         first='The value of a social digital twin for city…', last='…doesn’t mean it’s not important.'),
+    dict(title='Designing it for people',
+         quote='Focus on information, relationships and changes rather than details.',
+         tin='00:08:13.0', tout='00:10:57.6',
+         first='When designing a social digital twin…', last='…in their different types of devices.',
+         cutaway='m06-human-layer clip 3 over “feedback from residents… surveys, observations” (about 00:10:15)',
+         overlays=[dict(at='00:08:54.3', anim='m06-street-rhythms', kicker='How often does the twin update?',
+                        text='fences daily, deliveries weekly, clinic visits monthly')]),
+    dict(title='Thinking like an architect', quote='It’s equally important not to lose the relationships between those parts.',
+         tin='00:11:11.0', tout='00:12:16.0',
+         first='My background as an architect…', last='…they are part of the same system.'),
+    dict(title='Communication as translation',
+         quote='An engineer, a planner, a politician and a shop owner… don’t necessarily speak the same language.',
+         tin='00:12:21.6', tout='00:12:53.0',
+         first='Understanding stakeholders is an important part…', last='…and others through text.'),
+    dict(title='', quote='', card=False, tin='00:13:02.4', tout='00:13:31.0',
+         first='I often think about communication as a form of translation.',
+         last='…the ability to translate between different forms of knowledge.'),
+    dict(title='What it takes to succeed', quote='A social digital twin needs more than good technology to succeed.',
+         tin='00:13:38.8', tout='00:14:11.0',
+         first='A social digital twin needs more than good technology…', last='…will eventually lose credibility.',
+         overlays=[dict(at='00:13:43.0', kicker='Three conditions',
+                        text='Clear purpose · low threshold · it leads somewhere')]),
+    dict(title='', quote='', card=False, tin='00:14:21.0', tout='00:14:59.0',
+         first='One of the biggest challenges is working with human information.', last='…to actual decisions.',
+         overlays=[dict(at='00:14:48.6', kicker='Module 6.5', text='A digital twin needs organisational ownership')]),
+    dict(title='The skill to learn', quote='The ability to translate between disciplines.',
+         tin='00:15:14.5', tout='00:15:45.8',
+         first='Developing a social digital twin requires a broad mix of competences.',
+         last='…create a shared understanding of the problem.'),
+    dict(title='Better conversations', quote='The goal is to create a better shared understanding of the real one.',
+         tin='00:17:51.9', tout='00:18:36.5',
+         first='For me, the most interesting opportunity…', last='…a better shared understanding of the real one.'),
+]
+NAVID_LEFT_OUT = ('00:44–01:47 (how digital tools changed for architects; LLMs let them build their own), the '
+                  'interviewer’s questions and production talk (05:17–06:16, 07:09–08:13), and 16:08–17:44 (LLMs, '
+                  'natural-language interfaces and agents: “help us notice things and ask better questions”, offered '
+                  'to Module 7).')
+
+
 # ------------------------------------------------------------------ deck
 
 def build(out=os.path.join(HERE, 'module-06.pptx')):
@@ -300,8 +701,8 @@ def build(out=os.path.join(HERE, 'module-06.pptx')):
                 'm06-expert-lenses', ['', 'The first side is technology and money…', 'The second side is people…',
                                       'And the third side is the city…'], sel=range(4))
     d.bullets(1, 'How to watch this week', 'How to watch this week',
-              [[('Steve Brown: ', True), ('what makes the second twin cheaper than the first?', False)],
-               [('Navid Christensen: ', True), ('what does the twin miss about the people using it?', False)],
+              [[('Steve Brown: ', True), ('where should a twin start, and who pays for it?', False)],
+               [('Navid Christensen: ', True), ('what do people add to a twin, and what makes it succeed?', False)],
                [('Video 6.5: ', True), ('turn it into a roadmap for Capstone 2', False)],
                [('Capstone 1: ', True), ('due at the end of this week', False)],
                [('Capstone 2: ', True), ('opens this week, due end of week 7', False)]])
@@ -309,8 +710,9 @@ def build(out=os.path.join(HERE, 'module-06.pptx')):
     # 6.2 Steve Brown
     d.divider(2, 12)
     d.expert(2, 'Steve Brown', 'Steve Brown', 'Head of Digital Twins, Sweco',
-             'what makes the second twin cheaper than the first?')
-    d.interview(2, 'Steve Brown', 'Head of Digital Twins, Sweco', 10)
+             'where should a twin start, and who pays for it?')
+    d.interview_cut(2, 'Steve Brown', 'Head of Digital Twins, Sweco', STEVE_CUT, STEVE_VIDEO)
+    write_edit_list()
     d.animation(2, 'Twin 1 buys the platform', 'Twin 1 buys the platform', 'm06-cost-per-twin',
                 ['', 'The physics building reuses all of that…', 'And by building twenty…',
                  'That’s also the difference between a tactical twin and a strategic one…'])
@@ -318,11 +720,13 @@ def build(out=os.path.join(HERE, 'module-06.pptx')):
     # 6.3 Navid Christensen
     d.divider(3, 10)
     d.expert(3, 'Navid Christensen', 'Navid Christensen', 'Architect and methodology lead, White Arkitekter',
-             'what does the twin miss about people?')
-    d.interview(3, 'Navid Christensen', 'Architect and methodology lead, White Arkitekter', 9)
+             'what people add to a twin, and what it takes to succeed.')
+    d.interview_cut(3, 'Navid Christensen', 'Architect and methodology lead, White Arkitekter', NAVID_CUT, NAVID_VIDEO)
+    write_edit_list(os.path.join(HERE, '..', 'navid-edit-list.md'), NAVID_CUT, 'Navid Christensen',
+                    '`DTMOOC_NavidTranscript.vtt` (18:36)', NAVID_LEFT_OUT)
     d.animation(3, 'Silence is data too', 'Silence is data too', 'm06-human-layer',
                 ['', 'And both say everything’s fine…', 'But look at what people actually do…',
-                 'That’s what Navid calls silent data…', 'So you ask…'])
+                 'I’d call that silent data…', 'So you ask…'])
 
     # 6.4 Sharing with the city
     d.divider(4, 5)

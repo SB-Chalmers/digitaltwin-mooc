@@ -13,7 +13,7 @@
 > `[ANIM: scene clip]` plays the next clip of an animation on that slide.
 > This is a guide to talk from, not a text to read word for word. Say it your own way.
 
-> **Waiting on the transcripts:** the lead-outs in 6.2 and 6.3 are drafts written from the interview guides. Check them against what Steve and Navid actually said, and swap in their own words where they're better.
+> **Transcripts:** 6.2 is written from Steve's transcript (`DTMOOC_SteveTranscript.srt`, not in git). 6.3 is written from Navid's transcript (`DTMOOC_NavidTranscript.vtt`, not in git).
 
 ---
 
@@ -47,7 +47,7 @@ And the third side is the city. Robin, the energy planner at the city, wants the
 
 [SLIDE: How to watch this week] `[CAM: corner]`
 
-So as you watch the interviews, keep Alex's plan in mind and listen for one thing in each. With Steve: what makes the second twin cheaper than the first? With Navid: what does the twin miss about the people who use the building?
+So as you watch the interviews, keep Alex's plan in mind and listen for one thing in each. With Steve: where should a twin start, and who pays for it? With Navid: what do people add to a twin, and what does it take to succeed?
 
 Then in 6.5 we'll turn all of it into a roadmap, which is exactly what you need for the Plan and Roles parts of Capstone 2.
 
@@ -57,57 +57,97 @@ Two reminders. Capstone 1, your ontology, is due at the end of this week. And Ca
 
 ---
 
-## Video 6.2: Steve Brown, the Commercial Lens [~12 min]
+## Video 6.2: Steve Brown, the Commercial Lens [~16 min]
 
 [SLIDE: Steve Brown] `[CAM: corner]`
 
-**Lead-in (~20 s)**
+**Lead-in (~30 s)**
 
-Steve Brown leads digital twins at Sweco, and before that he was a CTO in manufacturing. You've already met his big idea in Module 5: twin the process, not the asset. Remember Lab 3, where every piece of equipment said OK and the room was still too hot when it was full. Most of Steve's work is on new projects at an engineering consultancy, not on buildings that have stood for fifty years like Alex's. So listen for two things: what it costs to plan a twin from day one instead of bolting it on later, and why he cares so much about the second twin.
+Steve Brown leads digital twins at Sweco. He started out as a mechanical engineer on Harrier jump jets, moved into computing, and was CTO at Capgemini in the Nordics before he went almost full time on digital twins around 2018. You've already met his big idea in Module 5: twin the process, not the asset. Remember Lab 3, where every piece of equipment said OK and the room was still too hot when it was full. Now listen for three things: where Steve thinks a twin should start, who pays for it, and who should own it.
 
-[INTERVIEW: Steve Brown, edited to ~10 min]
-`[CUTAWAY: m06-cost-per-twin 1–3 when Steve talks about tactical vs strategic, or the cost of the next twin]`
+[INTERVIEW: Steve Brown, edited to ~14 min in 8 clips with chapter cards; see `steve-edit-list.md`]
+`[CUTAWAY: m06-lifecycle-twin (30 s) from "it starts with the design processes" to "should start at the beginning" (~02:40–03:10)]`
+`[CUTAWAY: m06-cost-per-twin 2–3 when Steve says reuse and saving time are what make the business case stack up (~08:15)]`
+`[CUTAWAY: m06-cost-per-twin 4 on "funded at a strategic level, but bought in at a tactical level" (~13:22)]`
+`[CUTAWAY: m06-bridge-cameras (33 s) from "we've spotted failures in the positioning of security cameras" to "they just re-sited them" (~19:51–20:24)]`
+
+**Edit (from the transcript, 14:20 in total):** the exact in and out points, chapter cards and on-screen overlays are in `steve-edit-list.md` and on the interview slides of the deck. In short:
+
+| Keep | Timecode | What Steve says |
+|---|---|---|
+| Who he is | 00:00–00:43 | Harrier jets, computing, CTO at Capgemini, digital twins since about 2018 |
+| What is a twin? | 01:40–03:27 | A digital representation of reality, and reality starts long before the building: design, build, operate. "Digital twins often start at the end, which is the wrong place." |
+| Why AEC is different | 04:45–05:35 | Every project is still treated as unique, and more actors are involved: urban and transport planning. |
+| Twin the process | 07:24–08:39 | The same processes across disciplines, so focus on the differences instead of starting from scratch. Saving time is what makes a twin cost-effective. |
+| Who pays, who owns | 12:33–15:05 | Funded at a strategic level, bought in at a tactical level; only tactical makes another silo that dies. Then a strategic owner (for example a chief digital officer), IT to operate it, and in a federated twin each organisation owns its part. |
+| Where to start | 15:15–18:07 | Let the business case decide. Start with your existing tools' twin add-on, don't build it yourself, and plan the handover to the next phase. |
+| Mistakes and a save | 18:07–20:55 | 3D models on a map that nobody uses, a hand-updated building twin that falls behind, and a bridge project where the twin caught wrongly placed security cameras before go-live. |
+| The skill to learn | 20:55–22:02 | Systems thinking, and read up on model-based systems engineering. "It's not about the technology." |
+
+Left out: more career history (00:43–01:39), manufacturing vs AEC (03:27–04:45), how his definition evolved (05:35–07:24), and ontologies and knowledge graphs in depth (08:39–12:33), which Module 5 already covers. Steve's view on AI and LLMs (22:00–24:07) fits Module 7.
 
 [SLIDE: Twin 1 buys the platform] `[CAM: corner]`
 `[ANIM: m06-cost-per-twin 1]`
 
-**Lead-out (~1 min, check against transcript)**
+**Lead-out (~1.5 min)**
 
-So let's put that on Alex's plan. The chemistry twin was expensive, and most of that cost wasn't the chemistry building. It was the ontology, the data pipelines, and Sam and Alex learning how to do it.
+So let's put that on Alex's plan. Steve said something that's easy to miss: saving time is what makes the business case stack up. Look at the chemistry twin. It was expensive, and most of that cost wasn't the chemistry building. It was the ontology, the data pipelines, and Sam and Alex learning how to do it.
 
 `[ANIM: m06-cost-per-twin 2]`
 
-The physics building reuses all of that. Same ontology, same pipelines. So it costs a fraction.
+The physics building reuses all of that. Same ontology, same pipelines. That's Steve's point about focusing on the differences instead of starting from scratch every time. So it costs a fraction.
 
 `[ANIM: m06-cost-per-twin 3]`
 
-And by building twenty, a twin costs maybe a fifth of the first one. That's what Steve means by pushing the cost of the next twin towards zero.
+And by building twenty, a twin might cost a fifth of the first one.
 
 `[ANIM: m06-cost-per-twin 4]`
 
-That's also the difference between a tactical twin and a strategic one. A tactical twin fixes one problem in one building, and that can be the right call. A strategic twin is a platform every building plugs into. Alex's plan only makes sense as the second kind. And it only works if the ontology and pipelines are yours to reuse, which is something we'll come back to in Module 7.
+That's also the difference between a tactical twin and a strategic one. A tactical twin fixes one problem in one building. A strategic twin is a platform every building plugs into. Steve's advice is to fund it at the strategic level and win people over at the tactical level. For Alex, that means the director's budget and the estates team's day-to-day buy-in. Only the tactical half, and you get another silo that, in Steve's words, just costs money and eventually dies. And all of this only works if the ontology and pipelines are yours to reuse, which we'll come back to in Module 7. Steve suggests starting with the twin add-on in the tools you already use rather than building your own. That's fine for a first twin, as long as the ontology and the data stay yours.
 
-Alex had to bolt the twin onto a building from 1972. But the 2035 refit and the new wing are a chance to do it Steve's way: plan the sensors, the ontology and the handover into the design, so the new wing has a twin on the day it opens.
+Steve also said that digital twins often start at the end, which is the wrong place. Alex had to bolt the twin onto a building from 1972. But the 2035 refit and the new wing are a chance to do it Steve's way: plan the sensors, the ontology and the handover into the design, so the new wing has a twin on the day it opens.
+
+One thing about words. Steve uses "digital twin" for the whole lifecycle, including the design models. By the test from Module 1, his bridge project was a digital model before go-live: no live data flowed back yet. That doesn't make it less useful. It caught the camera mistakes before anyone had to fix them on site. It becomes a twin once the live data starts coming back.
 
 ---
 
-## Video 6.3: Navid Christensen, the People Lens [~10 min]
+## Video 6.3: Navid Christensen, the People Lens [~14 min]
 
 [SLIDE: Navid Christensen] `[CAM: corner]`
 
-**Lead-in (~20 s)**
+**Lead-in (~30 s)**
 
-Navid Christensen is an architect and methodology lead at White Arkitekter, and he works on the Malmö Generate District, a district that's still being designed and built. He'll push back on some of what we said in Modules 1 and 2. He doesn't even like the word "digital twin". That's fine. Listen for what a twin misses about people, and what it should know before anyone moves in.
+Navid Christensen is an architect, trained at the Royal Academy in Copenhagen, and he's always been the one in the room who likes the software. His project is a street in Malmö that's being rebuilt from a car street into a bicycle street, so it's a construction project with shops, residents, a clinic and thousands of cyclists who all still need to get through while it happens. Steve talked about the business. Navid talks about the people. Listen for two things: what people add to a twin, and what it takes for a twin like that to succeed.
 
-[INTERVIEW: Navid Christensen, edited to ~9 min]
-`[CUTAWAY: m06-human-layer 3–4 when Navid talks about silent data]`
+[INTERVIEW: Navid Christensen, edited to ~12.5 min in 14 clips with 10 chapter cards; see `navid-edit-list.md`]
+`[CUTAWAY: m06-street-shared (32 s) from "plenty of information in and about the street" to "the same language in the same spatial environment" (~04:43–05:15)]`
+`[CUTAWAY: m06-street-rhythms (24 s) over the daily, weekly and monthly updates (~08:54–09:18)]`
+`[CUTAWAY: m06-human-layer 3 when Navid lists feedback from residents, surveys and observations (~10:15)]`
+
+**Edit (from the transcript, 12:22 in total):** the exact in and out points, chapter cards and overlays are in `navid-edit-list.md` and on the interview slides of the deck. The recording includes the interviewer's questions and some production talk, which are all cut. In short:
+
+| Keep | Timecode | What Navid says |
+|---|---|---|
+| Who he is | 00:00–00:44 | Architect, Royal Academy in Copenhagen; twins connect the physical environment, information and people. |
+| People are part of the system | 01:47–02:48 | A city is also a system of people, relationships and experiences. "The human perspective is not really an additional layer on top of the digital twin." |
+| Scales | 03:00–03:38 | City, campus, neighbourhood, street: each needs its own interface. At street scale it's pedestrians, cyclists and shop owners "on a normal Wednesday". |
+| The Malmö street | 03:50–05:15 | Car street to bicycle street, many stakeholders. The problem isn't missing information; it's fragmented between organisations. |
+| What it's worth | 06:16–07:09 | Shared understanding, earlier signals instead of waiting for conflict. Trust, belonging and safety are hard to measure, but still important. |
+| Designing it for people | 08:13–10:58 | Less detail, more relationships and change. Updates daily (where the fences go tomorrow), weekly (deliveries), monthly (patients to the clinic). Sources include GIS and sensors, but also residents' feedback, surveys and observations, simplified so citizens can use them on their phones. |
+| Thinking like an architect | 11:11–12:16 | Break the problem into parts without losing the relationships between them. |
+| Translation | 12:21–13:31 | An engineer, a planner, a politician and a shop owner don't speak the same language. Communication is translation. |
+| What it takes, what gets in the way | 13:38–14:59 | A clear purpose, a low threshold, and participation that leads somewhere. Human information is messy, a platform can look representative when it isn't, and it needs organisational ownership. |
+| The skill to learn | 15:14–15:46 | Translating between disciplines. |
+| Better conversations | 17:51–18:36 | Not a perfect copy of the city, but "a better shared understanding of the real one". |
+
+Left out: how digital tools changed for architects (00:44–01:47), and his view on LLMs and agents (16:08–17:44, "help us notice things and ask better questions"), which fits Module 7.
 
 [SLIDE: Silence is data too] `[CAM: off]`
 `[ANIM: m06-human-layer 1]`
 
-**Lead-out (~1 min, check against transcript)**
+**Lead-out (~1.5 min)**
 
-Let's try Navid's idea on our campus. Alex's twin has a physical layer and a digital layer.
+Let's try Navid's idea on our campus. He said the human perspective isn't a layer on top of the twin. It's part of the system the twin is trying to represent. Alex's twin has a physical side and a digital side.
 
 `[ANIM: m06-human-layer 2]`
 
@@ -119,19 +159,17 @@ But look at what people actually do. Students avoid the study area because it's 
 
 `[ANIM: m06-human-layer 4]`
 
-That's what Navid calls silent data. No sensor logs a choice that was never made. The twin can't see it, because there's nothing to measure.
+I'd call that silent data. No sensor logs a choice that was never made. Navid's version is a warning: a platform can look as if everyone is represented, when only some groups are taking part. The students who walked away aren't in the complaints log.
 
 `[ANIM: m06-human-layer 5]`
 
-So you ask. A two-question survey, a walk-through with students. It's not glamorous, but it puts the people back in the twin.
+So you ask. A two-question survey, a walk-through with students. And then Navid's third condition: participation has to lead somewhere. If students fill in the survey and nothing changes, they stop answering.
 
 `[CAM: corner]`
 
-This doesn't break the three-part model from Module 1. The physical entity, the replica and the connection are still there. It's a reminder that the people in the building are part of the physical side too, and they don't always show up in the data.
+This doesn't break the three-part model from Module 1. The physical entity, the replica and the connection are still there. The people in the building are part of the physical side, and they don't always show up in the data.
 
-And you don't have to wait until people move in. For the new wing in 2035, the cheapest time to ask is at the design brief, before the layout is fixed. That's the kind of question Navid works on, in a district that's still being built.
-
----
+And notice when Navid's twin is busiest: during the works. Where the fences go tomorrow, how deliveries get through this week. The 2035 refit will be the same. For months, students and staff will need to know which entrance is closed and which route is open. That's a twin for the construction phase, built for the people who live with it, and it's worth asking for at the design brief, along with what the new wing's users actually need.
 
 ## Video 6.4: Sharing with the City [~5 min]
 
@@ -197,7 +235,7 @@ And phase five, federate. Share through the city's data space. Robin and someone
 [SLIDE: Who owns it, who runs it] `[CAM: off]`
 `[ANIM: m06-who-owns-who-runs 1]`
 
-Look at who's on that roadmap, because owning a twin and running it aren't the same job. The estates director owns it: sets priorities, signs the budget and answers for it.
+Look at who's on that roadmap, because owning a twin and running it aren't the same job. The estates director owns it: sets priorities, signs the budget and answers for it. Steve suggested a chief digital officer as the owner and IT to run it. On a campus, estates is closer to the buildings, so here it's the estates director and Alex's team, with Sam from the digital team building it. Different names, same split.
 
 `[ANIM: m06-who-owns-who-runs 2]`
 
@@ -247,7 +285,7 @@ Before you go: the reflection questions for this module are required, so please 
 
 `[CAM: full]`
 
-Next week is the last module. Alex's director reads the roadmap, likes it, and asks one more question: can we put ChatGPT on it? See you there.
+Next week is the last module. Alex's director reads the roadmap, likes it, and asks one more question: can we put an AI assistant on it? See you there.
 
 [SLIDE: Module 6 outro] `[CAM: off]`
 
@@ -258,18 +296,18 @@ Next week is the last module. Alex's director reads the roadmap, likes it, and a
 | Video | Section | Duration | Camera |
 |-------|---------|----------|--------|
 | 6.1 | Alex's Proposal | 3 min | Full camera to open and close, corner over the lenses |
-| 6.2 | Steve Brown | 12 min | Corner lead-in; interview; corner lead-out over the cost curve |
-| 6.3 | Navid Christensen | 10 min | Corner lead-in; interview; human layer slide only, corner to close |
+| 6.2 | Steve Brown | 16 min | Corner lead-in; interview; corner lead-out over the cost curve |
+| 6.3 | Navid Christensen | 14 min | Corner lead-in; interview; human layer slide only, corner to close |
 | 6.4 | Sharing with the City | 5 min | Corner; the data space slide only; full camera to close |
 | 6.5 | From Insights to a Roadmap | 6 min | Roadmap and team slide only; corner for "your turn" |
 | 6.6 | Recap | 2 min | Lenses slide only, corner, full camera for the hand-off to Module 7 |
 | | **Total** | **~38 min** | |
 
-- **Interviews:** edit Steve to about 10 minutes and Navid to about 9. Use the animations as cutaways where the topic matches. The lead-ins and lead-outs are recorded separately.
+- **Interviews:** edit Steve to about 14 minutes (`steve-edit-list.md`) and Navid to about 12.5 (`navid-edit-list.md`). Use the animations as cutaways where the topic matches. The lead-ins and lead-outs are recorded separately.
 - **Dessislava Petrova-Antonova** dropped out. Video 6.4 replaces her interview with a presenter-led video on data spaces. Her 2024 paper with Jorge Gil and Graham Kemp stays in the readings (required reading 2, for video 6.4).
 - **Callbacks:** M1 shadow before twin (roadmap 2 to 3) and "who pays" (Steve); M2 federated twins and the handover rule (6.4, 6.5); M3 data quality (gate 2); M4 Robin's district heating request (6.4); M5 "twin the process" and ontology reuse (Steve). Forward: M7.3 approval before AI acts (gate 3), M7.4 lock-in (Steve's lead-out), M7.5 data spaces and the Data Act (6.4), M7.6 "have a roadmap, and people who own it" (6.5).
 - **Recurring case:** Alex, Sam and Robin (they/them); the chemistry building, AHU-2, Labs 1 to 6, the study area on level 2.
 
 ---
 
-*Script version: 2.1 (AEC: new-build framing; interview lead-outs still to check) · Last updated: 1 November 2026*
+*Script version: 2.4 (6.2 and 6.3 from the transcripts, with edit lists) · Last updated: 5 November 2026*

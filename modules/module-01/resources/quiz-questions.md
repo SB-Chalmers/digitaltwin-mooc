@@ -9,7 +9,7 @@ Two quizzes, both written against the Module 1 learning outcomes and the v5.1 sc
 | Attempts | Unlimited | Up to 3 |
 | Feedback | Explanation after each answer | Score after each attempt; explanations after the last attempt |
 
-**How the graded pool works.** Each graded slot (G1 to G5) has two versions, a and b (G1 has a third, c, set on a construction site), that test the same outcome at the same level with a different scenario. Each attempt draws one version per slot, so a learner sees five questions and the attempts differ. Shuffle the answer options, except where a question says *Keep the options in this order*.
+**How the graded pool works.** Each graded slot (G1 to G5) has two versions, a and b (G1 has a third, c, set on a construction site), that test the same outcome at the same level with a different scenario. Each attempt draws one version per slot, so a learner sees five questions and the attempts differ. Don't shuffle the answer options: the explanations refer to them by letter, and the correct letters are already balanced across the pool. When a question asks for the negative or the opposite (not, least, on site rather than in the cloud), that word is in bold so it can't be missed.
 
 **Learning outcomes**
 - MLO1.1: Explain why digital twins are relevant in AEC, and when they are not (supports LO1, LO4)
@@ -57,7 +57,7 @@ D) How often data must flow depends on what the twin is used for
 
 ### P4. When a twin isn't worth it (MLO1.1 · Understand)
 
-**Which of these is least likely to need a digital twin?**
+Which of these is **least** likely to need a digital twin?
 
 A) A storage shed with no mechanical systems
 B) A hospital's ventilation system
@@ -85,7 +85,7 @@ D) A digital twin, because it's accurate
 
 **Strain gauges on a road bridge send readings every ten minutes to a dashboard. When the readings look unusual, the engineers decide whether to send out an inspection team. What is this system?**
 
-A) A digital twin, because the engineers act on what the readings show
+A) A digital twin, because the engineers act on what the readings show them
 B) A digital model, because nothing is sent back to the bridge
 C) It can't be classified without a 3D model of the bridge
 D) A digital shadow: data flows in automatically, people decide and act
@@ -105,7 +105,7 @@ D) It can't be classified until we know the update rate
 
 ### G1c. The site progress dashboard (MLO1.3 · Apply)
 
-**On a construction site, a scanning robot walks the floors every week and uploads its scan automatically. A platform compares each scan with the design BIM and flags anything out of place, such as a duct hung 120 mm too low. The site manager decides whether it gets fixed before the ceiling is closed. What is this system?**
+**A robot scans a building site every week and uploads the scan automatically. Software compares each scan with the design BIM and flags problems, such as a duct hung 120 mm too low. The site manager decides what gets fixed before the ceiling is closed. What is this system?**
 
 A) A digital twin, because the scan is compared with the design automatically
 B) A digital shadow: scans flow in automatically, people decide on fixes
@@ -171,7 +171,7 @@ D) A landmark city hall whose detailed 3D model would impress visitors
 
 ### G4b. When simpler is enough (MLO1.1 · Evaluate)
 
-**Alex is asked to consider a twin for each of these. Which one is the best case for not building a twin?**
+Alex is thinking about a twin for each of these. Which one does **not** need a twin?
 
 A) The chemistry building's ventilation, which uses about three times the campus median energy
 B) The campus heating plant, whose schedule affects all twenty buildings

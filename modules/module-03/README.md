@@ -28,7 +28,7 @@ By the end of this module you will be able to:
 ## Activities
 
 - [Readings](resources/readings.md): about an hour
-- Discussion forum: sketch the stack for an asset you know
+- Discussion forum: one thing to measure, who uses it, and the hardest layer
 - [Practice quiz and graded quiz 3](resources/quiz-questions.md): 5 questions each; the graded quiz allows up to 3 attempts
 
 ## Files

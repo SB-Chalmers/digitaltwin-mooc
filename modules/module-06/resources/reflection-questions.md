@@ -14,10 +14,10 @@ Module 6 has no graded quiz. Instead there's a short written reflection, which i
 ## Reflection (submit all four)
 
 ### R1. Steve's lens (MLO6.1)
-Steve argues that the first twin is mostly research and development, and the value comes from making the next one cheaper. Is your capstone twin a tactical twin (one building, one problem) or a strategic one (a platform others plug into)? What would have to be reused for the second one to cost less?
+Steve argues that a twin should be funded at a strategic level but bought in at a tactical level, and that reuse is what makes the business case stack up. Is your capstone twin a tactical twin (one building, one problem) or a strategic one (a platform others plug into)? Who would fund it, who would need to buy in, and what would be reused for the second one?
 
 ### R2. Navid's lens (MLO6.1, MLO6.2)
-Name one thing in your capstone case that people do, or don't do, that no sensor would record. How would you find out about it, and how would it change your design?
+Name one thing in your capstone case that people do, or don't do, that no sensor would record. How would you find out about it, and what would make the people you ask see that their answer led somewhere?
 
 ### R3. Sharing with the city (MLO6.2)
 Think of an organisation outside your own that would ask for data from your twin, the way Robin asked for the campus's heat demand. What would you share, what would you refuse, and what rule decides it?

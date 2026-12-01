@@ -105,7 +105,7 @@ The EU Energy Performance of Buildings Directive, recast in 2024.
 Boxes for entities, named lines for relations, marks for cardinality.
 
 **ETL** · *Module 5, video 5.6*  
-Extract, transform, load; the path data takes into the twin.
+Extract, transform, load: moving data from a source system into the twin through a mapping. Needed when the source doesn't share the twin's vocabulary, so each mapping is upkeep.
 
 **EU AI Act** · *Module 7, video 7.3*  
 The EU regulation that sets risk-based rules for AI; high-risk uses need human oversight, logging and documentation.

@@ -285,7 +285,7 @@ Next week, someone new knocks on the door. Robin, an energy planner at the city,
 
 [SLIDE: Before you move on] `[CAM: corner]`
 
-Before that: the readings, the practice quiz, and the discussion. Pick a building, a bridge or a building site you know, and sketch its stack: what you'd sense, where the data goes, and which layer you'd find hardest. Then the graded quiz. Three attempts, as before.
+Before that: the readings, the practice quiz, and the discussion. Pick a building you know. What would you measure, who would use it, and which layer would be hardest? Then the graded quiz. Three attempts, as before.
 
 [SLIDE: Module 3 outro] `[CAM: off]`
 

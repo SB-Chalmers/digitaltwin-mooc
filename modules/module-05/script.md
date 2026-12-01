@@ -48,7 +48,7 @@ In Module 2 we said an integrated twin shares one vocabulary, an ontology. This 
 
 ---
 
-## Video 5.2: What an Ontology Is [~5 min]
+## Video 5.2: What Is an Ontology? [~5 min]
 
 [SLIDE: One adapter per pair] `[CAM: off]`
 
@@ -60,7 +60,7 @@ Then a new analytics tool comes along, and it needs to talk to all six. That's s
 
 The other way is to agree on one shared vocabulary, and map each system to it once. The new tool costs one mapping, not six. Adapters grow with the square of the number of systems. Mappings just grow with the number.
 
-[SLIDE: What an ontology is] `[CAM: off]`
+[SLIDE: What is an ontology?] `[CAM: off]`
 
 That shared vocabulary is an ontology. So what's actually in one? Let's build it up for Lab 3.
 
@@ -188,15 +188,15 @@ So Sam has an ontology. Without data, it's just a vocabulary. Let's connect the 
 
 Here's Sam's platform. The ontology's already there. On the left, the sources: the BIM, the BMS, the booking system and the campus app. Sam connects them one at a time, and each one fills in part of the graph. And watch the comfort measure for Lab 3, hours over 24 degrees while occupied, fill in as the sources arrive. That's the process from video one, now with real numbers.
 
-[SLIDE: Extract, transform, load] `[CAM: off]`
+[SLIDE: Mapping what's already there] `[CAM: off]`
 
-What happens to each piece of data on the way in has a name: extract, transform, load. ETL.
-
-Let's follow Tuesday's complaint. Extract: it comes out of the campus app as a bit of text, a time and a building. Transform: Sam's mapping turns "the lab next to the stairs, floor two" into Room C3.012, turns the local time into UTC, and makes it a Complaint about that room. Load: it lands in the twin as a node on the same room as the temperature readings.
+None of these systems was built to speak Sam's ontology. So each one needs a mapping on the way in. Let's follow Tuesday's complaint. First it comes out of the campus app as a bit of text, a time and a building. Then Sam's mapping turns "the lab next to the stairs, floor two" into Room C3.012, turns the local time into UTC, and makes it a Complaint about that room. Finally it lands in the twin as a node on the same room as the temperature readings.
 
 And the temperature reading takes the same trip. It comes out of the BMS as "Lab 3, 80.8 °F" and arrives as an observation of 27.1 °C on room C3.012.
 
-Those mappings are part of the twin. When a source system changes, someone has to update them, and in the next module you'll meet the role that does that.
+In industry you'll hear this called ETL: extract, transform, load. But be honest about what it is. Every mapping exists because a source system doesn't share the twin's vocabulary. Each one is a bit of debt. When the source changes, someone has to fix it, and in the next module you'll see what that does to the cost of a twin.
+
+So on an existing campus, mapping is the fallback, not the goal. The better path is to stop the debt at the source. For the 2035 refit, Sam asks the design team and the contractor to hand over sensor points already tagged with the ontology, and an IFC model that uses the shared definitions in bSDD. Then most of these mappings never have to be written. It's Module 2's handover rule again, with one more line: hand it over in the twin's language.
 
 [SLIDE: Personal data] `[CAM: corner]`
 
@@ -281,7 +281,7 @@ Next week Alex wants to take this to all twenty buildings. We'll test the plan w
 | Video | Section | Duration | Camera |
 |-------|---------|----------|--------|
 | 5.1 | Lab 3 Is Too Hot Again | 3 min | Full camera to open and close, corner over the story |
-| 5.2 | What an Ontology Is | 5 min | Slide only: three animations |
+| 5.2 | What Is an Ontology? | 5 min | Slide only: three animations |
 | 5.3 | The Method | 5 min | Slide only, corner for the five steps |
 | 5.4 | Drawing It | 4 min | Slide only, corner for the standards |
 | 5.5 | Beyond the Asset | 3 min | Slide only, corner for the closing line |
@@ -290,7 +290,7 @@ Next week Alex wants to take this to all twenty buildings. We'll test the plan w
 | 5.8 | Recap and the Capstones | 2 min | Corner, full camera for the sign-off |
 | | **Total** | **~31 min** | |
 
-- **Animations** (resources/media/animations/): m05-one-room-three-names (5.1, its last clip "nothing is broken"); m05-integration, m05-what-is-ontology, m05-ontologies-bend (5.2); m05-tables-or-tasks, m05-five-steps, m05-from-processes (5.3); m05-reading-an-erd, m05-dont-start-from-scratch (5.4); m05-process-centric (its last clip is the 2035 refit: design, build, operate), m05-services-and-domains (5.5); m05-mock-platform, m05-etl, m05-data-quality, m05-batch-streaming (5.6); m05-ai-grounded, m05-ai-drafts-you-check (5.7); m05-same-steps-elsewhere is used by the Capstone 1 video (modules/capstones). m05-versions is optional and not in the deck.
+- **Animations** (resources/media/animations/): m05-one-room-three-names (5.1, its last clip "nothing is broken"); m05-integration, m05-what-is-ontology, m05-ontologies-bend (5.2); m05-tables-or-tasks, m05-five-steps, m05-from-processes (5.3); m05-reading-an-erd, m05-dont-start-from-scratch (5.4); m05-process-centric (its last clip is the 2035 refit: design, build, operate), m05-services-and-domains (5.5); m05-mock-platform, m05-etl ("Mapping what's already there"), m05-data-quality, m05-batch-streaming (5.6); m05-ai-grounded, m05-ai-drafts-you-check (5.7); m05-same-steps-elsewhere is used by the Capstone 1 video (modules/capstones). m05-versions is optional and not in the deck.
 - **Case facts** (keep consistent): Lab 3 = BMS "Lab 3", BIM "Room C3.012", booking "CHEM-2.12", the campus app's free text; city model "Building 7". Lab 3 is on floor two and is supplied by AHU-2 (AHU-2 serves Labs 1–6). Lab 3 overheats when booked full (27 °C in Module 3). Fume cupboards are in Labs 2 and 5. Room C3.020 is the 2019-refit study space with no sensor. Comfort measure: hours over 24 °C while occupied.
 - **Callbacks:** Module 2 (integrated twins share one vocabulary); Module 3 (sensor quality, Sam's platform, "the AI also needs to know what things are"); Module 4 (the three names, Robin and district heating); Module 6 (reuse and cost per twin, the person who maintains mappings); Module 7 (swap the AI, data about people).
 - **Dropped:** the generic office building, the "social layer", the city-scale ERD slides, and DTDL and the scale table (now in the readings).

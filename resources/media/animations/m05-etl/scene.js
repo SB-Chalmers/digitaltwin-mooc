@@ -1,8 +1,11 @@
-// M05 · ETL: extract, transform, load — video 5.6, slide "Extract, transform, load".
+// M05 · Mapping what's already there (ETL) — video 5.6, slide "Mapping what's already there".
+// ETL is framed as the fallback: every mapping is upkeep. The last clip shows the goal, data handed over
+// in the twin's language at the 2035 refit, so there's nothing to map.
 // Follow one occupant complaint from the campus app through the pipeline until it is a Complaint about Room C3.012
 // in the twin's graph; then the BMS reading ("Lab 3", 80.8 °F) lands on the same room as a 27.1 °C Observation.
 // Room ID C3.012 matches Module 4 and the 5.1 hook (m05-one-room-three-names).
-// Clips: 1 five sources; 2 extract one raw reading; 3 transform it to the ontology; 4 load, and the rest follow.
+// Clips: 1 five sources; 2 extract one raw reading; 3 transform it to the ontology; 4 load: a mapping to maintain;
+// 5 at the source: the refit hands over data already in the twin's language.
 
 const root = $('root');
 
@@ -76,8 +79,10 @@ const reading = chip(root, 0, 0, 'Tue 13:10 UTC', { size: 26, fill: C.tealLt, co
 const streams = srcs.slice(1).map(s => packets(root, 2, C.purp[0]));
 // what stays on screen: the mapping that every reading goes through
 const mapCard = svg('g', {}, root);
-card(mapCard, 690, 250);
-text(mapCard, 32, 54, 'One mapping, every complaint', 't30i', { style: 'font-weight:700' });
+card(mapCard, 690, 290);
+text(mapCard, 32, 54, 'A mapping to maintain', 't30i', { style: 'font-weight:700' });
+const debt = svg('g', {}, mapCard);
+chip(debt, 186, 256, 'breaks if the app changes', { size: 20, fill: C.amberLt, color: C.ink });
 FIELDS.forEach(([lab, raw, clean], i) => {
   text(mapCard, 32, 112 + i * 50, raw, '', { style: 'font-size:22px;font-weight:600;font-family:ui-monospace,Menlo,monospace' });
   text(mapCard, 350, 112 + i * 50, '→', 't30', { style: 'font-weight:700' });
@@ -89,12 +94,22 @@ const clips = [
   { name: 'Five sources', end: 2.8 },
   { name: 'Extract', end: 5.6 },
   { name: 'Transform', end: 10.0 },
-  { name: 'Load', end: 15.4 },
+  { name: 'Load: a mapping to maintain', end: 15.4 },
+  { name: 'Better: at the source', end: 20.6 },
 ];
+
+// ---------------------------------------------------------------- 5 · the goal: handed over in the twin's language
+const src5 = svg('g', {}, root);
+card(src5, 690, 250);
+text(src5, 32, 54, 'The 2035 refit: in the twin’s language', 't30i', { style: 'font-weight:700' });
+['sensor points arrive tagged with the ontology', 'the IFC model uses bSDD’s shared definitions', 'nothing to map, nothing to maintain'].forEach((l, i) => {
+  const g = svg('g', { transform: `translate(40 ${110 + i * 48})` }, src5);
+  ICON.check(svg('g', { transform: 'translate(8 -8)' }, g), C.teal, 14);
+  text(g, 36, 0, l, 't24', { style: `font-weight:${i === 2 ? 800 : 600};fill:${i === 2 ? C.teal : C.ink};font-size:25px` });
+});
 
 function render(t) {
   srcs.forEach((s, i) => reveal(s.g, E.p(t, 0.2 + i * 0.25, 0.5, E.out), 14, `translate(40 ${s.y})`));
-  stageG.setAttribute('opacity', E.p(t, 1.0, 0.5));
   srcs[0].box.setAttribute('stroke', t > 3.0 && t < 10.6 ? C.purple : C.hair);
   srcs[0].box.setAttribute('stroke-width', t > 3.0 && t < 10.6 ? 4 : 2);
 
@@ -131,7 +146,10 @@ function render(t) {
   });
   reveal(reading, E.p(t, 11.6, 0.4, E.out), 8, `translate(${gnodes.sat.x} ${gnodes.sat.y + 62})`);
   reveal(ifc, E.p(t, 13.4, 0.4, E.out), 8, `translate(${gnodes.obs.x - 110} ${gnodes.obs.y - 62})`);
-  reveal(mapCard, E.p(t, 11.8, 0.5, E.out), 16, 'translate(440 190)');
+  reveal(mapCard, E.p(t, 11.8, 0.5, E.out) * (1 - E.p(t, 15.6, 0.5)), 16, 'translate(440 190)');
+  pop(debt, E.p(t, 13.6, 0.4, E.back), 0, 0);
+  reveal(src5, E.p(t, 16.2, 0.6, E.out), 16, 'translate(440 190)');
+  stageG.setAttribute('opacity', E.p(t, 1.0, 0.5) * (1 - 0.6 * E.p(t, 15.8, 0.5)));
   streams.forEach((ps, i) => {
     const sy = srcs[i + 1].cy;
     const path = [[40 + SW + 10, sy], [560, sy], [1000, 560], [1200, 470]];

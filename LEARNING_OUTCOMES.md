@@ -200,7 +200,7 @@ Upon successful completion of this MOOC, participants will be able to:
 - 🤖 MLO7.2: Evaluate the benefits and risks of using LLMs in a digital twin, including how far AI should decide, cloud versus local models, accountability and cost (supports LO9)
 
 **Key Topics:**
-- Storyline: "Can we put ChatGPT on the campus twin?"
+- Storyline: "Can we put an AI assistant on the campus twin?"
 - 🤖 LLMs in 2026: what they can do for a twin, and why they need clean data and an ontology
 - 🤖 AI as the decision layer: levels of autonomy, accountability, security, ethics, EU AI Act
 - Cloud versus local LLMs, falling hardware and software costs, open hardware and software, vendor lock-in

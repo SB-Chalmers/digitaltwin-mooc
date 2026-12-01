@@ -2,7 +2,7 @@
 
 **Week 7 · six short videos, about 24 minutes · plus readings, a forum post and two quizzes · Capstone 2 is due this week**
 
-Alex's director has heard about AI and asks: "Can we put ChatGPT on the campus twin?" Module 7 takes that question apart: what LLMs can do for a twin today, whether the AI should be allowed to decide, who owns and controls it, and what EU rules will ask of buildings anyway. It ends with what lasts when all of that changes, which is also the recap of the course.
+Alex's director has heard about AI and asks: "Can we put an AI assistant on the campus twin?" Module 7 takes that question apart: what LLMs can do for a twin today, whether the AI should be allowed to decide, who owns and controls it, and what EU rules will ask of buildings anyway. It ends with what lasts when all of that changes, which is also the recap of the course.
 
 ## Learning outcomes
 
@@ -15,7 +15,7 @@ By the end of this module you will be able to:
 
 | | Video | Length | What it covers |
 |---|---|---|---|
-| 7.1 | The question | 2 min | "Can we put ChatGPT on the campus twin?" and the five questions behind it |
+| 7.1 | The question | 2 min | "Can we put an AI assistant on the campus twin?" and the five questions behind it |
 | 7.2 | What AI can do today | 5 min | LLMs in 2026; a week with an AI assistant; why it needs good data and an ontology |
 | 7.3 | Should the AI decide? | 5 min | AI as the decision layer; four levels of autonomy; accountability, security, ethics; the EU AI Act |
 | 7.4 | Who owns your twin? | 5 min | Cloud or local LLMs; tokens and maintainability; cheaper hardware and software; open vs locked in |

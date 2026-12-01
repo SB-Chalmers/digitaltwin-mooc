@@ -288,13 +288,13 @@ terms:
   definition: Model the process a building supports (with its purpose and measure), not only the assets in it.
 - term: Ontology
   module: 5
-  slide: What an ontology is
+  slide: What is an ontology?
   says: [ontology]
   definition: A shared, written-down vocabulary of the kinds of things in a domain (classes), how they relate (properties) and the rules they follow.
   source: noy2001
 - term: Class, property and rule
   module: 5
-  slide: What an ontology is
+  slide: What is an ontology?
   says: [classes, properties, rules]
   definition: A kind of thing (Room); a link between things or a value on a thing (a booking is for a room); something that must hold and can be checked.
   chip: false          # same slide as ontology; glossary only
@@ -330,12 +330,12 @@ terms:
   definition: An ontology filled with real instances and data.
 - term: ETL
   module: 5
-  slide: Extract, transform, load
+  slide: Mapping what's already there
   says: [extract, transform, load]
-  definition: Extract, transform, load; the path data takes into the twin.
+  definition: "Extract, transform, load: moving data from a source system into the twin through a mapping. Needed when the source doesn't share the twin's vocabulary, so each mapping is upkeep."
 - term: Mapping
   module: 5
-  slide: Extract, transform, load
+  slide: Mapping what's already there
   says: [mapping]
   definition: The rule that turns a field in a source system into a class or property in the ontology.
   chip: false          # same slide as ETL; glossary only
@@ -394,7 +394,7 @@ terms:
 - term: LLM (large language model)
   label: Large language model
   module: 7
-  slide: Can we put ChatGPT on the campus twin?
+  slide: Can we put an AI assistant on the campus twin?
   says: [large language models]
   definition: An AI model trained on large amounts of text that can read and write language and code, and increasingly use tools.
 - term: AI agent

@@ -9,7 +9,7 @@ Two quizzes, both written against the Module 3 learning outcomes and the v2.0 sc
 | Attempts | Unlimited | Up to 3 |
 | Feedback | Explanation after each answer | Score after each attempt; explanations after the last attempt |
 
-**How the graded pool works.** Each graded slot (G1 to G5) has two versions, a and b, that test the same outcome at the same level with a different scenario. Each attempt draws one version per slot, so a learner sees five questions and the attempts differ. Shuffle the answer options, except where a question says *Keep the options in this order*.
+**How the graded pool works.** Each graded slot (G1 to G5) has two versions, a and b, that test the same outcome at the same level with a different scenario. Each attempt draws one version per slot, so a learner sees five questions and the attempts differ. Don't shuffle the answer options: the explanations refer to them by letter, and the correct letters are already balanced across the pool. When a question asks for the negative or the opposite (not, least, on site rather than in the cloud), that word is in bold so it can't be missed.
 
 **Learning outcomes**
 - MLO3.1: Identify core enabling technologies for digital twins (supports LO5)
@@ -130,7 +130,7 @@ D) Nothing, because forecasts aren't used to control anything
 
 ### G3a. Edge or cloud? (MLO3.1, MLO3.2 · Apply)
 
-**Which task belongs on site (at the edge) rather than in the cloud?**
+Which task should run **on site** (at the edge), not in the cloud?
 
 A) Comparing energy use per square metre across twenty buildings
 B) Training a forecasting model on last year's data
@@ -141,7 +141,7 @@ D) Boosting extract within seconds when a fume cupboard loses airflow
 
 ### G3b. The weekly site scan (MLO3.1, MLO3.2 · Apply)
 
-**During the 2035 refit, the contractor scans the building site every week, and each scan is tens of gigabytes. Which of these tasks belongs in the cloud rather than on site?**
+During the 2035 refit, the contractor scans the building site every week, and each scan is tens of gigabytes. Which of these tasks should run **in the cloud**, not on site?
 
 A) Keeping Lab 5's extract running if the network goes down
 B) Comparing each week's scan with the design BIM

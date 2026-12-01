@@ -37,7 +37,7 @@ buildingSMART International. *Industry Foundation Classes (IFC).* https://www.bu
 
 ## Discussion forum
 
-Pick a building, a bridge, a building site or another asset you know. Sketch its stack: what you'd sense, how it gets connected, where the data lives, what you'd analyse and who would see it. Which layer would be hardest, and why? Reply to one other post with one thing you'd add or change.
+Pick a building or another asset you know. Name one thing you'd measure, and who would use that data. Which of the five layers would be hardest to get right, and why? Reply to one other post.
 
 ## Key terms
 

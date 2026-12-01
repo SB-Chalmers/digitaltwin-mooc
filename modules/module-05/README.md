@@ -20,11 +20,11 @@ By the end of this module you will be able to:
 | | Video | Length | What it covers |
 |---|---|---|---|
 | 5.1 | Lab 3 is too hot again | 3 min | One room, four names; every asset OK but the comfort process failing; "twin the process, not the asset" |
-| 5.2 | What an ontology is | 5 min | Adapters versus one shared vocabulary; classes, properties and rules (the rule that catches Room C3.020); why ontologies last |
+| 5.2 | What is an ontology? | 5 min | Adapters versus one shared vocabulary; classes, properties and rules (the rule that catches Room C3.020); why ontologies last |
 | 5.3 | The method | 5 min | Tables or processes; the five steps (process, questions, concepts, diagram, data and check); four occupant processes |
 | 5.4 | Drawing it | 4 min | Reading an ERD with the process at the centre; reusing BOT, Brick, SOSA and RealEstateCore; standards you'll meet |
 | 5.5 | Beyond the asset | 3 min | The same idea at city scale; services; sharing heat demand with Robin |
-| 5.6 | Getting data in | 5 min | Sam's platform; ETL with a complaint; personal data; four quality traps; batch or streaming |
+| 5.6 | Getting data in | 5 min | Sam's platform; mapping what's already there (ETL as the fallback, tagging at the source as the goal); personal data; four quality traps; batch or streaming |
 | 5.7 | AI on top of the twin | 4 min | A student's question, with and without the graph; AI drafts an ontology, people check it |
 | 5.8 | Recap and the capstones | 2 min | Four takeaways; both capstone briefs |
 

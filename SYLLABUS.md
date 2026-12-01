@@ -291,7 +291,7 @@ The course's ontology module. Told from the occupants' side of the chemistry bui
    - Hand-over from Module 4: one room, several names
    - Every asset OK, the comfort process failing: "twin the process, not the asset"
 
-2. **What an Ontology Is (5 min)**
+2. **What Is an Ontology? (5 min)**
    - Point-to-point adapters versus one shared vocabulary
    - Classes, properties and rules
    - Flexibility, extensibility and reuse
@@ -395,7 +395,7 @@ The course's ontology module. Told from the occupants' side of the chemistry bui
 ### Module 7: Future Trends & Course Wrap-Up
 **Duration:** ~24 minutes | **Week:** 7
 
-**Storyline:** Alex's director asks, "Can we put ChatGPT on the campus twin?" Each section answers one question and raises the next. The thread through the module: AI changes every few months, a twin has to last for decades, so build it so the AI can be swapped out.
+**Storyline:** Alex's director asks, "Can we put an AI assistant on the campus twin?" Each section answers one question and raises the next. The thread through the module: AI changes every few months, a twin has to last for decades, so build it so the AI can be swapped out.
 
 **Module Learning Outcomes:**
 - MLO7.1: Explain how open technologies, falling costs and EU policy affect how a digital twin should be future-proofed (supports LO3, LO5)
@@ -403,7 +403,7 @@ The course's ontology module. Told from the occupants' side of the chemistry bui
 
 **Sections:**
 1. **The Question (2 min)**
-   - LLMs are the hype: "Can we put ChatGPT on the campus twin?"
+   - LLMs are the hype: "Can we put an AI assistant on the campus twin?"
    - Capstone 2 reminder
 
 2. **🤖 What AI Can Do Today (5 min)**
@@ -499,7 +499,7 @@ Capstone 1 is released in week 5 and Capstone 2 in week 6, so learners have two 
 
 | Component | Weight | Details |
 |-----------|--------|---------|
-| Module quizzes | 40% | 6 graded quizzes (Modules 1-5 and 7), 5 multiple choice questions each, drawn from a pool of 10 so each attempt differs, up to 3 attempts. Questions use AEC scenarios rather than recall. |
+| Module quizzes | 40% | 6 graded quizzes (Modules 1-5 and 7), 5 multiple choice questions each, one drawn from two or three versions of each question so each attempt differs, up to 3 attempts. Questions use AEC scenarios rather than recall. |
 | Capstone 1: Ontology design | 25% | Released week 5, due end of week 6 |
 | Capstone 2: Project specification | 30% | Released week 6, due end of week 7 |
 | Participation | 5% | Discussion forum, Module 6 reflection (mandatory), peer interaction |

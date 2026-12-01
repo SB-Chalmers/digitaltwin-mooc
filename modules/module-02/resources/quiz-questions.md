@@ -9,7 +9,7 @@ Two quizzes, both written against the Module 2 learning outcomes and the v2.2 sc
 | Attempts | Unlimited | Up to 3 |
 | Feedback | Explanation after each answer | Score after each attempt; explanations after the last attempt |
 
-**How the graded pool works.** Each graded slot (G1 to G5) has two versions, a and b (G5 has a third, c), that test the same outcome at the same level with a different scenario. Each attempt draws one version per slot, so a learner sees five questions and the attempts differ. Shuffle the answer options, except where a question says *Keep the options in this order*.
+**How the graded pool works.** Each graded slot (G1 to G5) has two versions, a and b (G5 has a third, c), that test the same outcome at the same level with a different scenario. Each attempt draws one version per slot, so a learner sees five questions and the attempts differ. Don't shuffle the answer options: the explanations refer to them by letter, and the correct letters are already balanced across the pool. When a question asks for the negative or the opposite (not, least, on site rather than in the cloud), that word is in bold so it can't be missed.
 
 **Learning outcomes**
 - MLO2.1: Use key digital twin terminology to characterise a system: sync, resolution, maturity, scale, federation (supports LO2)
@@ -81,7 +81,7 @@ D) Retirement
 
 ---
 
-## Graded quiz 2 (pool of 10, five drawn per attempt)
+## Graded quiz 2 (pool of 11, five drawn per attempt)
 
 ### G1a. The model in the lobby (MLO2.2 · Apply)
 
@@ -96,7 +96,7 @@ D) It passes all five
 
 ### G1b. The school handover (MLO2.2 · Apply)
 
-**A contractor hands over a "twin" of a new school: live CO₂ readings from every classroom, ventilation that responds automatically, a sync every minute, and a clear purpose (healthy air at the lowest energy). The contract says nothing about who looks after it once the two-year warranty ends. Which check does it fail?**
+**A contractor hands over a "twin" of a new school. It has live CO₂ readings from every classroom, ventilation that adjusts itself, a sync every minute and a clear purpose: healthy air at the lowest energy. Nobody is named to look after it when the two-year warranty ends. Which check does it fail?**
 
 *Keep the options in this order.*
 
@@ -120,7 +120,7 @@ D) Not a twin, because it isn't a whole-building model
 
 ### G2b. Just the fume cupboards (MLO2.1, MLO2.2 · Analyse)
 
-**Sam's twin covers only the chemistry building's fume cupboard extract. It senses sash positions, adjusts the extract fans automatically every few seconds, has a named owner and exists to keep airflow safe at the lowest energy. Alex says "it's not a real twin, it doesn't cover the whole building". Who's right?**
+**Sam's twin covers only the fume cupboard extract in the chemistry building. It senses the sash positions, adjusts the extract fans every few seconds, has a named owner and keeps airflow safe at the lowest energy. Alex says it isn't a real twin, because it doesn't cover the whole building. Who is right?**
 
 A) Alex: a twin must cover the whole building
 B) Sam: one system can be a twin if it passes the five checks
@@ -153,7 +153,7 @@ D) An urban twin of the district, updated daily
 
 ### G4a. The federated morning (MLO2.1 · Analyse)
 
-**The university timetable, Alex's campus twin, Robin's district heating grid and the bus operator each run their own twin. They agree to share an exam's start time and student numbers, so the campus pre-heats, the grid starts a plant early and extra buses run. What is this, and how should you judge it?**
+**The university timetable, Alex's campus twin, the city's district heating grid and the bus operator each run their own twin. They agree to share an exam's start time and student numbers. The campus pre-heats, the grid starts a plant early and extra buses run. What is this, and how should you judge it?**
 
 A) An integrated twin, judged by whether all four share one database and one owner
 B) An aggregate twin, because it combines several twins

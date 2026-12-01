@@ -24,7 +24,7 @@ from xmlkit import Timeline, emu, NS  # noqa: E402
 ANIM = os.path.join(ROOT, 'resources', 'media', 'animations')
 SCRIPT = os.path.join(HERE, '..', 'script.md')
 M = 'M05 · Data, Ontologies & Integration'
-VIDEOS = ['Lab 3 is too hot again', 'What an ontology is', 'The method', 'Drawing it', 'Beyond the asset',
+VIDEOS = ['Lab 3 is too hot again', 'What is an ontology?', 'The method', 'Drawing it', 'Beyond the asset',
           'Getting data in', 'AI on top of the twin', 'Recap and the capstones']
 CANVAS = (80, 220, 1760, 720)  # where animations sit on the 1920 × 1080 grid
 MOR = morph_transition(700)
@@ -291,12 +291,12 @@ def build(out=os.path.join(HERE, 'module-05.pptx')):
     d.question(1, 'Twin the process', 'Don’t just twin the asset. Twin the process.',
                'Every asset reports OK. What’s failing is keeping a full room comfortable, and no system models it.')
 
-    # 5.2 What an ontology is
+    # 5.2 What is an ontology?
     d.divider(2, 5)
     d.animation(2, 'One adapter per pair', 'One adapter per pair', 'm05-integration',
                 ['', 'The obvious way to connect them is pair by pair…', 'Then a new analytics tool comes along…',
                  'The other way is to agree on one shared vocabulary…', 'Adapters grow with the square…'])
-    d.animation(2, 'What an ontology is', 'What an ontology is', 'm05-what-is-ontology',
+    d.animation(2, 'What is an ontology?', 'What is an ontology?', 'm05-what-is-ontology',
                 ['', 'Then classes, the kinds of things.', 'Then properties, the links between them.',
                  'And then rules. Every room that can be booked has a working temperature sensor.'])
     d.animation(2, 'Ontologies bend', 'Ontologies bend, they don’t break', 'm05-ontologies-bend',
@@ -325,7 +325,7 @@ def build(out=os.path.join(HERE, 'module-05.pptx')):
                 only=range(4))
     d.animation(4, 'Standards you\'ll meet', 'Which ontology, at which scale', 'm05-dont-start-from-scratch',
                 ['You’ll also run into a few standards around this.'] * 5, only=[4])
-    s = d.titled('06 Concept + visual', 4, 'Standards you’ll meet')
+    s = d.titled('17 Title and content', 4, 'Standards you’ll meet')  # full width: four long bullets overflow the half-width layout
     b = d.fill(s, 1, [[('RDF and OWL (W3C) ', True), ('the languages most ontologies are written in', False)],
                       [('bSDD (buildingSMART) ', True), ('shared definitions for building terms', False)],
                       [('ISO 21597 ', True), ('linking documents and models, like a BIM model to its specs', False)],
@@ -353,9 +353,10 @@ def build(out=os.path.join(HERE, 'module-05.pptx')):
     d.animation(6, "Sam's platform", 'Assembling the campus twin', 'm05-mock-platform',
                 ['', 'Sam connects them one at a time… the BIM.', 'The BMS.', 'The booking system and the campus app.',
                  'And watch the comfort measure for Lab 3…'])
-    d.animation(6, 'Extract, transform, load', 'Extract, transform, load', 'm05-etl',
-                ['', 'Extract: it comes out of the campus app…', 'Transform: Sam’s mapping turns “the lab next to the stairs”…',
-                 'Load: it lands in the twin… And the temperature reading takes the same trip.'])
+    d.animation(6, "Mapping what's already there", 'Mapping what’s already there', 'm05-etl',
+                ['', 'Let’s follow Tuesday’s complaint… it comes out of the campus app', 'Sam’s mapping turns “the lab next to the stairs”…',
+                 'It lands in the twin… In industry you’ll hear this called ETL.',
+                 'So on an existing campus, mapping is the fallback… For the 2035 refit…'])
     s = d.titled('06 Concept + visual', 6, 'Complaints come from people')
     b = d.fill(s, 1, [[('Keep: ', True), ('the room, the time, what the problem was', False)],
                       [('Drop on the way in: ', True), ('who sent it', False)],

@@ -20,6 +20,10 @@ ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
 sys.path.insert(0, os.path.join(ROOT, 'resources', 'templates', 'pptx'))
 from build_deck import Deck, morph_transition, fade_transition  # noqa: E402
 from xmlkit import Timeline, emu, NS  # noqa: E402
+import importlib.util  # noqa: E402
+_spec = importlib.util.spec_from_file_location(
+    'build_module06', os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'module-06', 'slides', 'build_module06.py'))
+M6 = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(M6)  # its link_video() and the interview file names
 
 ANIM = os.path.join(ROOT, 'resources', 'media', 'animations')
 SCRIPT = os.path.join(HERE, '..', 'script.md')
@@ -191,8 +195,9 @@ class M07(Deck):
     def question(self, v, cue, title, body, source=None):
         """A big question with one line of context: the opening of a video or idea."""
         s = self.slide('18 Title only'); self.crumb_v(s, v); s.shapes.title.text = ''
-        self.box(s, 'Question', 80, 300, 1500, 260, None, text=title, anchor='b',
-                 text_style=dict(size=60, bold=True, col='tx1'))
+        # grows upwards from the rule; three lines at most, so it stays below the key-term chip (ends at y 196)
+        self.box(s, 'Question', 80, 220, 1500, 340, None, text=title, anchor='b',
+                 text_style=dict(size=52, bold=True, col='tx1'))
         self.box(s, 'Question rule', 80, 600, 120, 8, 'accent2')
         b = self.box(s, 'Context', 80, 640, 1300, 180, None, text=body, text_style=dict(size=28, col='tx2'))
         if source:
@@ -257,6 +262,37 @@ class M07(Deck):
                   (f' Click to this slide as you say: “{say}”' if k else ''), cam_cue=cl[min(k, len(cl) - 1)])
 
 
+    def interview_clip(self, v, cue, name, role, video, pieces):
+        """Interview pieces from the Module 6 recordings. Like Module 6, the video is LINKED (not embedded) and
+        trimmed in PowerPoint, using Module 6's link_video(). If the video isn't on this machine, a dashed
+        !!Video placeholder with the trims stands in."""
+        for i, (tin, tout, first, last, dur) in enumerate(pieces):
+            s = self.slide('13 Expert interview')
+            self.fill(s, 11, name); self.fill(s, 12, role)
+            note = [f'{name} · piece {i + 1} of {len(pieces)} · about {dur} s',
+                    f'Trim IN  {tin}  “{first}”', f'Trim OUT {tout}  “{last}”']
+            # 70+: poster frames of their own, apart from Module 6's clip posters
+            linked = M6.link_video(s, video, dict(tin=tin, tout=tout), 70 + i)
+            tl = Timeline()
+            if linked:
+                tl.auto(dict(spid=linked, kind='play', dur=int(dur * 1000)))
+                how = (f'Interview piece {i + 1} of {len(pieces)}. The video is LINKED, not embedded: {video} in '
+                       f'modules/module-06, trimmed in PowerPoint to {tin}–{tout} (Playback > Trim Video to adjust). '
+                       'It starts with the slide. If PowerPoint can’t find the file, keep the video at that path or re-link it.')
+            else:
+                self.box(s, '!!Video placeholder', 40, 40, 1840, 740, 'bg2', line_c='accent5', line_w=3, dash=True,
+                         text=note, anchor='b', inset=40, text_style=dict(size=20, col='tx2'))
+                how = (f'Interview piece {i + 1} of {len(pieces)}. Insert the {name} interview video into the video '
+                       f'placeholder (behind the dashed box), then Playback > Trim Video: start {tin}, end {tout}, '
+                       'Start: Automatically. Then delete the dashed !!Video placeholder box.')
+            self.finish(s, fade_transition(), tl)
+            how += '\n' + '\n'.join(note)
+            if i < len(pieces) - 1:
+                s.notes_slide.notes_text_frame.text = how
+            else:
+                notes(s, cue, how)  # the last piece carries the cue, so the full-camera beat follows it
+
+
 # ------------------------------------------------------------------ deck
 
 def build(out=os.path.join(HERE, 'module-07.pptx')):
@@ -269,7 +305,7 @@ def build(out=os.path.join(HERE, 'module-07.pptx')):
     d.camera('Module 7 intro' + FULL)
 
     # 7.1 The question
-    d.question(1, 'Can we put ChatGPT on the campus twin?', '“Can we put ChatGPT on the campus twin?”',
+    d.question(1, 'Can we put an AI assistant on the campus twin?', '“Can we put an AI assistant on the campus twin?”',
                'Alex’s director has been reading about AI. Answering properly takes everything in this course.')
     s = d.titled('02 Learning objectives', 1, 'Five questions')
     ob = d.fill(s, 1, [[('What ', True), ('can AI actually do for a twin today?', False)],
@@ -297,6 +333,9 @@ def build(out=os.path.join(HERE, 'module-07.pptx')):
             [('Clean data', 'Calibrated sensors, validated data (Module 3)'),
              ('An ontology', 'The twin knows AHU-2 serves Lab 3 (Module 5)'),
              ('Review', 'A person checks before changes go in')])
+    d.interview_clip(2, 'Steve Brown on AI', 'Steve Brown', 'Head of Digital Twins, Sweco', M6.STEVE_VIDEO,
+                     [('00:22:33.0', '00:23:18.0', 'So I think moving forwards, you aren’t going to see somebody say, '
+                       'magically produce me a digital twin…', '…without those constraints.', 45)])
 
     # 7.3 Should the AI decide?
     d.divider(3, 5)
@@ -318,11 +357,17 @@ def build(out=os.path.join(HERE, 'module-07.pptx')):
                'Safety components in critical infrastructure can be high-risk',
                [('High-risk: ', True), ('human oversight, logs, documentation', False)],
                'Phased in: check the dates for your project'])
+    d.interview_clip(3, 'Navid Christensen on AI', 'Navid Christensen', 'Architect and methodology lead, White Arkitekter',
+                     M6.NAVID_VIDEO,
+                     [('00:16:31.2', '00:16:45.0', 'But an AI generated summary should not be confused with an objective '
+                       'representation of what people think.', '…not silently decide what that information means.', 14),
+                      ('00:17:26.6', '00:17:44.0', 'I don’t necessarily see agents as autonomous decision makers.',
+                       '…help us notice things and ask better questions.', 17)])
 
     # 7.4 Who owns your twin?
     d.divider(4, 5)
     d.question(4, 'Who owns your twin?', 'Who owns your twin?',
-               '“ChatGPT” means a cloud service. That’s one way, not the only one, and the choice decides who is in control.')
+               'The director is picturing a cloud service. That’s one way, not the only one, and the choice decides who is in control.')
     s = d.titled('08 Comparison table', 4, 'Cloud or local?')
     rows = [['', 'Cloud model', 'Local, open-weight model'],
             ['Capability', 'The most capable', 'Smaller, often enough'],
