@@ -63,7 +63,7 @@ Two reminders. Capstone 1, your ontology, is due at the end of this week. And Ca
 
 **Lead-in (~30 s)**
 
-Steve Brown leads digital twins at Sweco. He started out as a mechanical engineer on Harrier jump jets, moved into computing, and was CTO at Capgemini in the Nordics before he went almost full time on digital twins around 2018. You've already met his big idea in Module 5: twin the process, not the asset. Remember Lab 3, where every piece of equipment said OK and the room was still too hot when it was full. Now listen for three things: where Steve thinks a twin should start, who pays for it, and who should own it.
+Steve Brown leads digital twins at Sweco. He started out as a mechanical engineer on Harrier jump jets, moved into computing, and was CTO at Sandvik Group and at Capgemini in the Nordics before he went almost full time on digital twins around 2018. You've already met his big idea in Module 5: twin the process, not the asset. Remember Lab 3, where every piece of equipment said OK and the room was still too hot when it was full. Now listen for three things: where Steve thinks a twin should start, who pays for it, and who should own it.
 
 [INTERVIEW: Steve Brown, edited to ~14 min in 8 clips with chapter cards; see `steve-edit-list.md`]
 `[CUTAWAY: m06-lifecycle-twin (30 s) from "it starts with the design processes" to "should start at the beginning" (~02:40–03:10)]`
@@ -95,15 +95,15 @@ So let's put that on Alex's plan. Steve said something that's easy to miss: savi
 
 `[ANIM: m06-cost-per-twin 2]`
 
-The physics building reuses all of that. Same ontology, same pipelines. That's Steve's point about focusing on the differences instead of starting from scratch every time. So it costs a fraction.
+The physics building reuses all of that. Same ontology, same pipelines. That's Steve's point about focusing on the differences instead of starting from scratch every time. So it only pays for what's different.
 
 `[ANIM: m06-cost-per-twin 3]`
 
-And by building twenty, a twin might cost a fifth of the first one.
+And it keeps going. Every building has a few odd cases, rooms or systems that need their own sub-classes. But each one you add is already there for the next building. So by the time you get to building twenty, there's very little new left, and the effort per twin heads towards zero.
 
 `[ANIM: m06-cost-per-twin 4]`
 
-That's also the difference between a tactical twin and a strategic one. A tactical twin fixes one problem in one building. A strategic twin is a platform every building plugs into. Steve's advice is to fund it at the strategic level and win people over at the tactical level. For Alex, that means the director's budget and the estates team's day-to-day buy-in. Only the tactical half, and you get another silo that, in Steve's words, just costs money and eventually dies. And all of this only works if the ontology and pipelines are yours to reuse, which we'll come back to in Module 7. Steve suggests starting with the twin add-on in the tools you already use rather than building your own. That's fine for a first twin, as long as the ontology and the data stay yours.
+That's also the difference between a tactical twin and a strategic one. A tactical twin fixes one problem in one building. A strategic twin is a platform every building plugs into. Steve's advice is to fund it at the strategic level and win people over at the tactical level. For Alex, that means the property owner's budget and the facilities team's day-to-day buy-in. Only the tactical half, and you get another silo that, in Steve's words, just costs money and eventually dies. And all of this only works if the ontology and pipelines are yours to reuse, which we'll come back to in Module 7. Steve suggests starting with the twin add-on in the tools you already use rather than building your own. That's fine for a first twin, as long as the ontology and the data stay yours.
 
 Steve also said that digital twins often start at the end, which is the wrong place. Alex had to bolt the twin onto a building from 1972. But the 2035 refit and the new wing are a chance to do it Steve's way: plan the sensors, the ontology and the handover into the design, so the new wing has a twin on the day it opens.
 
@@ -117,12 +117,18 @@ One thing about words. Steve uses "digital twin" for the whole lifecycle, includ
 
 **Lead-in (~30 s)**
 
-Navid Christensen is an architect, trained at the Royal Academy in Copenhagen, and he's always been the one in the room who likes the software. His project is a street in Malmö that's being rebuilt from a car street into a bicycle street, so it's a construction project with shops, residents, a clinic and thousands of cyclists who all still need to get through while it happens. Steve talked about the business. Navid talks about the people. Listen for two things: what people add to a twin, and what it takes for a twin like that to succeed.
+Navid Christensen is an architect, trained at the Royal Academy in Copenhagen, and he's always been the one in the room who likes the software. His project is Södra Förstadsgatan, a street in Malmö that's being rebuilt from a car street into a bicycle street, so it's a construction project with shops, residents, a clinic and thousands of cyclists who all still need to get through while it happens. Steve talked about the business. Navid talks about the people. Listen for two things: what people add to a twin, and what it takes for a twin like that to succeed.
 
 [INTERVIEW: Navid Christensen, edited to ~12.5 min in 14 clips with 10 chapter cards; see `navid-edit-list.md`]
 `[CUTAWAY: m06-street-shared (32 s) from "plenty of information in and about the street" to "the same language in the same spatial environment" (~04:43–05:15)]`
 `[CUTAWAY: m06-street-rhythms (24 s) over the daily, weekly and monthly updates (~08:54–09:18)]`
 `[CUTAWAY: m06-human-layer 3 when Navid lists feedback from residents, surveys and observations (~10:15)]`
+`[PROTOTYPE 1: today → 2027 on the street twin (16 s) from "a strong identity" (~03:56). Caption: Södra Förstadsgatan, Malmö — car street today, bicycle street in 2027]`
+`[PROTOTYPE 3: Hemköp's card, September → November (14 s) from "needs to be translated" (~09:37). Caption: Translated for one shop]`
+`[PROTOTYPE 5: shop by shop (16 s) from "an engineer, a planner, a politician and a shop owner" (~12:33). Caption: One message per shop]`
+`[PROTOTYPE 4: citizen view ↔ actor view (14 s) from "a shared interface" (~13:15). Caption: Same street, two audiences]`
+`[PROTOTYPE 6: 2027 at cycling height, no interface (20 s) from "better ways of understanding that complexity together" (~18:06)]`
+*Prototype shots are screen recordings of Navid's street twin (Malmö stad / betweenlab). How to record them: `prototype-recording/RUNBOOK.md`.*
 
 **Edit (from the transcript, 12:22 in total):** the exact in and out points, chapter cards and overlays are in `navid-edit-list.md` and on the interview slides of the deck. The recording includes the interviewer's questions and some production talk, which are all cut. In short:
 
@@ -131,7 +137,7 @@ Navid Christensen is an architect, trained at the Royal Academy in Copenhagen, a
 | Who he is | 00:00–00:44 | Architect, Royal Academy in Copenhagen; twins connect the physical environment, information and people. |
 | People are part of the system | 01:47–02:48 | A city is also a system of people, relationships and experiences. "The human perspective is not really an additional layer on top of the digital twin." |
 | Scales | 03:00–03:38 | City, campus, neighbourhood, street: each needs its own interface. At street scale it's pedestrians, cyclists and shop owners "on a normal Wednesday". |
-| The Malmö street | 03:50–05:15 | Car street to bicycle street, many stakeholders. The problem isn't missing information; it's fragmented between organisations. |
+| Södra Förstadsgatan, Malmö | 03:50–05:15 | Car street to bicycle street, many stakeholders. The problem isn't missing information; it's fragmented between organisations. |
 | What it's worth | 06:16–07:09 | Shared understanding, earlier signals instead of waiting for conflict. Trust, belonging and safety are hard to measure, but still important. |
 | Designing it for people | 08:13–10:58 | Less detail, more relationships and change. Updates daily (where the fences go tomorrow), weekly (deliveries), monthly (patients to the clinic). Sources include GIS and sensors, but also residents' feedback, surveys and observations, simplified so citizens can use them on their phones. |
 | Thinking like an architect | 11:11–12:16 | Break the problem into parts without losing the relationships between them. |
@@ -214,7 +220,7 @@ So Alex has heard from Steve and Navid, and from Robin. Time to turn "twenty bui
 [SLIDE: Alex's roadmap] `[CAM: off]`
 `[ANIM: m06-roadmap 1]`
 
-Phase one, define. The goal is narrow: fume cupboard safety and holiday energy in the chemistry building. The gate is boring and essential: is there a named owner, and is there a budget? Alex and the estates director.
+Phase one, define. The goal is narrow: fume cupboard safety and holiday energy in the chemistry building. The gate is boring and essential: is there a named owner, and is there a budget? Alex and the property owner.
 
 `[ANIM: m06-roadmap 2]`
 
@@ -235,7 +241,7 @@ And phase five, federate. Share through the city's data space. Robin and someone
 [SLIDE: Who owns it, who runs it] `[CAM: off]`
 `[ANIM: m06-who-owns-who-runs 1]`
 
-Look at who's on that roadmap, because owning a twin and running it aren't the same job. The estates director owns it: sets priorities, signs the budget and answers for it. Steve suggested a chief digital officer as the owner and IT to run it. On a campus, estates is closer to the buildings, so here it's the estates director and Alex's team, with Sam from the digital team building it. Different names, same split.
+Look at who's on that roadmap, because owning a twin and running it aren't the same job. The property owner owns it: sets priorities, signs the budget and answers for it. Steve suggested a chief digital officer as the owner and IT to run it. On a campus, the property side is closer to the buildings, so here it's the property owner and Alex's team, with Sam from the digital team building it. Different names, same split.
 
 `[ANIM: m06-who-owns-who-runs 2]`
 
@@ -267,7 +273,7 @@ If you're starting with a new building, phase one starts at the design brief. Th
 [SLIDE: Back to Alex's plan] `[CAM: off]`
 `[ANIM: m06-expert-lenses 5]`
 
-Let's go back to Alex's plan one more time. "Twenty buildings by 2028" became: start with chemistry, with the estates team. Build it once and reuse it for nineteen. Design it with the people who use it. And share heat data with the city, on our terms. It's the only version that passes all three tests.
+Let's go back to Alex's plan one more time. "Twenty buildings by 2028" became: start with chemistry, with the facilities team. Build it once and reuse it for nineteen. Design it with the people who use it. And share heat data with the city, on our terms. It's the only version that passes all three tests.
 
 [SLIDE: Three things from this week] `[CAM: corner]`
 

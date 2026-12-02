@@ -272,6 +272,63 @@ class M05(Deck):
                   (f' Click to this slide as you say: “{say}”' if k else ''), cam_cue=cl[min(k, len(cl) - 1)])
 
 
+# ------------------------------------------------------------------ Steve Brown's notes (Dec 2026)
+
+def root_ontology(d):
+    """5.4: from published ontologies to one hierarchy, with Sam's campus ontology on top (native, no animation)."""
+    s = d.titled('18 Title only', 4, 'One campus ontology on top')
+    root = d.box(s, 'Root card', 510, 240, 900, 200, 'accent1', geom='roundRect')
+    rt = d.box(s, 'Root name', 540, 258, 840, 60, None, text='Campus ontology', anchor='ctr', algn='ctr',
+               text_style=dict(size=32, bold=True, col='bg1'))
+    rs = d.box(s, 'Root text', 540, 330, 840, 90, None, text='Sam’s own: the comfort process, complaints',
+               anchor='t', algn='ctr', text_style=dict(size=22, col='bg1'))
+    # an elbow tree: trunk, bar, one drop per part
+    lines = [d.box(s, 'Tree trunk', 956, 440, 8, 60, 'tx2'), d.box(s, 'Tree bar', 266, 496, 1388, 8, 'tx2')]
+    parts = [('BOT', 'Buildings, storeys and spaces'), ('Brick', 'Equipment, sensors and points'),
+             ('SOSA', 'Sensors and observations'), ('REC', 'RealEstateCore: bookings and occupancy')]
+    cols = ['accent1', 'accent2', 'accent3', 'tx1']
+    kids = []
+    for i, (name, what) in enumerate(parts):
+        x = 80 + i * 460
+        lines.append(d.box(s, f'Tree drop {i + 1}', x + 186, 500, 8, 70, 'tx2'))
+        kids.append([d.box(s, f'Part {i + 1} card', x, 570, 380, 250, 'bg2'),
+                     d.box(s, f'Part {i + 1} rule', x, 570, 380, 10, cols[i]),
+                     d.box(s, f'Part {i + 1} name', x + 16, 596, 356, 56, None, text=name,
+                           text_style=dict(size=26, bold=True, col='tx1')),
+                     d.box(s, f'Part {i + 1} text', x + 16, 660, 356, 150, None, text=what,
+                           text_style=dict(size=22, col='tx2'))])
+    note = d.box(s, 'Caption', 80, 860, 1300, 50, None, text='Each part covers one area and can change on its own',
+                 text_style=dict(size=24, col='tx2'))
+    tl = Timeline()
+    tl.click(*[dict(spid=k, kind='fly-up') for kid in kids for k in kid])
+    tl.click(*[dict(spid=k, kind='fade') for k in lines], dict(spid=root, kind='fade'),
+             dict(spid=rt, kind='fade'), dict(spid=rs, kind='fade'))
+    tl.click(dict(spid=note, kind='fade'))
+    d.finish(s, MOR, tl)
+    notes(s, 'One campus ontology on top',
+          'Click 1: the published parts. Click 2 (“Then Sam ties them together”): the campus ontology on top. '
+          'Click 3 (“Each part underneath…”): the caption.')
+    return s
+
+
+def live_twin(d):
+    """5.6: what happens once the data is in: instances, queries, rules, change."""
+    s = d.titled('09 Process (4 steps)', 6, 'From ontology to live twin')
+    g = d.own_graphics(s)
+    tl = Timeline()
+    for i, (h, t) in enumerate([('Instances', 'Lab 3, sensor T‑3 and booking 4471 become nodes in the graph'),
+                                ('Queries', 'The comfort measure is a query that runs by itself'),
+                                ('Rules', 'Checked again and again, like the one that caught C3.020'),
+                                ('Change', 'A booking moves, AHU-2 is replaced: the twin picks it up')]):
+        a = d.fill(s, 21 + i, h); bb = d.fill(s, 31 + i, t)
+        box = [dict(spid=g[f'Step {i + 1}{k}'], kind='fly-up') for k in (' card', ' rule', ' number')]
+        arrow = [dict(spid=g[f'Step {i} arrow'], kind='fade')] if i and f'Step {i} arrow' in g else []
+        tl.click(*arrow, *box, dict(spid=a.shape_id, kind='fly-up'), dict(spid=bb.shape_id, kind='fly-up', delay=120))
+    d.finish(s, MOR, tl)
+    notes(s, 'From ontology to live twin', 'One click per step, as you say “First”, “Second”, “Third”, “And fourth”.')
+    return s
+
+
 # ------------------------------------------------------------------ deck
 
 def build(out=os.path.join(HERE, 'module-05.pptx')):
@@ -316,13 +373,14 @@ def build(out=os.path.join(HERE, 'module-05.pptx')):
                  'The ones they share, like Room and Booking, are used again, not copied.'])
 
     # 5.4 Drawing it
-    d.divider(4, 4)
+    d.divider(4, 5)
     d.animation(4, 'Reading an ERD', 'Reading an ERD', 'm05-reading-an-erd',
                 ['', 'Lines are relations…', 'The little marks at the ends are cardinality…', 'Inside the boxes go the attributes.',
                  'And names matter.'])
     d.animation(4, 'Don\'t start from scratch', 'Don’t start from scratch', 'm05-dont-start-from-scratch',
                 ['', 'BOT… Brick…', 'SOSA… And RealEstateCore…', 'What’s left, the comfort process itself…', ''],
                 only=range(4))
+    root_ontology(d)
     d.animation(4, 'Standards you\'ll meet', 'Which ontology, at which scale', 'm05-dont-start-from-scratch',
                 ['You’ll also run into a few standards around this.'] * 5, only=[4])
     s = d.titled('17 Title and content', 4, 'Standards you’ll meet')  # full width: four long bullets overflow the half-width layout
@@ -349,10 +407,11 @@ def build(out=os.path.join(HERE, 'module-05.pptx')):
                'The equipment matters. What makes a twin useful is how concepts relate, and the processes they’re part of.')
 
     # 5.6 Getting data in
-    d.divider(6, 5)
+    d.divider(6, 6)
     d.animation(6, "Sam's platform", 'Assembling the campus twin', 'm05-mock-platform',
                 ['', 'Sam connects them one at a time… the BIM.', 'The BMS.', 'The booking system and the campus app.',
                  'And watch the comfort measure for Lab 3…'])
+    live_twin(d)
     d.animation(6, "Mapping what's already there", 'Mapping what’s already there', 'm05-etl',
                 ['', 'Let’s follow Tuesday’s complaint… it comes out of the campus app', 'Sam’s mapping turns “the lab next to the stairs”…',
                  'It lands in the twin… In industry you’ll hear this called ETL.',

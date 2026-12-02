@@ -16,8 +16,8 @@ By the end of this module, you will be able to:
 | Video | Title | Length | What happens |
 |---|---|---|---|
 | 6.1 | Alex's proposal | 3 min | "Twenty buildings by 2028", tested from three sides. What to listen for. |
-| 6.2 | Steve Brown | 16 min | Interview (Head of Digital Twins, Sweco), with a short lead-in and lead-out: twin 1 buys the platform, twins 2 to 20 buy buildings. |
-| 6.3 | Navid Christensen | 14 min | Interview (architect, White Arkitekter): people as part of the system, a Malmö street rebuilt for bikes, and what a social twin needs to succeed. |
+| 6.2 | Steve Brown | 16 min | Interview (Head of Digital Twins, Sweco), with a short lead-in and lead-out: twin 1 buys the platform, and after that the effort per twin falls towards zero. |
+| 6.3 | Navid Christensen | 14 min | Interview (architect, White Arkitekter): people as part of the system, Södra Förstadsgatan in Malmö rebuilt for bikes, and what a social twin needs to succeed. |
 | 6.4 | Sharing with the city | 5 min | Robin asks for the campus's heat demand. One big database or a data space? |
 | 6.5 | From insights to a roadmap | 6 min | Alex's campus in five phases (define, shadow, close the loop, roll out, federate), who owns and who runs the twin, and the template for your own. |
 | 6.6 | Recap | 2 min | The plan that passes all three tests, and the hand-off to Module 7. |

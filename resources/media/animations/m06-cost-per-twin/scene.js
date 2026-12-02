@@ -1,28 +1,29 @@
 // M06 · Cost per twin — slide M06_S04 (MLO6.2, Steve Brown's lens).
 // The chemistry twin is mostly research and development: the ontology, the pipelines, the training. The
-// physics building reuses all of it, and by building 20 a twin costs a fraction of the first. That is the
-// strategic case; fixing one building is only the tactical one.
+// physics building reuses all of it and only adds what is different. Each building after that brings fewer odd
+// cases that need their own sub-classes, so the effort per twin falls towards zero (Steve Brown, Dec 2026).
+// No invented percentages. That is the strategic case; fixing one building is only the tactical one.
 // Clips: 1 twin 1 is R&D; 2 twin 2 reuses it; 3 twins 3 to 20; 4 tactical vs strategic.
 
 const root = $('root');
 const X0 = 90, BW = 38, GAP = 11, BASE = 580, SC = 4.2;     // 100 % = 420 px
 
-// what a twin costs, as % of the first one
+// effort per building, relative to the first one (a shape, not data: no numbers are shown)
 const SEG = [
-  { key: 'bld', name: 'the building itself', col: C.teal },
-  { key: 'map', name: 'mapping its data', col: C.grey[2] },
+  { key: 'odd', name: 'its odd cases', col: C.teal },
+  { key: 'map', name: 'connecting its data', col: C.grey[2] },
   { key: 'trn', name: 'training the team', col: C.amber },
   { key: 'pip', name: 'data pipelines', col: C.purp[1] },
   { key: 'ont', name: 'the ontology', col: C.purple },
 ];
 const COST = Array.from({ length: 20 }, (_, i) => i === 0
-  ? { bld: 15, map: 0, trn: 15, pip: 30, ont: 40 }
-  : { bld: 15, map: Math.round(5 + 18 * Math.pow(0.8, i - 1)), trn: i === 1 ? 3 : 0, pip: 0, ont: 0 });
+  ? { odd: 0, map: 15, trn: 15, pip: 30, ont: 40 }
+  : { odd: 24 * Math.pow(0.72, i - 1), map: 10 * Math.pow(0.8, i - 1), trn: i === 1 ? 3 : 0, pip: 0, ont: 0 });
 
 // ---------------------------------------------------------------- axes
 const axes = svg('g', {}, root);
 svg('line', { x1: X0 - 20, y1: BASE, x2: X0 + 20 * (BW + GAP), y2: BASE, stroke: C.hair, 'stroke-width': 3 }, axes);
-text(axes, X0 - 20, 60, 'COST PER BUILDING, % OF TWIN 1', 't24', { style: 'font-weight:800;letter-spacing:1px' });
+text(axes, X0 - 20, 60, 'EFFORT PER NEW BUILDING', 't24', { style: 'font-weight:800;letter-spacing:1px' });
 [1, 2, 5, 10, 20].forEach(n => text(axes, X0 + (n - 1) * (BW + GAP) + BW / 2, BASE + 32, String(n), 'mid t24', { style: 'font-weight:700' }));
 const bars = COST.map((c, i) => {
   const g = svg('g', {}, root);
@@ -36,19 +37,19 @@ const bars = COST.map((c, i) => {
   const tot = SEG.reduce((a, s) => a + c[s.key], 0);
   return { g, segs, tot, top: BASE - tot * SC, x: X0 + i * (BW + GAP) + BW / 2 };
 });
-const lbl1 = svg('g', {}, root); chip(lbl1, bars[0].x + 126, bars[0].top - 34, 'chemistry 100 %', { size: 24, fill: C.purple, color: '#FFFFFF' });
-const lbl2 = svg('g', {}, root); chip(lbl2, bars[1].x + 70, bars[1].top - 34, 'physics 41 %', { size: 24, fill: C.surface, color: C.ink });
-const lbl3 = svg('g', {}, root); chip(lbl3, bars[19].x - 40, bars[19].top - 34, 'building 20: 20 %', { size: 24, fill: C.surface, color: C.ink });
+const lbl1 = svg('g', {}, root); chip(lbl1, bars[0].x + 150, bars[0].top - 34, 'chemistry: all of it new', { size: 24, fill: C.purple, color: '#FFFFFF' });
+const lbl2 = svg('g', {}, root); chip(lbl2, bars[1].x + 250, bars[1].top - 34, 'physics: only what’s different', { size: 24, fill: C.surface, color: C.ink });
+const lbl3 = svg('g', {}, root); chip(lbl3, bars[19].x - 150, bars[19].top - 70, 'towards zero: few new odd cases', { size: 24, fill: C.surface, color: C.ink });
 
 // ---------------------------------------------------------------- legend, then tactical vs strategic
 const leg = svg('g', {}, root);
-card(leg, 520, 330);
-text(leg, 32, 50, 'WHAT TWIN 1 PAYS FOR', 't24', { style: 'font-weight:800;letter-spacing:1px' });
+card(leg, 560, 330);
+text(leg, 32, 50, 'WHERE THE EFFORT GOES', 't24', { style: 'font-weight:800;letter-spacing:1px' });
 const legRows = SEG.slice().reverse().map((s, i) => {
   const g = svg('g', { transform: `translate(32 ${96 + i * 48})` }, leg);
   svg('rect', { y: -20, width: 26, height: 26, rx: 6, fill: s.col }, g);
   text(g, 44, 2, s.name, 't30i', { style: 'font-size:26px;font-weight:600' });
-  const reuse = text(g, 330, 2, s.key === 'ont' || s.key === 'pip' ? 'reused' : '', 't24', { style: `font-weight:800;fill:${C.teal}` });
+  const reuse = text(g, 330, 2, ({ ont: 'reused', pip: 'reused', odd: 'fewer each time', map: 'gets quicker' })[s.key] || '', 't24', { style: `font-weight:800;fill:${C.teal}` });
   return reuse;
 });
 const TS = [
@@ -66,7 +67,7 @@ const ts = TS.map((d, i) => {
 const who = svg('g', {}, root);
 chip(who, 0, 0, 'Steve Brown · technology & business', { size: 22, fill: C.purpleLt, color: C.purple });
 const rule = svg('g', {}, root);
-text(rule, 0, 0, 'Twin 1 buys the platform. Twins 2 to 20 buy buildings.', 't36 pu');
+text(rule, 0, 0, 'Twin 1 buys the platform. After that, each twin needs less.', 't36 pu');
 
 // ---------------------------------------------------------------- render
 const clips = [

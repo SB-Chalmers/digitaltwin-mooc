@@ -1,6 +1,6 @@
 # Module 5: Data, Ontologies & Integration - Video Script
 
-**Target duration:** ~31 minutes (8 short videos). The capstone intro and instruction videos are in `modules/capstones/`.
+**Target duration:** ~33 minutes (8 short videos). The capstone intro and instruction videos are in `modules/capstones/`.
 **Module:** 5 of 7
 **Presenter:** Sanjay Somanath (everything recorded on camera)
 **Content partner:** Steve Brown
@@ -78,7 +78,7 @@ That's the moment an ontology stops being a glossary. Classes, properties and ru
 
 And because of how it's built, it lasts.
 
-When Alex wants to track air quality for the people in the labs, Sam adds CO₂ sensors to the ontology without touching anything that's already there. When AHU-2 is replaced, only that one item changes; its place in the graph stays the same. And when the physics building wants a twin, Sam reuses the same classes, so it takes a fraction of the time. Hold on to that last one. In Module 6 you'll hear why that's where the money is.
+When Alex wants to track air quality for the people in the labs, Sam adds CO₂ sensors to the ontology without touching anything that's already there. When AHU-2 is replaced, only that one item changes; its place in the graph stays the same. And when the physics building wants a twin, Sam reuses the same classes, so it starts from parts that already exist. And each building after that needs less new work than the one before. Hold on to that. In Module 6 you'll hear why that's where the money is.
 
 ---
 
@@ -120,11 +120,13 @@ And notice that the process is a class too, with its purpose and its measure. No
 
 Then Sam asks Alex which other processes matter for the people in the building, and gets four: keep full rooms comfortable, the one we just did; report a problem and get it fixed; find a room that suits you; and keep the labs safe, because Labs 2 and 5 have fume cupboards.
 
+Those conversations matter more than they look. Sam also talks to the people who run each process, like the lab manager and the safety officer. A lot of what they know isn't written down in any system, and talking to them is how it gets into the ontology.
+
 Sam runs each one through the same steps. Each process brings only the concepts it needs. And the ones they share, like Room and Booking, are used again, not copied. That's what holds the ontology together.
 
 ---
 
-## Video 5.4: Drawing It [~4 min]
+## Video 5.4: Drawing It [~5 min]
 
 [SLIDE: Reading an ERD] `[CAM: off]`
 
@@ -148,11 +150,19 @@ BOT, the Building Topology Ontology from W3C, covers buildings, storeys and spac
 
 Put those together and most of Sam's diagram is covered. What's left, the comfort process itself, is the part Sam actually has to model. That's normal. You reuse the common parts and spend your effort on what's specific to your problem.
 
+[SLIDE: One campus ontology on top] `[CAM: off]`
+
+So how do you get from nothing to this? Sam picks the published ontologies that fit, and checks that they agree with each other. One calls it a space, another calls it a room, so Sam decides once what counts as a room. Then Sam ties them together with a small campus ontology on top. That's where the comfort process and the complaints live.
+
+Each part underneath covers one area and can change on its own. When Brick brings out a new version, Sam updates that part, and the rest stays as it is.
+
 [SLIDE: Standards you'll meet] `[CAM: corner]`
 
 You'll also run into a few standards around this. W3C's RDF and OWL are the languages most ontologies are written in. buildingSMART's data dictionary, bSDD, gives shared definitions for building terms. And ISO 21597 is for linking documents and models together, for example a BIM model to its specs. You don't need the details now; they're in the readings, along with which ontologies fit at which scale.
 
 And one last tip: start with version one, for one process, and add to it later without changing what's there. Your capstone is a version one.
+
+And that raises a question worth settling early: who owns each part, and who decides when it needs to change? We'll come back to that in Module 6.
 
 ---
 
@@ -168,11 +178,15 @@ And there's a bonus. If you model the process, design, build and operate, the tw
 
 The 2035 refit is a good example. Building it is a process too: say, the inspection of the new ducts before the ceiling closes. Model that, and when the contractor hands over, the operations twin gets an as-built that's already been checked.
 
+And it doesn't stop at one inspection. The design reviews and the site work on the new lab wing are processes too. IFC describes what gets built. An ontology can describe how it gets designed and built, right alongside it.
+
 [SLIDE: Services] `[CAM: off]`
 
 You can go one step further and model services, the things people actually get from a building. Alex asks: what does comfort cost per square metre, in chemistry compared to the library? No single system can answer that. A comfort service that pulls together energy, temperatures and floor area can.
 
 And services can reach past the campus. Remember Robin, at the city? Robin's district heating plan needs the heat demand of each building. Because Sam's ontology knows what's a building, what's a meter and what each meter measures, Sam can share exactly that with the city, and nothing else.
+
+That's really the aim of building it this way. The knowledge sits in parts that others can reuse, like the physics building, the city or another campus, instead of being locked inside one twin.
 
 [SLIDE: Relationships and processes] `[CAM: corner]`
 
@@ -180,13 +194,25 @@ So it always comes back to how concepts relate, and to the processes they're par
 
 ---
 
-## Video 5.6: Getting Data In [~5 min]
+## Video 5.6: Getting Data In [~6 min]
 
 [SLIDE: Sam's platform] `[CAM: off]`
 
 So Sam has an ontology. Without data, it's just a vocabulary. Let's connect the campus.
 
 Here's Sam's platform. The ontology's already there. On the left, the sources: the BIM, the BMS, the booking system and the campus app. Sam connects them one at a time, and each one fills in part of the graph. And watch the comfort measure for Lab 3, hours over 24 degrees while occupied, fill in as the sources arrive. That's the process from video one, now with real numbers.
+
+[SLIDE: From ontology to live twin] `[CAM: corner]`
+
+So what happens once the data's in? Four things.
+
+First, instances. Lab 3, sensor T-3 and booking 4471 become real nodes in the graph.
+
+Second, queries and algorithms. The comfort measure is just a query over that graph, and it runs by itself every hour.
+
+Third, rules. They keep getting checked, like the one that caught C3.020.
+
+And fourth, change. When a booking moves or AHU-2 is replaced, the twin picks it up from the source systems. Nobody has to re-code anything. That's what makes it a live twin and not a one-off model.
 
 [SLIDE: Mapping what's already there] `[CAM: off]`
 
@@ -283,12 +309,12 @@ Next week Alex wants to take this to all twenty buildings. We'll test the plan w
 | 5.1 | Lab 3 Is Too Hot Again | 3 min | Full camera to open and close, corner over the story |
 | 5.2 | What Is an Ontology? | 5 min | Slide only: three animations |
 | 5.3 | The Method | 5 min | Slide only, corner for the five steps |
-| 5.4 | Drawing It | 4 min | Slide only, corner for the standards |
+| 5.4 | Drawing It | 5 min | Slide only, corner for the standards |
 | 5.5 | Beyond the Asset | 3 min | Slide only, corner for the closing line |
-| 5.6 | Getting Data In | 5 min | Slide only, corner for personal data |
+| 5.6 | Getting Data In | 6 min | Slide only, corner for personal data |
 | 5.7 | AI on Top of the Twin | 4 min | Slide only, full camera for the last lines |
 | 5.8 | Recap and the Capstones | 2 min | Corner, full camera for the sign-off |
-| | **Total** | **~31 min** | |
+| | **Total** | **~33 min** | |
 
 - **Animations** (resources/media/animations/): m05-one-room-three-names (5.1, its last clip "nothing is broken"); m05-integration, m05-what-is-ontology, m05-ontologies-bend (5.2); m05-tables-or-tasks, m05-five-steps, m05-from-processes (5.3); m05-reading-an-erd, m05-dont-start-from-scratch (5.4); m05-process-centric (its last clip is the 2035 refit: design, build, operate), m05-services-and-domains (5.5); m05-mock-platform, m05-etl ("Mapping what's already there"), m05-data-quality, m05-batch-streaming (5.6); m05-ai-grounded, m05-ai-drafts-you-check (5.7); m05-same-steps-elsewhere is used by the Capstone 1 video (modules/capstones). m05-versions is optional and not in the deck.
 - **Case facts** (keep consistent): Lab 3 = BMS "Lab 3", BIM "Room C3.012", booking "CHEM-2.12", the campus app's free text; city model "Building 7". Lab 3 is on floor two and is supplied by AHU-2 (AHU-2 serves Labs 1–6). Lab 3 overheats when booked full (27 °C in Module 3). Fume cupboards are in Labs 2 and 5. Room C3.020 is the 2019-refit study space with no sensor. Comfort measure: hours over 24 °C while occupied.
@@ -297,4 +323,4 @@ Next week Alex wants to take this to all twenty buildings. We'll test the plan w
 
 ---
 
-*Script version: 2.2 (capstone videos moved to modules/capstones) · Last updated: 31 October 2026*
+*Script version: 2.4 (Steve Brown's notes woven in: SME interviews, root ontology, governance, design and build processes, knowledge sharing, ontology to live twin) · Last updated: 2 December 2026*
