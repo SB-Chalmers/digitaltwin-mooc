@@ -349,7 +349,7 @@ def build(out=os.path.join(HERE, 'module-02.pptx')):
                 ['', 'By the time the design team starts on the new wing…', 'Then comes construction…',
                  'To be fair, by our five checks…'])
     d.animation(6, 'Who keeps it alive?', 'Who keeps it alive?', 'm02-who-keeps-it-alive',
-                ['', 'The contractor hands back the as-built model…', 'But in the sale, only the building was sold.',
+                ['', 'The contractor hands back the as-built model…', 'And then, years later, the university sells the building.',
                  'At every handover, there are three questions…'])
 
     # 2.7 Wrap-up
