@@ -93,3 +93,6 @@ modules/*/*.vtt
 modules/*/*.crdownload
 modules/*/slides/.posters/
 modules/*/slides/.cutaways/
+
+# screen recordings of Navid's street twin prototype + recording tools (third-party site)
+modules/module-06/prototype-recording/

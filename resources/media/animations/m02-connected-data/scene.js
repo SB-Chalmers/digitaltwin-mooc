@@ -1,6 +1,6 @@
 // M02 · Why relationships matter — slide M02_S09.
 // "Lab 3 is 27°" on its own tells Alex little. Linked to what the lab is used for, what serves it, how that
-// equipment is doing, who can fix it and who may approve, it becomes a decision.
+// equipment is doing and who can fix it, it becomes a decision. (2026-12-02: Alex/approval card removed, plain labels.)
 // Clips: 1 one reading; 2 linked to the building; 3 linked to people and roles; 4 the decision.
 
 const root = $('root');
@@ -18,11 +18,10 @@ function node(x, y, w, title, sub, { accent = null, icon = null } = {}) {
 }
 const N = {
   lab: node(190, 330, 290, 'Lab 3 · 27°', 'chemistry building', { accent: C.amber }),
-  prac: node(190, 110, 360, 'Practical at 14:00', '12 students booked'),
-  ahu: node(600, 330, 280, 'AHU-2', 'serves Labs 1–6', { icon: g => { svg('circle', { r: 20, fill: '#5D5C72' }, g); fanIcon(g, { r: 20, col: '#DDDBEA', ring: false }); } }),
+  prac: node(190, 110, 360, 'Class at 14:00', '12 students booked'),
+  ahu: node(600, 330, 280, 'Fan', 'serves Lab 3', { icon: g => { svg('circle', { r: 20, fill: '#5D5C72' }, g); fanIcon(g, { r: 20, col: '#DDDBEA', ring: false }); } }),
   vib: node(600, 110, 380, 'Vibration up 40%', 'since Monday', { accent: C.amber }),
-  kim: node(1150, 330, 440, 'Kim, technician', 'certified for AHU-2, free 11:00', { icon: g => ICON.person(svg('g', { transform: 'translate(0 14)' }, g), C.teal, 0.8) }),
-  alex: node(1150, 110, 440, 'Alex', 'may approve call-outs', { icon: g => alexAvatar(g, { r: 24 }) }),
+  kim: node(1150, 330, 440, 'Technician', 'looks after the fan, free 11:00', { icon: g => ICON.person(svg('g', { transform: 'translate(0 14)' }, g), C.teal, 0.8) }),
 };
 function edge(a, b, label, t) {
   const A = N[a], B = N[b];
@@ -40,22 +39,21 @@ const EDGES = [
   edge('lab', 'ahu', 'served by', 4.4),
   edge('ahu', 'vib', 'trend', 5.2),
   edge('ahu', 'kim', 'maintained by', 8.0),
-  edge('kim', 'alex', 'approved by', 8.8),
 ];
 const sowhat = svg('g', {}, root);
 ICON.question(sowhat, 26);
 text(sowhat, 40, 10, 'So what?', 't36');
 const insight = svg('g', {}, root);
-chip(insight, 0, 0, 'AHU-2 is failing, and Lab 3 is full at 14:00', { size: 30, fill: C.amberLt, color: C.ink });
+chip(insight, 0, 0, 'The fan is failing, and Lab 3 is full at 14:00', { size: 30, fill: C.amberLt, color: C.ink });
 
 const decision = svg('g', {}, root);
 card(decision, 820, 112, { stroke: C.teal, 'stroke-width': 3 });
 ICON.check(svg('g', { transform: 'translate(52 56)' }, decision), C.teal, 26);
-text(decision, 96, 50, 'Send Kim to AHU-2 at 11:00', 't36');
-text(decision, 96, 88, 'fixed before the practical, approved by Alex', 't24');
+text(decision, 96, 50, 'Send the technician at 11:00', 't36');
+text(decision, 96, 88, 'fixed before the class starts', 't24');
 
 const rule = svg('g', {}, root);
-text(rule, 0, 0, 'The value is in the links: what, where, who, and who may act.', 't30i', { style: 'font-weight:700' });
+text(rule, 0, 0, 'The value is in the links between the facts.', 't30i', { style: 'font-weight:700' });
 
 // ---------------------------------------------------------------- render
 const clips = [
@@ -64,7 +62,7 @@ const clips = [
   { name: 'Linked to people and roles', end: 10.4 },
   { name: 'A decision', end: 13.6 },
 ];
-const SHOW = { lab: 0.2, prac: 3.4, ahu: 4.2, vib: 5.0, kim: 7.8, alex: 8.6 };
+const SHOW = { lab: 0.2, prac: 3.4, ahu: 4.2, vib: 5.0, kim: 7.8 };
 
 function render(t) {
   for (const k in N) reveal(N[k].g, E.p(t, SHOW[k], 0.5, E.out), 14, `translate(${N[k].x} ${N[k].y})`);

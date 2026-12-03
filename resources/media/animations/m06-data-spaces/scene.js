@@ -17,7 +17,7 @@ function cyl(parent, w, h, col, fill) {
 
 // ---------------------------------------------------------------- the three owners
 const OWN = [
-  { name: 'Campus twin', who: 'Alex’s estates team', col: C.purple },
+  { name: 'Campus twin', who: 'Alex’s facilities team', col: C.purple },
   { name: 'District heating', who: 'city energy company', col: C.teal },
   { name: 'Bus network', who: 'bus operator', col: C.ink },
 ];

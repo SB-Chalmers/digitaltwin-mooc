@@ -280,7 +280,7 @@ def build(out=os.path.join(HERE, 'module-02.pptx')):
 
     # 2.1 Is that a twin?
     d.animation(1, 'One word, three pictures', 'One word, three pictures', 'm02-three-pictures',
-                ['', 'Alex pictures a dashboard that warns them…', 'Sam, who’d have to build it, pictures a live model…',
+                ['', 'Alex pictures a dashboard that warns them…', 'Sam, who’d have to build it, pictures a model…',
                  'And Robin, at the city, pictures the chemistry building as one block…'], only=range(4))
     d.bullets(1, 'Five questions for any twin', 'Five questions for any twin',
               ['Who moves the data, and how often?', 'How far along is it?', 'Does it pass five checks?',
@@ -292,22 +292,22 @@ def build(out=os.path.join(HERE, 'module-02.pptx')):
                '43 papers, 2001–2017, sorted by one thing: how data moves between the real thing and the digital one.',
                'Kritzinger, Karner, Traar, Henjes & Sihn (2018), IFAC-PapersOnLine 51(11)')
     d.animation(2, 'Who moves the data, each way?', 'Who moves the data, each way?', 'm02-integration-levels',
-                ['', 'In automatically, out by hand, it’s a shadow.', 'Both ways automatically, it’s a twin.',
-                 'The edge cases are where it gets useful.'])
+                ['', 'If it comes in automatically but goes back by hand, it’s a shadow.', 'If it moves automatically both ways, it’s a twin.',
+                 'Let’s try that on a few situations in Alex’s building.'])
     d.animation(2, 'How often?', 'How often?', 'm02-sync-async',
-                ['', 'Every five seconds, and Alex has an alarm straight away.', 'Then there’s a crack in the façade…',
-                 'So the rule is: sync faster than the change that matters…'])
+                ['', 'If it updates every few seconds, Alex gets an alarm straight away.', 'On the other hand, let’s say there’s a crack in the wall…',
+                 'So the data should update faster than the thing you care about changes…'])
     d.animation(2, 'Temporal resolution', 'Temporal resolution', 'm02-temporal-resolution',
-                ['', 'Every fifteen minutes is 96 a day.', 'Once a day is one.', 'Is AHU-2 failing?',
-                 'So choose the coarsest resolution that still answers your question.'])
+                ['', 'Every fifteen minutes, it’s 96.', 'Once a day, it’s just one.', 'Is the ventilation fan about to fail?',
+                 'So pick the coarsest resolution that still answers your question.'])
 
     # 2.3 How far along is it?
     d.divider(3, 4)
     d.animation(3, 'Maturity levels', 'How far along is it?', 'm02-maturity',
-                ['', 'Level four, interaction…', 'Level five, automation…', 'Most AEC systems today…'])
+                ['', 'Level four is interaction…', 'Level five is automation…', 'And level six is interoperability…'])
     d.animation(3, 'The value is in the links', 'The value is in the links', 'm02-connected-data',
-                ['', 'Now link it. Lab 3 has a practical at two…', 'Kim is the technician certified for AHU-2…',
-                 'Put those links together and the answer is obvious…'])
+                ['', 'But the digital twin is also connected to other bits of information…', 'And it knows that the technician who looks after that fan is free at eleven.',
+                 'Put those together, and the answer is clear…'])
 
     # 2.4 Five checks
     d.divider(4, 4)
@@ -321,36 +321,36 @@ def build(out=os.path.join(HERE, 'module-02.pptx')):
     d.finish(s, MOR, tl); notes(s, 'What the standards say')
     d.animation(4, ['Five checks', 'Two checks sort most claims'],
                 'Five checks', 'm02-five-criteria',
-                ['', 'The 2008 drawings.', 'The BMS dashboard.', 'The 3D model of the campus in the lobby.', 'And the ventilation twin…',
-                 'In practice, two checks sort most claims.'])
+                ['', 'First, the drawings from 2008.', 'Next, the building management dashboard.', 'Then there’s the 3D model of the campus…', 'And finally, the ventilation twin…',
+                 'In practice, two of these checks are enough…'])
 
     # 2.5 Kinds of twins
     d.divider(5, 5)
     d.animation(5, 'Start from the question', 'Start from the question', 'm02-scale',
-                ['', 'An asset twin: the chemistry building.', 'A system twin: the whole campus.',
-                 'An urban twin: the city.', 'As you zoom out, you see more things, each in less detail.'])
+                ['', 'An asset twin is a twin of one building…', 'A system twin covers a group of buildings…',
+                 'And an urban twin covers the city…', 'As you zoom out, you see more things, but each in less detail.'])
     d.animation(5, 'Instance and aggregate', 'Instance and aggregate', 'm02-instance-aggregate',
-                ['', 'Give each of the twenty buildings its own instance twin.', 'Now you can rank them.',
-                 'It points straight back at one instance…'])
+                ['', 'Now give each of the twenty buildings its own instance twin…', 'Now you can compare them.',
+                 'So you use the aggregate to spot which building needs attention…'])
     d.animation(5, 'Federation', 'Federation', 'm02-federation',
-                ['', 'Alone, the campus twin could only warn.', 'A federated twin… agree on what to share.',
-                 'Together, the loop closes.'])
+                ['', 'Each of them could have its own twin…', 'In a federated twin, each twin stays with its owner…',
+                 'Together, they can actually act.'])
     d.animation(5, 'Interconnected or integrated', 'Interconnected or integrated', 'm02-interconnected-integrated',
-                ['', 'You can put a translator in between…', '…until someone renames the room.',
-                 'Or both systems point at one shared vocabulary…', 'Interconnected is quicker to set up. Integrated lasts longer.'])
+                ['', 'You can add a translation in between…', '…until someone renames the room, and then the link breaks.',
+                 'The other way is for both systems to use one shared vocabulary…', 'Interconnecting is usually quicker to set up…'])
 
     # 2.6 A twin's life
     d.divider(6, 5.5)
     d.animation(6, "A twin's life", 'A twin’s life', 'm02-lifecycle',
-                ['', 'Then operation…', 'Then evolution. In 2035 the labs get refitted…', 'And in 2068 the building comes down.'])
+                ['', 'Next comes operation…', 'Then there’s evolution…', 'And eventually the building is taken down.'])
     d.animation(6, ['The twin can start before the building', 'Design twin', 'Planned against actual',
                     'One twin, three phases'],
                 'The twin can start before the building', 'm02-asset-life',
-                ['', 'By 2033, when the design team starts on the new wing…', 'Then construction, through 2035…',
-                 'To be honest about it…'])
+                ['', 'By the time the design team starts on the new wing…', 'Then comes construction…',
+                 'To be fair, by our five checks…'])
     d.animation(6, 'Who keeps it alive?', 'Who keeps it alive?', 'm02-who-keeps-it-alive',
-                ['', 'The contractor hands back the as-built model…', 'In the sale, only the building was sold.',
-                 'At every handover, three questions…'])
+                ['', 'The contractor hands back the as-built model…', 'But in the sale, only the building was sold.',
+                 'At every handover, there are three questions…'])
 
     # 2.7 Wrap-up
     d.divider(7, 2)

@@ -89,7 +89,7 @@ function render(t) {
   });
 
   caps.forEach((g, i) => {
-    const k = i === cur ? E.p(t, CT[i] + 0.6, 0.4) : 0;
+    const k = E.p(t, CT[i] + 0.6, 0.4) * (i < 4 ? 1 - E.p(t, CT[i + 1], 0.3) : 1);   // fade the old caption out, no snap
     reveal(g, i === 4 ? k * (1 - E.p(t, 15.8, 0.3)) : k, 10, 'translate(40 510)');
   });
   reveal(rule, E.p(t, 16.0, 0.5, E.out), 10, 'translate(40 540)');

@@ -246,7 +246,7 @@ Following constructive alignment principles, each assessment directly measures s
 | **Capstone Project 2** (Project Specification) | LO4, LO5, LO6, LO8, LO9 | Analyze, Evaluate, Create |
 | **Module 6 Reflection** | LO3, LO4, LO8 | Analyze, Evaluate |
 
-Capstone 1 is released in week 5 (due end of week 6) and Capstone 2 in week 6 (due end of week 7). Both are graded by Sanjay Somanath and Vasilis Nasarentin using the rubrics in the syllabus.
+Capstone 1 is released in week 5 (due end of week 6) and Capstone 2 in week 6 (due end of week 7). Both are graded by Sanjay Somanath and Vasilis Naserentin using the rubrics in the syllabus.
 
 ### Note on Academic Integrity
 

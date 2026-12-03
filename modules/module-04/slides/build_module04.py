@@ -294,8 +294,8 @@ def build(out=os.path.join(HERE, 'module-04.pptx')):
 
     # 4.1 Robin's email
     d.animation(1, "Robin's email", 'Robin’s email', 'm04-robins-email',
-                ['', 'Three people read that email…', 'Here’s the problem. Our twin can tell you the fan speed…'])
-    d.cards(1, 'Three people, one twin', 'Three people, one twin', 'Someone builds it, someone uses it, someone asks for something from it.',
+                ['', 'It sounds like a simple request.', 'And that’s where it gets tricky.'])
+    d.cards(1, 'Three people, one twin', 'Beyond the campus', 'Someone builds it, someone uses it, someone asks for something from it.',
             [('Sam builds it', 'Digital twin developer on the university’s digital team'),
              ('Alex uses it', 'Facility manager, owns the campus data'),
              ('Robin asks', 'Energy planner at the city, wants data from the twin')])
@@ -305,17 +305,17 @@ def build(out=os.path.join(HERE, 'module-04.pptx')):
     # 4.2 Where is it?
     d.divider(2, 5)
     d.animation(2, "Sam's first afternoon", 'Sam’s first afternoon', 'm04-where-is-it',
-                ['', 'Then the campus buildings, straight out of the BIM models…', 'Three different ideas of “where”.',
-                 'Sam does that for each building, and they all snap into place.'])
+                ['', 'Then Sam adds the campus buildings, straight from the BIM models.', 'So what went wrong?',
+                 'And Alex’s phone uses GPS…'])
     d.bullets(2, 'Coordinate systems', 'Coordinate reference systems',
               [[('WGS 84 ', True), ('GPS: latitude and longitude, in degrees', False)],
                [('National grids ', True), ('like SWEREF 99 TM: metres east and north', False)],
                [('BIM local ', True), ('millimetres from a corner of the building', False)],
-               [('None is wrong. ', True), ('Mixing them without knowing is.', False)]])
+               [('Each works on its own. ', True), ('Problems come when you mix them without realising.', False)]])
     d.bullets(2, 'Georeferencing', 'Pin the model to the earth',
               ['One point you know in both systems', 'The direction to north', 'The height system'])
     d.animation(2, 'Vector and raster', 'Vector and raster', 'm04-vector-raster',
-                ['', 'Raster data is a grid of cells…', 'You’ll find both in a twin.'])
+                ['', 'Raster data works differently.', 'So vector is good for things…'])
     table(d, 2, "Formats you'll meet", 'Formats you’ll meet',
           [['Holds', 'Formats'], ['Vector', 'GeoJSON · GeoPackage · Shapefile'], ['Raster', 'GeoTIFF'],
            ['Point clouds', 'LAS · LAZ'], ['3D city', 'CityGML · CityJSON'], ['Buildings', 'IFC']])
@@ -327,12 +327,14 @@ def build(out=os.path.join(HERE, 'module-04.pptx')):
     # 4.3 How much detail?
     d.divider(3, 5)
     d.animation(3, 'Zoom out', 'Zoom out', 'm04-zoom-out',
-                ['', 'Zoom out to the chemistry building.', 'The campus.', 'The city.', 'So five things change together.'])
+                ['', 'Now zoom out to the chemistry building.', 'Zoom out again to the campus.', 'And then the city.',
+                 'And at this scale, most of the data isn’t yours any more.'])
     d.bullets(3, 'What changes as you zoom out', 'What changes as you zoom out',
               ['The extent grows', 'The resolution drops', 'The number of objects explodes', 'The update rate slows',
                'The owner changes'])
     d.animation(3, 'One meter, two views', 'One meter, two views', 'm04-three-views',
-                ['', 'So Sam doesn’t send Robin the BMS.', 'Robin never sees a fan…', 'Room-level detail stays on campus.'])
+                ['', 'So Sam doesn’t send Robin everything from the building management system.', 'Robin never sees a fan, and doesn’t need to.',
+                 'The detailed data stays on campus.'])
     d.bullets(3, 'Picking the scale', 'Picking the scale: five questions',
               ['What’s the question?', 'Who’s asking it?', 'How far does it reach?', 'How often does the answer change?',
                'Whose data is it?'])
@@ -344,15 +346,15 @@ def build(out=os.path.join(HERE, 'module-04.pptx')):
                [('ISO 19111 ', True), ('coordinate reference systems', False)],
                [('ISO 19107 ', True), ('geometry: points, lines, surfaces, solids', False)]])
     d.animation(4, 'A picture or the data?', 'A picture or the data?', 'm04-web-services',
-                ['', 'With a Web Feature Service, or OGC API Features…', 'And when Robin’s colleagues want to see the whole city in 3D…',
-                 'So: WMS for a picture, features for data, 3D Tiles for looking around in 3D.'])
+                ['', 'With a Web Feature Service, or its newer version called OGC API Features…', 'And if Robin’s colleagues want to look around the whole city in 3D…',
+                 'So in short: a map service gives you a picture…'])
     d.bullets(4, 'CityGML', 'CityGML: a city model with meaning',
               [[('OGC standard, ', True), ('now at version 3.0; CityJSON is a lighter encoding', False)],
                [('A building is a building, ', True), ('with roof, walls, height, use and year built', False)],
                [('Roads, terrain, water and vegetation too', True)]])
     d.animation(4, 'Level of detail', 'Level of detail', 'm04-lod',
-                ['', 'LoD1 is a block…', 'LoD2 adds the real roof shape.', 'LoD3 adds windows, doors… AHU-2 on the roof.',
-                 'CityGML 3.0 can also describe indoor spaces, like Lab 3.', 'Which one do you need?'])
+                ['', 'At LoD1, it’s a simple block…', 'LoD2 adds the real shape of the roof.', 'LoD3 adds windows, doors and things on the outside…',
+                 'And the latest version of CityGML can also describe the spaces inside…', 'So which one do you need?'])
     d.bullets(4, 'An open urban platform', 'DIN SPEC 91357',
               ['A city data platform in layers, with open interfaces', 'Campus, energy company and city plug into the same platform',
                'For Robin: a live link instead of a spreadsheet in March'])
@@ -373,12 +375,12 @@ def build(out=os.path.join(HERE, 'module-04.pptx')):
                [('Names: ', True), ('IfcSpace vs a CityGML room, different IDs', False)],
                [('Purpose: ', True), ('made to build vs made to plan', False)]])
     d.animation(5, 'Pinning the building', 'Pinning the building', 'm04-bim-meets-gis',
-                ['', 'First, georeference it…', 'Then, simplify it for the audience.', 'And then link the two.'])
+                ['', 'First, Sam places the building on the map.', 'Second, Sam simplifies the building for the city.', 'Finally, Sam keeps the two versions connected.'])
     d.animation(5, "Robin's answer", 'Robin’s answer', 'm04-heat-map',
-                ['', 'Each campus building… and the January peak.', 'And one building stands out.',
-                 'So Robin plans the campus substation upgrade for after the refit.', 'That’s one twin with three views.'])
+                ['', 'Every campus building is on the city’s map…', 'And one building stands out.',
+                 'So Robin waits.', 'There’s no point upgrading the substation for labs that are about to change.'])
     d.animation(5, 'The twin feeds the refit', 'The twin feeds the refit', 'm04-design-twin',
-                ['', 'And Robin doesn’t have to wait for the wing to be built…', 'That’s the design team and the city using the same twin…'])
+                ['', 'The design team’s model then goes onto the city’s map…', 'So Robin can see what the refitted building will need…'])
     d.bullets(5, 'Same twin, other questions', 'Same twin, other questions',
               ['Which roofs suit solar panels?', 'What would a new building permit affect?', 'How do I find my way around campus?',
                'Which buildings are at risk in a cloudburst?'])
@@ -396,11 +398,11 @@ def build(out=os.path.join(HERE, 'module-04.pptx')):
     d.finish(s, MOR, tl); notes(s, 'Key takeaways')
     d.question(6, 'Next: Module 5', 'Lab 3 · Room C3.012 · Building 7',
                'Everything lines up on the map. But the twin doesn’t know these are the same thing. '
-               'That’s meaning, not geometry: Module 5.')
+               'More on that in Module 5.')
     d.bullets(6, 'Before you move on', 'Before you move on',
               ['Have a look at the readings', 'Try the practice quiz',
                'Forum: run one question from your work through the five scale questions',
-               [('Then the graded quiz: ', True), ('three attempts, as usual', False)]])
+               'Then the graded quiz'])
 
     d.outro('05', 'Data, Ontologies, & Integration')
     d.prs.slides[-3].notes_slide.notes_text_frame.text = (

@@ -15,7 +15,7 @@ const mail = svg('g', {}, root);
   const a = svg('g', { transform: 'translate(46 32)' }, mail);
   if (typeof robinAvatar === 'function') robinAvatar(a, { r: 24, bg: '#FFFFFF' });
   text(mail, 84, 40, 'Robin · City planning office', '', { style: `font-size:24px;font-weight:700;fill:${C.ink}` });
-  text(mail, 876, 40, 'to: Campus estates', 'end t24');
+  text(mail, 876, 40, 'to: Campus facilities', 'end t24');
   text(mail, 40, 116, 'District heating plan 2035', 't36');
   text(mail, 40, 176, 'Can you send us each building’s heat demand,', 't30i');
   text(mail, 40, 218, 'on our map, by March?', 't30i', { style: 'font-weight:700' });

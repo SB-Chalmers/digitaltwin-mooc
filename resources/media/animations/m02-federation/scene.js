@@ -19,7 +19,7 @@ function member(x, y, w, h, title, owner) {
   return { outer, g, pic, lock, act, x, y, w, h };
 }
 const TT = member(40, 200, 380, 262, 'Timetable', 'university scheduling');
-const CA = member(620, 110, 420, 400, 'Campus twin', 'Alex’s estates team');
+const CA = member(620, 110, 420, 400, 'Campus twin', 'Alex’s facilities team');
 const GR = member(1240, 30, 460, 232, 'Heat grid twin', 'city energy utility');
 const BU = member(1240, 350, 460, 232, 'Bus twin', 'bus operator');
 const ALL = [TT, CA, GR, BU];

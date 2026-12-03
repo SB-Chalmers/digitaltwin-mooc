@@ -339,6 +339,41 @@ class M06(Deck):
                          text=note, anchor='b', inset=40, text_style=dict(size=20, col='tx2'))
             for k, o in enumerate(c.get('overlays', [])):
                 at = _sec(o['at']) - _sec(c['tin'])
+                if o.get('rec'):
+                    # a screen recording of Navid's prototype, full-frame, with an English caption card top left;
+                    # a dashed placeholder until shot-N.mp4 exists in modules/module-06/prototype-recording/
+                    rec = rec_clip(o['rec'])
+                    hold = (clip_ms(rec) if rec else o['secs'] * 1000) + 1500
+                    if rec:
+                        back = self.box(s, f'Recording {k + 1} backdrop', 0, 0, 1920, 1080, 'bg1')
+                        mv = s.shapes.add_movie(rec, 0, 0, Emu(emu(1920)), Emu(emu(1080)),
+                                                poster_frame_image=_poster(rec, 0.2, f'rec-shot-{o["rec"]}'),
+                                                mime_type='video/quicktime' if rec.endswith('.mov') else 'video/mp4')
+                        mv.name = f'Recording {k + 1} prototype shot {o["rec"]}'
+                        mv._element.nvPicPr.cNvPr.set('descr', f'Screen recording of the street twin prototype: {o["does"]}')
+                        for tm in s._element.findall('{http://schemas.openxmlformats.org/presentationml/2006/main}timing'):
+                            s._element.remove(tm)
+                        shown, extra = [back, mv.shape_id], [dict(spid=mv.shape_id, kind='play', dur=clip_ms(rec))]
+                    else:
+                        ph = self.box(s, f'!!Recording {k + 1} placeholder', 0, 0, 1920, 1080, 'bg2', line_c='accent5',
+                                      line_w=3, dash=True, anchor='ctr', inset=120,
+                                      text=[f'SCREEN RECORDING · PROTOTYPE SHOT {o["rec"]} · {o["secs"]} s', o['does'],
+                                            f'Save it as modules/module-06/prototype-recording/shot-{o["rec"]}.mp4 '
+                                            'and rebuild (see RUNBOOK.md there).'],
+                                      text_style=dict(size=24, col='tx2'))
+                        shown, extra = [ph], ()
+                    if o.get('kicker'):
+                        card = self.box(s, f'Recording {k + 1} caption', REC_CAP[0], REC_CAP[1], REC_CAP[2], REC_CAP[3],
+                                        'bg1', geom='roundRect', text=[o['kicker'].upper(), o['text']], inset=36,
+                                        anchor='ctr', text_style=dict(size=24, bold=True, col='tx1'))
+                        self._kicker(next(x for x in s.shapes if x.shape_id == card))
+                        rule = self.box(s, f'Recording {k + 1} caption rule', REC_CAP[0], REC_CAP[1], 14, REC_CAP[3], 'accent2')
+                        shown += [card, rule]
+                    tl.at(at, shown, hold, extra=extra)
+                    ov_notes.append(f'Recording {k + 1} at {o["at"]} (clip {_mmss(at)}), {hold / 1000:.0f} s: prototype '
+                                    f'shot {o["rec"]} ({o["does"]})' + (f'; caption: {o["kicker"]}: {o["text"]}' if o.get('kicker') else '')
+                                    + ('' if rec else ' [NOT RECORDED YET: placeholder]'))
+                    continue
                 if o.get('anim'):
                     # a full-frame cutaway: the speaker keeps talking underneath, the animation plays over them
                     clip = cutaway_clip(o['anim'], o.get('clips', [1]))
@@ -457,6 +492,19 @@ def _poster(path, t, key):
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', f'{t:.2f}', '-i', path, '-frames:v', '1',
                         '-vf', 'scale=1280:-2', '-q:v', '4', out], check=True)
     return out
+
+
+REC_DIR = os.path.join(HERE, '..', 'prototype-recording')  # git-ignored: screen recordings of Navid's prototype
+REC_CAP = (80, 80, 820, 220)  # recording caption: top left, clear of the prototype's own buttons (top right, bottom)
+
+
+def rec_clip(n):
+    """shot-N.mp4 (or .mov) from the prototype-recording folder, or None if not recorded yet."""
+    for ext in ('mp4', 'mov', 'm4v'):
+        f = os.path.join(REC_DIR, f'shot-{n}.{ext}')
+        if os.path.exists(f):
+            return f
+    return None
 
 
 CUTS = os.path.join(HERE, '.cutaways')  # git-ignored: scene clips joined for one cutaway
@@ -614,7 +662,10 @@ def write_edit_list(path=os.path.join(HERE, '..', 'steve-edit-list.md'), cut=Non
     for i, (c, a, b, dur) in enumerate(plan):
         for o in c.get('overlays', []):
             rows.append(f"| {i + 1} | {o['at']} | {_mmss(a + _sec(o['at']) - _sec(c['tin']))} | "
-                        f"{o['kicker']}: **{o['text']}** |")
+                        + (f"Prototype recording, shot {o['rec']} ({o['secs']} s): {o['does']}"
+                           + (f" Caption: {o['kicker']}: **{o['text']}**" if o.get('kicker') else '')
+                           if o.get('rec') else
+                           (f"Animation {o['anim']}: " if o.get('anim') else '') + f"{o['kicker']}: **{o['text']}**") + ' |')
     rows.append('')
     open(path, 'w', encoding='utf-8').write('\n'.join(rows))
     return path, total
@@ -639,7 +690,10 @@ NAVID_CUT = [
          last='…during a normal Wednesday.'),
     dict(title='A street in Malmö', quote='The street means different things to different people.',
          tin='00:03:50.0', tout='00:04:24.2',
-         first='So [street name] is one of Malmö’s most important…', last='…from car street to bicycle street.'),
+         first='So Södra Förstadsgatan is one of Malmö’s most important…', last='…from car street to bicycle street.',
+         overlays=[dict(at='00:03:56.0', rec=1, secs=16, kicker='Södra Förstadsgatan, Malmö',
+                        text='car street today, bicycle street in 2027',
+                        does='High aerial pushes in along the street on IDAG, then swaps to 2027 in place.')]),
     dict(title='', quote='', card=False, tin='00:04:37.6', tout='00:05:15.0',
          first='The problem that this digital twin is trying to address…', last='…in the same spatial environment.',
          overlays=[dict(at='00:04:42.9', anim='m06-street-shared', kicker='One street, many pictures of it',
@@ -653,17 +707,26 @@ NAVID_CUT = [
          first='When designing a social digital twin…', last='…in their different types of devices.',
          cutaway='m06-human-layer clip 3 over “feedback from residents… surveys, observations” (about 00:10:15)',
          overlays=[dict(at='00:08:54.3', anim='m06-street-rhythms', kicker='How often does the twin update?',
-                        text='fences daily, deliveries weekly, clinic visits monthly')]),
+                        text='fences daily, deliveries weekly, clinic visits monthly'),
+                   dict(at='00:09:36.8', rec=3, secs=14, kicker='Translated for one shop',
+                        text='Hemköp’s deliveries, month by month',
+                        does='Actor view: descends to Hemköp in SEP, its card shows September, then flips to NOV.')]),
     dict(title='Thinking like an architect', quote='It’s equally important not to lose the relationships between those parts.',
          tin='00:11:11.0', tout='00:12:16.0',
          first='My background as an architect…', last='…they are part of the same system.'),
     dict(title='Communication as translation',
          quote='An engineer, a planner, a politician and a shop owner… don’t necessarily speak the same language.',
          tin='00:12:21.6', tout='00:12:53.0',
-         first='Understanding stakeholders is an important part…', last='…and others through text.'),
+         first='Understanding stakeholders is an important part…', last='…and others through text.',
+         overlays=[dict(at='00:12:33.0', rec=5, secs=16, kicker='One message per shop',
+                        text='the city’s plan, in each shop’s own terms',
+                        does='Actor view in NOV: Pressbyrån, then Ambrosia across the street, then Hemköp, arcing over the street.')]),
     dict(title='', quote='', card=False, tin='00:13:02.4', tout='00:13:31.0',
          first='I often think about communication as a form of translation.',
-         last='…the ability to translate between different forms of knowledge.'),
+         last='…the ability to translate between different forms of knowledge.',
+         overlays=[dict(at='00:13:15.4', rec=4, secs=14, kicker='Same street, two audiences',
+                        text='citizens and shops, one shared model',
+                        does='Citizen view of the works in NOV, switches to the actor view at Hemköp, and back.')]),
     dict(title='What it takes to succeed', quote='A social digital twin needs more than good technology to succeed.',
          tin='00:13:38.8', tout='00:14:11.0',
          first='A social digital twin needs more than good technology…', last='…will eventually lose credibility.',
@@ -678,7 +741,9 @@ NAVID_CUT = [
          last='…create a shared understanding of the problem.'),
     dict(title='Better conversations', quote='The goal is to create a better shared understanding of the real one.',
          tin='00:17:51.9', tout='00:18:36.5',
-         first='For me, the most interesting opportunity…', last='…a better shared understanding of the real one.'),
+         first='For me, the most interesting opportunity…', last='…a better shared understanding of the real one.',
+         overlays=[dict(at='00:18:06.2', rec=6, secs=20,
+                        does='2027 at cycling height: a slow ride down the new bicycle street, no interface.')]),
 ]
 NAVID_LEFT_OUT = ('00:44–01:47 (how digital tools changed for architects; LLMs let them build their own), the '
                   'interviewer’s questions and production talk (05:17–06:16, 07:09–08:13), and 16:08–17:44 (LLMs, '
@@ -788,25 +853,29 @@ def build_roadmap_template(out=os.path.join(HERE, 'roadmap-template.pptx')):
              'Holiday schedule sent back to AHU-2', '19 buildings, same ontology, same pipelines', 'Share through the city data space'],
             ['Owner named, budget agreed?', 'Data passes the quality checks?', 'Safety officer signs off?',
              'Cost per twin falling?', 'Usage rules agreed?'],
-            ['Alex, estates director', '+ Sam (twin developer)', '+ BMS contractor, safety officer', '+ ontology steward',
+            ['Alex, property owner', '+ Sam (twin developer)', '+ BMS contractor, safety officer', '+ ontology steward',
              '+ Robin (the city), legal'],
-            ['Director · Alex · –', 'Director · Sam · nobody (read-only)', 'Director · Sam · Alex, with sign-off',
-             'Director · Sam + steward · Alex', 'Director · Sam + steward · Alex; the city reads only']]
+            ['Property owner · Alex · –', 'Property owner · Sam · nobody (read-only)', 'Property owner · Sam · Alex, with sign-off',
+             'Property owner · Sam + steward · Alex', 'Property owner · Sam + steward · Alex; the city reads only']]
     for title, body in [('Example: Alex’s campus twin', alex), ('Your roadmap', [[''] * 5 for _ in labels])]:
         s = d.slide('08 Comparison table'); s.shapes.title.text = title
         d.crumb(s, 'M06 · Roadmap template for Capstone 2')
-        tbl = s.placeholders[10].insert_table(len(labels) + 1, 6).table
+        gf = s.placeholders[10].insert_table(len(labels) + 1, 6)
+        gf.top = Emu(1600200)  # sits higher, so the taller rows fit (Canvas thread fix, 2026-12-01)
+        tbl = gf.table
         tbl.columns[0].width = Emu(emu(300))
         for c in range(1, 6):
             tbl.columns[c].width = Emu(emu(292))
         for r in range(len(labels) + 1):
-            tbl.rows[r].height = Emu(emu(60 if r == 0 else 120))
+            tbl.rows[r].height = Emu(emu(60)) if r == 0 else Emu(820000)
             for c in range(6):
                 val = head[c] if r == 0 else (labels[r - 1] if c == 0 else body[r - 1][c - 1])
                 cell = tbl.cell(r, c); cell.text = val
                 for para in cell.text_frame.paragraphs:
                     for run in para.runs:
-                        run.font.size = Pt(16 if r and c else 18); run.font.bold = (r == 0 or c == 0)
+                        # name the font: without it LibreOffice/PDF export falls back to Arial or DejaVu
+                        run.font.name = 'Inter'
+                        run.font.size = Pt(14 if r and c else 15); run.font.bold = (r == 0 or c == 0)
         s.notes_slide.notes_text_frame.text = ('Three to five phases. Start small. One goal and one gate per phase. '
                                                'For every phase, name who owns the twin, who updates it and who may act on it.')
     d.prs.save(out)

@@ -23,7 +23,7 @@ function system(x, title, owner, rows) {
   return { outer, g, vals, hl, x };
 }
 const TT = system(40, 'Timetable', 'university scheduling', [['room', 'KC-L3'], ['type', 'Lecture'], ['time', '08:00–10:00']]);
-const CA = system(1260, 'Campus twin', 'Alex’s estates team', [['space', 'Lab 3'], ['occupied', 'yes'], ['airflow', 'full, 07:30']]);
+const CA = system(1260, 'Campus twin', 'Alex’s facilities team', [['space', 'Lab 3'], ['occupied', 'yes'], ['airflow', 'full, 07:30']]);
 const SY = 150;
 attr(CA.hl, { y: 174, height: 96 });
 

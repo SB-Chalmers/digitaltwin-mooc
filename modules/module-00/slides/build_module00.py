@@ -170,7 +170,7 @@ def build(out=os.path.join(HERE, 'module-00.pptx')):
     weeks = ['Introduction & context', 'Understanding digital twin concepts', 'Technologies & platforms',
              'Spatial data & multi-scale twins', 'Data, ontologies & integration',
              'Expert perspectives & implementation', 'Future trends & wrap-up']
-    tags = {5: 'Capstones out', 6: 'Capstone 1 due', 7: 'Capstone 2 due'}
+    tags = {5: 'Capstone 1 out', 6: 'C1 due · C2 out', 7: 'Capstone 2 due'}
     tiles = []
     for i, name in enumerate(weeks):  # one row per week; the capstone weeks get a tag on the right
         y = 240 + i * 100

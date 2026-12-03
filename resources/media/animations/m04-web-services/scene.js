@@ -129,12 +129,12 @@ function render(t) {
   ask.setAttribute('opacity', E.p(t, 0.3, 0.5) * (1 - E.p(t, T[3] + 0.1, 0.4)));
   reqs.forEach((r, i) => {
     reveal(r.g, E.p(t, 0.2 + i * 0.15, 0.5, E.out), 10, `translate(40 ${LY(i)})`);
-    const on = i < 3 ? active(t, i) : 0, done = t > T[i + 1];
+    const on = i < 3 ? active(t, i) : 0;
     r.bg.setAttribute('fill', lerpColor(C.surface, C.purple, on));
     r.t1.setAttribute('style', `font-size:32px;font-weight:800;fill:${on > 0.5 ? '#FFFFFF' : C.ink}`);
-    r.t2.setAttribute('opacity', done ? 0 : 1);
+    r.t2.setAttribute('opacity', 1 - E.p(t, T[i + 1], 0.25));   // cross-fade to the result line, no jump at the clip start
     r.t2.setAttribute('style', `font-size:24px;fill:${on > 0.5 ? '#FFFFFF' : C.muted}`);
-    r.res.setAttribute('opacity', done ? E.p(t, T[i + 1], 0.4) : 0);
+    r.res.setAttribute('opacity', E.p(t, T[i + 1] + 0.15, 0.4));
   });
   // a request flies to the panel at the start of each of the first three clips
   const k = [0, 1, 2].map(i => E.p(t, T[i] + 0.5, 0.9));

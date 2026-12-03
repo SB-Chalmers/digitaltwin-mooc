@@ -1,5 +1,5 @@
 // M06 · Who owns it, who runs it — video 6.5 (MLO6.3, Capstone 2 "Roles").
-// The campus twin at roll-out, as a team. The estates director owns it, Alex's team runs it and acts on it,
+// The campus twin at roll-out, as a team. The property owner owns it, Alex's team runs it and acts on it,
 // Sam builds and updates it, and three more people are in the loop. Then Module 2's handover rule lands
 // on the same picture: name who owns the twin, who updates it and who may act on it.
 // Clips: 1 owns; 2 runs; 3 builds and updates; 4 in the loop; 5 the handover rule.
@@ -9,7 +9,7 @@ const CW = 320, CH = 470, CX = [40, 390, 740, 1090], CY = 70;
 
 // ---------------------------------------------------------------- the four columns
 const COLS = [
-  { head: 'OWNS IT', col: C.purple, who: 'director', name: 'Estates director', role: 'sets priorities', skill: ['signs the budget,', 'answers for it'], tag: 'owns' },
+  { head: 'OWNS IT', col: C.purple, who: 'director', name: 'Property owner', role: 'sets priorities', skill: ['signs the budget,', 'answers for it'], tag: 'owns' },
   { head: 'RUNS IT DAY TO DAY', col: C.purple, who: 'alex', name: 'Alex', role: 'facility manager', skill: ['knows the buildings,', 'acts on what it says'], tag: 'may act' },
   { head: 'BUILDS AND UPDATES', col: C.teal, who: 'sam', name: 'Sam', role: 'twin developer', skill: ['pipelines, ontology,', 'the platform'], tag: 'updates' },
 ];

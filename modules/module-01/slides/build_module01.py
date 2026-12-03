@@ -276,8 +276,8 @@ def build(out=os.path.join(HERE, 'module-01.pptx')):
     # 1.2 The problem
     d.divider(2, 5)
     d.animation(2, 'Meet Alex', 'Meet Alex', 'm01-meet-alex',
-                ['', 'One morning Alex gets a call…', 'First stop, the building management system.',
-                 'Then Alex goes looking for the mechanical drawings…', 'Then a call to the maintenance contractor…'])
+                ['', 'One morning Alex gets a call…', 'The building management system, that’s the software that monitors the building…',
+                 'Alex needs the drawings to see which labs that fan serves.', 'And to know if this has happened before, Alex has to call the maintenance contractor.'])
     d.cards(2, 'Three persistent problems', 'Three problems that keep coming back', 'What Alex is running into',
             [('Repetition', 'The same data typed into system after system'),
              ('Silos', 'Everyone has a piece, nobody has the whole picture'),
@@ -292,15 +292,15 @@ def build(out=os.path.join(HERE, 'module-01.pptx')):
                [('Ask first: ', True), ('who pays for this, and why?', False)]])
     # the cast, with the shared _kit avatars used in every later module
     d.animation(2, 'Who\'s involved?', 'Who’s involved? Three people, three reasons to care', 'm01-meet-the-cast',
-                ['', 'Sam, on the university’s digital team, builds it…', 'And Robin, an energy planner at the city, plans with it…'])
+                ['', 'We also have Sam…', 'And finally, we have Robin…'])
 
     # 1.3 What is a digital twin?
     d.divider(3, 5)
     d.animation(3, 'Start with something familiar', 'Start with something familiar', 'm01-thermostat',
-                ['', 'Then, on its own, it switches the heating on…', 'So you’ve got a real thing, your home…'])
+                ['', 'Then it switches the heating on by itself…', 'So there’s a real thing, your home…'])
     d.animation(3, ['Three components', '1 · Physical entity', '2 · Virtual replica', '3 · Information mechanism'], 'Every digital twin has three parts', 'm01-three-components',
                 ['', 'The physical entity is the real thing…', 'The virtual replica is the digital side…',
-                 'The information mechanism is what connects the two…'])
+                 'The information mechanism connects the two…'])
     s = d.slide('05 Key term'); d.crumb_v(s, 3)
     s.shapes.title.text = 'Digital twin'
     d.fill(s, 1, 'A digital representation of a target entity with data connections that enable convergence '
@@ -308,8 +308,8 @@ def build(out=os.path.join(HERE, 'module-01.pptx')):
     d.fill(s, 12, 'Source: ISO/IEC 30173:2023, Digital twin — Concepts and terminology')
     d.finish(s, MOR); notes(s, 'The ISO definition')
     d.animation(3, 'The loop in action', 'The loop in Alex’s building', 'm01-twin-loop',
-                ['', 'Alex asks: what if we cut ventilation in the empty labs…', 'The twin runs the scenario…',
-                 '…and the new schedule goes straight to the building automation system.'])
+                ['', 'Alex asks a question: what if we turn the ventilation down in the empty labs…', 'The twin runs the numbers…',
+                 'So the new schedule goes straight to the building’s controls.'])
 
     # 1.4 Model, shadow or twin?
     d.divider(4, 4)
@@ -317,7 +317,7 @@ def build(out=os.path.join(HERE, 'module-01.pptx')):
                'Model, shadow and twin aren’t the same thing. The difference is how data moves between '
                'the real asset and the digital one.', 'After Kritzinger et al. (2018). More in Module 2.')
     d.animation(4, ['Digital model', 'Digital shadow', 'Digital twin'], 'Model, shadow or twin?', 'm01-model-shadow-twin',
-                ['', 'A digital model has no automatic data flow…', 'A digital shadow adds automatic flow in one direction…',
+                ['', 'A digital model has no automatic data flow at all…', 'A digital shadow adds automatic data flow in one direction…',
                  'A digital twin closes the loop…'])
     s = d.titled('08 Comparison table', 4, 'Model, shadow or twin?')
     rows = [['', 'Digital model', 'Digital shadow', 'Digital twin'],
@@ -338,7 +338,7 @@ def build(out=os.path.join(HERE, 'module-01.pptx')):
     # 1.5 Why now?
     d.divider(5, 3)
     d.animation(5, ['From Apollo to buildings', 'Four threads converging'], 'Why now?', 'm01-timeline',
-                ['', 'AEC got there on its own path…', 'Only now are these coming together.'])
+                ['', 'In AEC it came along a different path…', 'And it’s only recently that these have started to come together.'])
     s = d.titled('09 Process (4 steps)', 5, 'What made it possible')
     g = d.own_graphics(s)
     tl = Timeline()
@@ -354,8 +354,8 @@ def build(out=os.path.join(HERE, 'module-01.pptx')):
     d.finish(s, MOR, tl); notes(s, 'What made it possible')
     # one beat per phase (AEC breadth): design, site, bridge, one clip each
     d.animation(5, 'Twins in AEC today', 'Twins in AEC today', 'm01-twins-today',
-                ['', 'On site: the contractor scans the building every week…',
-                 'In infrastructure: strain sensors on bridges and tunnels…'])
+                ['', 'On a construction site, a contractor can scan the building every week…',
+                 'In infrastructure projects, sensors on bridges and tunnels…'])
 
     # 1.6 Your learning journey
     d.divider(6, 3)

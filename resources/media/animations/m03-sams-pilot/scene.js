@@ -11,7 +11,7 @@ const WHAT = [
   'Twin graph + anomaly model on the fan',
   '3D view for Alex · schedules back to the BMS',
 ];
-const OWN = ['Estates', 'University IT', 'University IT', 'Sam', 'Alex'];
+const OWN = ['Facilities', 'University IT', 'University IT', 'Sam', 'Alex'];
 const what = WHAT.map((s, i) => { const g = svg('g', {}, root); text(g, L[i].x + 390, L[i].cy + 10, s, 't30i', { style: 'font-size:27px;font-weight:600' }); return g; });
 L.forEach(Ly => Ly.title.setAttribute('style', `font-size:32px;font-weight:800;fill:${C.ink}`));
 const own = OWN.map((s, i) => { const g = svg('g', {}, root); chip(g, 1250, L[i].cy, s, { w: 230, size: 26, fill: i >= 3 ? C.purpleLt : C.tealLt, color: i >= 3 ? C.purple : C.teal }); return g; });

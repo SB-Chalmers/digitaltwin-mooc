@@ -98,6 +98,7 @@ const clips = [
 ];
 
 function render(t) {
+  root.setAttribute('opacity', E.p(t, 0, 0.4));   // fade in from the blank poster, so the first clip doesn't pop
   db.setAttribute('opacity', E.p(t, 0.1, 0.5));
   tables.forEach((g, i) => g.setAttribute('opacity', E.p(t, 0.4 + i * 0.2, 0.4)));
 

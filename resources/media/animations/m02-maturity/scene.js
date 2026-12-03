@@ -92,6 +92,7 @@ const clips = [
 const AT = [0.8, 2.6, 4.6, 7.2, 10.6, 12.2];   // when each level is reached
 
 function render(t) {
+  root.setAttribute('opacity', E.p(t, 0, 0.4));   // fade in from the blank poster, so the first clip doesn't pop
   let lvl = -1;
   AT.forEach((a, i) => { if (t >= a) lvl = i; });
   ladder.forEach((l, i) => {

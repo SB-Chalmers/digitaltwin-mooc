@@ -134,7 +134,7 @@ Which task should run **on site** (at the edge), not in the cloud?
 
 A) Comparing energy use per square metre across twenty buildings
 B) Training a forecasting model on last year's data
-C) Giving the estates director a portfolio dashboard for all twenty buildings
+C) Giving the property owner a portfolio dashboard for all twenty buildings
 D) Boosting extract within seconds when a fume cupboard loses airflow
 
 **Answer: D.** It's urgent and must keep working if the network fails, so it runs on site. The others are big, slow or shared, which is what the cloud is good at.
@@ -155,7 +155,7 @@ D) Reading the BACnet points from the BMS
 **Sam is comparing two platforms for the pilot. Both look good in the demo. Which question best protects the university over the life of the building?**
 
 A) Can we get all our data back out in open formats if we switch?
-B) Which one has the most realistic 3D view for the estates director?
+B) Which one has the most realistic 3D view for the property owner?
 C) Which one offers the most built-in AI features?
 D) Which one is cheapest for the first year?
 

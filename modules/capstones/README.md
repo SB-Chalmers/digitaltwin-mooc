@@ -1,6 +1,6 @@
 # Capstones
 
-Capstone 1 is released in week 5 with Module 5, Capstone 2 in week 6 with Module 6. Both are graded by Sanjay Somanath and Vasilis Nasarentin.
+Capstone 1 is released in week 5 with Module 5, Capstone 2 in week 6 with Module 6. Both are graded by Sanjay Somanath and Vasilis Naserentin.
 
 | | Capstone 1: Ontology design | Capstone 2: Project specification |
 |---|---|---|

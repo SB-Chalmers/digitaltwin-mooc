@@ -19,25 +19,29 @@ These videos live in their own decks (`slides/capstone-1.pptx`, `slides/capstone
 
 [SLIDE: Capstone 1] `[CAM: full]`
 
-This is your first capstone. You'll design version one of an ontology for a digital twin of a system you choose. In this video I'll show you that the five steps from Module 5 work outside a building. In the next one, I'll walk through exactly what to hand in.
+This is your first capstone. You'll design the first version of an ontology for a digital twin, for a system you choose. In this video, I'll show you that the five steps from Module 5 work outside a building too. In the next one, I'll go through what to hand in.
 
 [SLIDE: Same steps, another system] `[CAM: off]`
 
-Here's Robin's world instead of Alex's: a district heating network.
+Let's take Robin's world instead of Alex's: a district heating network. That's the pipes that carry hot water from a heating plant out to the buildings in a city.
 
-One, the process: keep homes warm with as little heat lost as possible. It involves the plant, the pipes, the substations and the buildings, and you know it's working from how much of the heat sent out is lost in the pipes.
+Step one is the process. Here, it's keeping homes warm while losing as little heat as possible along the way. That involves the plant, the pipes, the substations and the buildings. And you can tell how well it's working from how much heat is lost in the pipes.
 
-Two, the questions. Which pipe sections lose the most heat? Which buildings run cold on the coldest day? Which substations have no meter?
+Step two is the questions the twin should answer. Which pipes lose the most heat? Which buildings get cold on the coldest days? And which substations don't have a meter?
 
-Three, the concepts: Plant, PipeSection, Substation, Building, Meter, and the process itself. Relations: feeds, serves, measures.
+Step three is the concepts: the things in the system, and how they relate to each other. The plant feeds the pipes, the pipes serve the buildings, and the meters measure them.
 
-Four, the diagram. Five, the data: pipes and substations from the utility's map, buildings from the city's register, readings from the heat meters. And a check: every substation has a meter. Three don't, and now Robin knows which.
+Step four, you draw it as a diagram.
 
-Same steps, completely different system.
+And step five is the data: where each piece comes from. The pipes come from the energy company's map, the buildings from the city's register, and the readings from the heat meters. Then you add checks, like "every substation should have a meter". Robin runs that check and finds the ones that don't.
+
+So it's the same steps, for a completely different system.
 
 `[CAM: full]`
 
-So pick a system you know, from your work if you can, and one process it supports. It doesn't have to be a building in use: a building site, a bridge, a design project or a district that's still being planned all work too. Then watch the instructions.
+So pick a system you know, from your work if you can, and one process it supports. A process is something the system does that you can measure. In Module 5, it was keeping the labs safe and comfortable. It doesn't have to be a building in use, though. It could be getting materials to a building site when they're needed. Or spotting damage on a bridge before it becomes dangerous. Or keeping a new design within its energy target as the design changes.
+
+Then watch the next video for what to hand in.
 
 ---
 
@@ -45,19 +49,23 @@ So pick a system you know, from your work if you can, and one process it support
 
 [SLIDE: What to hand in] `[CAM: corner]`
 
-What to hand in is in the starter kit, and it follows the five steps: your system and its process, with how you'd measure it; five competency questions; your ERD; a table of your classes, each with a one-line definition and where its data comes from; and which published ontologies you reused, and why.
+Everything you need is in the starter kit, on the Capstone 1 page in Canvas. It has a template to fill in, and two to four pages is plenty. You hand it in as a PDF.
+
+The template follows the same five steps. You describe your system, its process, and how you'd measure it. You write five questions the twin should answer. You draw your diagram. You list your concepts, each with a short definition and where its data comes from. And you say which existing ontologies you reused, and why.
+
+You can draw the diagram in any tool you like. PowerPoint works fine, and so do free online tools like draw.io or Miro. A clear photo of a drawing on paper is fine too. What matters is that it's easy to read, not how polished it looks.
 
 [SLIDE: How it's graded] `[CAM: corner]`
 
-That's also how it's graded: a clear description of the system and its process, an ontology that's complete and hangs together, a readable ERD, and good reasons for your choices. The kit has the Lab 3 example filled in, so you can see what good looks like.
+It's graded on four things: a clear description of your system and its process, an ontology that's complete and consistent, a diagram that's easy to read, and good reasons for your choices. The starter kit has the Lab 3 example filled in, so you can see what a good answer looks like.
 
 [SLIDE: Common mistakes] `[CAM: corner]`
 
-The most common mistakes: an asset list with no process; tables copied in as classes; vague names; no cardinality; and trying to model everything. Pick one process and do it well. A clear version one with five well-chosen classes beats a huge diagram that tries to model everything.
+A few mistakes come up a lot. Listing equipment without a process. Copying database tables straight in as concepts. Using vague names. Not saying how many of one thing can link to another. And the biggest one: trying to model everything. Pick one process and do it well. A clear first version with a handful of well-chosen concepts is much more useful than a huge diagram.
 
 `[CAM: full]`
 
-It's due at the end of week 6. Post your process and first sketch in the forum this week, and I'm looking forward to reading them.
+A good way to start is to write your process down in one sentence, and then your five questions. The concepts usually come out of the questions. Post your process and a first sketch in the forum this week, so you can get feedback early. It's due at the end of week 6. I'm looking forward to reading them.
 
 ---
 
@@ -65,59 +73,53 @@ It's due at the end of week 6. Post your process and first sketch in the forum t
 
 [SLIDE: Capstone 2] `[CAM: full]`
 
-Your second capstone pulls the whole course together. You'll write the specification for a digital twin project: the kind of document someone could fund, build and run. It's due at the end of week 7, so you have two weeks, and Modules 6 and 7 feed straight into it.
+Your second capstone brings the whole course together. You'll write a specification for a digital twin project. That's a document that explains what the twin is for, what it's made of, and how it gets built, so that someone could decide to fund it, build it and run it. It's due at the end of week 7, so you have two weeks, and Modules 6 and 7 feed straight into it.
 
 [SLIDE: Six questions] `[CAM: corner]`
 
 A specification answers six questions. Why build it? Who is it for? What is it made of? What data does it need? Who does what? And in what order?
 
-You've already seen every one of these. So let me run Alex's campus through them, one line each, to show you how they fit together.
+You've already seen all of these in the course. So let me run Alex's campus through them quickly, to show how they fit together.
 
 [SLIDE: Alex's specification on one page] `[CAM: off]`
 
-Why: the chemistry building's ventilation fails without warning, Lab 3 overheats when it's full, and the building uses about three times the campus median energy. Value: fewer failures, safe fume cupboards, lower night and holiday energy, and you can measure all three. That's Module 1's question, who pays and why.
+Why? The ventilation in the chemistry building fails without warning, one of the labs gets too hot when it's full, and the building uses far more energy than the rest of the campus. So the value is fewer breakdowns, safer labs and lower energy use. And you can measure all three.
 
-Who: Alex uses it, Sam builds it, the estates director owns and funds it, the people in the labs live with it, and Robin at the city asks for its data. That's Module 4's three people, and more.
+Who? Alex uses the twin, Sam builds it, and the university, as the owner, pays for it. The people working in the labs live with it. And Robin at the city asks for its data.
 
-What: a stack, layer by layer. Calibrated sensors on AHU-2 and Labs 1 to 6, a gateway on site, a twin graph with an ontology, an anomaly model, and a 3D view. Open formats, so any layer can be swapped. That's Modules 3 and 5.
+What? Sensors in the building, a model that links all the data together, and a few tools on top, like a 3D view. All in open formats, so any part can be replaced later.
 
-Data: live, static and event data, at the scale each question needs. Per minute for Alex, per building per hour for Robin. Quality checks where data is joined, and no personal data the process doesn't need. Modules 3, 4 and 5.
+Data? Live readings, fixed information like drawings, and events like repairs. Each at the level of detail its question needs: every minute for Alex, and every hour per building for Robin. With checks wherever data gets joined, and no personal data that isn't needed.
 
-Roles and plan: who owns, runs, builds and updates it, and five phases, each with a gate. That's Module 6's roadmap.
+And finally, who does what, and in what order. Who owns the twin, runs it, builds it and keeps it up to date. And a plan in a few phases, where you check that it's working before you move on. That's the roadmap from Module 6.
 
 `[CAM: full]`
 
-Your project will be different, and it should be. Start from a problem you know. A building site, a bridge, a design project or a district that's still being planned all work too. In the next video I'll go through what to hand in and how it's graded.
+Your project will be different, and it should be. Start from a problem you know. It can be in design, on a building site, in a building in use, or across a city. For example, a contractor who wants to compare the progress on site with the plan, every week. And you can build on the system you chose for Capstone 1. You already have its process, its questions and its data, so you're off to a good start.
+
+In the next video, I'll go through what to hand in and how it's graded.
 
 ---
 
-## Video C2.2: Capstone 2, What to Hand In [~2.5 min]
+## Video C2.2: Capstone 2, What to Hand In [~1.5 min]
 
 [SLIDE: What to hand in] `[CAM: corner]`
 
-The starter kit has a template with six sections, in the same order as the questions. Four to six pages is plenty.
+The starter kit is on the Capstone 2 page in Canvas. It has a template that follows the six questions, and the kit explains what goes in each section. Four to six pages is plenty, plus your roadmap, and you hand it in as a PDF. As with Capstone 1, you can make your diagrams in any tool you like.
 
-Why: the problem, the use case and the value, with at least one thing you could measure. And one honest line on why a simpler solution isn't enough.
-
-Who: the people who use it, build it, own it and ask things of it.
-
-What: the technology, layer by layer, and why you chose it. If there's an AI component, add one paragraph: what it does, how far it may decide on its own, using the four levels from Module 7, and who is accountable.
-
-Data: the sources, the scale and update rate each question needs, and how you'll check the data.
-
-Roles and Plan: your roadmap from video 6.5, three to five phases, each with a goal, a gate and the people who join.
+Two parts are worth a bit of extra care. First, say honestly why a simpler solution isn't enough. Sometimes a spreadsheet or a few sensors would do the job, and it's fine to say where that's true. Second, if your twin uses AI, add one paragraph: what it does, how much it's allowed to decide on its own, and who is responsible for it. Module 7 gives you a simple scale for that.
 
 [SLIDE: How it's graded] `[CAM: corner]`
 
-Five criteria, a fifth of the grade each: the problem and its value; why you chose the technology; the data requirements; the team and the resources; and whether the whole thing is feasible and hangs together. The kit describes what strong and weak look like for each.
+It's graded on five things, and they follow the same questions. The last one checks that the whole plan hangs together and could actually be done. The starter kit describes what strong and weak answers look like for each.
 
 [SLIDE: Common mistakes] `[CAM: corner]`
 
-The mistakes I see most: starting from a product instead of a problem; value with nothing you could measure; one scale of data for every question; an AI that acts with nobody accountable; and a roadmap that tries to twin everything in phase one, with no gates and no named owner.
+Some mistakes come up a lot. Starting from a product instead of a problem. Claiming value without anything you could measure. Using the same level of data detail for every question. An AI that makes decisions with nobody responsible for them. And a plan that tries to twin everything at once, with no checks along the way and nobody in charge.
 
 `[CAM: full]`
 
-Before you hand it in, run it through the future-proofing checklist from Module 7. It's at the end of the starter kit. Good luck. I'm looking forward to reading what you build.
+Capstone 2 comes out the same week Capstone 1 is due, so finish Capstone 1 first. Then start with the why. Write down the problem in a few sentences, and who has it. The rest follows from there. Before you hand it in, go through the future-proofing checklist from Module 7. It's at the end of the starter kit. Good luck, and I'm looking forward to reading what you come up with.
 
 ---
 
@@ -128,8 +130,8 @@ Before you hand it in, run it through the future-proofing checklist from Module 
 | C1.1 | Capstone 1: Your Ontology | 1.5 min | Full camera, district heating animation slide only |
 | C1.2 | Capstone 1: What to Hand In | 1.5 min | Corner, full camera for the sign-off |
 | C2.1 | Capstone 2: Your Project, End to End | 2 min | Full camera to open and close, corner and slide only for the example |
-| C2.2 | Capstone 2: What to Hand In | 2.5 min | Corner, full camera for the sign-off |
-| | **Total** | **~7.5 min** | |
+| C2.2 | Capstone 2: What to Hand In | 1.5 min | Corner, full camera for the sign-off |
+| | **Total** | **~6.5 min** | |
 
 - **Animations:** m05-same-steps-elsewhere (C1.1). C2.1 uses a native one-page table, no animation.
 - **Case facts** (keep consistent with the modules): AHU-2 serves Labs 1–6; fume cupboards in Labs 2 and 5; the chemistry building at 410 kWh/m² a year, about three times the campus median (Module 2); roadmap phases define, shadow, close the loop, roll out, federate (Module 6).
@@ -137,4 +139,4 @@ Before you hand it in, run it through the future-proofing checklist from Module 
 
 ---
 
-*Script version: 1.0 · Last updated: 31 October 2026*
+*Script version: 1.2 · Last updated: 3 December 2026 (rehearsed in Sanjay's spoken voice before recording)*

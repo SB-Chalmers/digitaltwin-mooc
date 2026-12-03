@@ -2,9 +2,16 @@
 
 **Released:** week 6 · **Due:** end of week 7 · **Weight:** 30% · **Learning outcomes:** LO4, LO5, LO6, LO8 (and LO9 if your twin uses AI), MLO6.3
 
-You'll write the specification for a digital twin project: something a director could fund, a developer could build and a facility team could run. This kit has the template, a filled-in example (Alex's campus, from the videos), how it's graded, and the mistakes we see most. The template follows the six questions from video C2.1, and the grading follows the template.
+You'll write the specification for a digital twin project: something an owner could fund, a developer could build and a facility team could run. This kit has the template, a filled-in example (Alex's campus, from the videos), how it's graded, and the mistakes we see most. The template follows the six questions from video C2.1, and the grading follows the template.
 
 Pick a real problem you know, from your work if you can. A building, a bridge, a campus, a district or a network all work. Smaller and specific beats large and vague.
+
+
+## Where to start
+
+Finish Capstone 1 first. You can build on the system you chose there: you already have its process, its questions and its data. Then start with the why: write down the problem in a few sentences, and who has it. The rest follows from there.
+
+**Format.** One PDF, four to six pages plus your roadmap. Diagrams in any tool.
 
 ---
 
@@ -12,7 +19,7 @@ Pick a real problem you know, from your work if you can. A building, a bridge, a
 
 You don't have to pick a building in use. These work well too:
 
-- **A construction site:** planned against actual, for example a weekly scan compared with the design BIM.
+- **A construction site:** a contractor who wants to compare progress on site with the plan, every week (for example a weekly scan against the design BIM).
 - **A bridge:** structural monitoring, for example strain and deflection against what the design allows.
 - **A design project:** a design-stage performance twin, for example checking a proposed façade against measured weather and use.
 - **A district under development:** like the Malmö Generate District that Navid works on (Module 6): what the twin should know before anyone moves in.
@@ -63,7 +70,7 @@ Copy this and fill it in. Four to six pages is plenty, plus your roadmap.
 
 **1. Why.** The chemistry building's ventilation fails without warning, Lab 3 overheats when it's booked full, and the building uses about 410 kWh/m² a year, three times the campus median. The twin supports two decisions: when to service AHU-2, and how to run the labs' ventilation at night and in the holidays without compromising fume cupboard safety. **Measures:** unplanned AHU-2 failures per year; hours over 24 °C while occupied; night and holiday energy. A BMS dashboard (a shadow) already exists; the step to a twin is the safe link back to the ventilation schedules.
 
-**2. Who.** Alex (facility manager) uses it. Sam (digital twin developer) builds it. The estates director owns and funds it. Lab users and the safety officer live with its decisions. Robin (city energy planner) asks for hourly heat demand per building.
+**2. Who.** Alex (facility manager) uses it. Sam (digital twin developer) builds it. The property owner owns and funds it. Lab users and the safety officer live with its decisions. Robin (city energy planner) asks for hourly heat demand per building.
 
 **3. What.**
 
@@ -81,12 +88,12 @@ Copy this and fill it in. Four to six pages is plenty, plus your roadmap.
 
 | Data | Kind | Source and owner | Scale and rate | Quality check |
 |---|---|---|---|---|
-| Temperatures, airflow, vibration | Live | BMS (estates) | Room/unit, every minute; vibration every second | Calibration, completeness, timeliness |
-| Rooms, equipment, what serves what | Static | BIM 2019 + survey (estates) | Building, on change | Provenance; checked on site |
+| Temperatures, airflow, vibration | Live | BMS (facilities) | Room/unit, every minute; vibration every second | Calibration, completeness, timeliness |
+| Rooms, equipment, what serves what | Static | BIM 2019 + survey (facilities) | Building, on change | Provenance; checked on site |
 | Services, complaints | Event | Maintenance log, campus app | As they happen | Consistency; complaints keep room and time, not the person |
-| Heat demand for the city | Live, aggregated | Heat meters (estates) | Per building, hourly | Shared through the city's data space, aggregated only |
+| Heat demand for the city | Live, aggregated | Heat meters (facilities) | Per building, hourly | Shared through the city's data space, aggregated only |
 
-**5. Roles.** Owner: estates director. Runs it: Alex. Builds and updates it: Sam, with an ontology steward from roll-out. In the loop: the BMS contractor, the safety officer, Robin (data only).
+**5. Roles.** Owner: the university (the property owner). Runs it: Alex. Builds and updates it: Sam, with an ontology steward from roll-out. In the loop: the BMS contractor, the safety officer, Robin (data only).
 
 **6. Plan.** Define (gate: named owner and budget) → Shadow, read-only (gate: data passes the quality checks) → Close the loop on holiday schedules (gate: safety officer's signature) → Roll out to 19 buildings (gate: cost per twin falling) → Federate with the city (gate: usage rules agreed).
 

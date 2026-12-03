@@ -13,11 +13,11 @@ Noy, N. F., & McGuinness, D. L. (2001). *Ontology Development 101: A guide to cr
 Still the friendliest introduction. Read sections 1 to 3: why build an ontology, and the step-by-step method, which starts from competency questions just as the five steps in the videos do. *About 20 minutes.*
 
 **2. The building ontologies you'll reuse (MLO5.1, MLO5.2)** <!-- ref: rasmussen2021 | Rasmussen et al. (2021), BOT -->
-Rasmussen, M. H., Lefrançois, M., Schneider, G. F., & Pauwels, P. (2021). BOT: The building topology ontology of the W3C Linked Building Data group. *Semantic Web, 12*(1), 143–161.
+Rasmussen, M. H., Lefrançois, M., Schneider, G. F., & Pauwels, P. (2021). BOT: The building topology ontology of the W3C Linked Building Data group. *Semantic Web, 12*(1), 143–161. https://doi.org/10.3233/SW-200385
 Read the introduction and the section on the core classes (Site, Building, Storey, Space, Element). Then spend five minutes on brickschema.org and find AHU, Temperature_Sensor and Room. *About 15 minutes.*
 
 **3. Why AI needs a knowledge graph (MLO5.4)** <!-- ref: pan2024 | Pan et al. (2024) -->
-Pan, S., Luo, L., Wang, Y., Chen, C., Wang, J., & Wu, X. (2024). Unifying large language models and knowledge graphs: A roadmap. *IEEE Transactions on Knowledge and Data Engineering, 36*(7), 3580–3599.
+Pan, S., Luo, L., Wang, Y., Chen, C., Wang, J., & Wu, X. (2024). Unifying large language models and knowledge graphs: A roadmap. *IEEE Transactions on Knowledge and Data Engineering, 36*(7), 3580–3599. https://doi.org/10.1109/TKDE.2024.3352100
 Read the introduction and the section on knowledge graphs enhancing LLMs. Skip the technical detail. Look for the reasons grounding reduces made-up answers. *About 10 minutes.*
 
 ## Optional
@@ -26,13 +26,13 @@ Read the introduction and the section on knowledge graphs enhancing LLMs. Skip t
 Pauwels, P., Zhang, S., & Lee, Y.-C. (2017). Semantic web technologies in AEC industry: A literature overview. *Automation in Construction, 73*, 145–165.
 
 **5. Brick (optional)** <!-- ref: balaji2016 | Balaji et al. (2016), Brick -->
-Balaji, B., et al. (2016). Brick: Towards a unified metadata schema for buildings. In *Proceedings of the 3rd ACM International Conference on Systems for Energy-Efficient Built Environments (BuildSys '16)*, 41–50.
+Balaji, B., et al. (2016). Brick: Towards a unified metadata schema for buildings. In *Proceedings of the 3rd ACM International Conference on Systems for Energy-Efficient Built Environments (BuildSys '16)*, 41–50. https://doi.org/10.1145/2993422.2993577
 
 **6. Sensors and observations (optional)** <!-- ref: janowicz2019 | Janowicz et al. (2019), SOSA -->
 Janowicz, K., Haller, A., Cox, S. J. D., Le Phuoc, D., & Lefrançois, M. (2019). SOSA: A lightweight ontology for sensors, observations, samples, and actuators. *Journal of Web Semantics, 56*, 1–10.
 
 **7. RealEstateCore (optional)** <!-- ref: hammar2019 | Hammar et al. (2019), RealEstateCore -->
-Hammar, K., Wallin, E. O., Karlberg, P., & Hälleberg, D. (2019). The RealEstateCore ontology. In *The Semantic Web – ISWC 2019*, LNCS 11779, 130–145. Springer.
+Hammar, K., Wallin, E. O., Karlberg, P., & Hälleberg, D. (2019). The RealEstateCore ontology. In *The Semantic Web – ISWC 2019*, LNCS 11779, 130–145. Springer. https://doi.org/10.1007/978-3-030-30796-7_9
 
 **8. Where competency questions come from (optional)** <!-- ref: gruninger1995 | Grüninger & Fox (1995) -->
 Grüninger, M., & Fox, M. S. (1995). Methodology for the design and evaluation of ontologies. *IJCAI-95 Workshop on Basic Ontological Issues in Knowledge Sharing.*

@@ -19,7 +19,7 @@ const LENS = [
   { dx: 0, dy: -85, col: C.purple, fill: C.purpleLt, name: 'Technology', who: 'Steve Brown', at: [325, 240], anc: 'end',
     q: ['Who pays, and for how long?', 'Does twin 2 cost less than twin 1?'], a: 'one building first, then reuse it for 19' },
   { dx: -88, dy: 62, col: C.teal, fill: C.tealLt, name: 'People', who: 'Navid Christensen', at: [225, 470], anc: 'end',
-    q: ['Who uses it every day?', 'Does the estates team trust it?'], a: 'designed with the estates team' },
+    q: ['Who uses it every day?', 'Does the facilities team trust it?'], a: 'designed with the facilities team' },
   { dx: 88, dy: 62, col: C.amber, fill: C.amberLt, name: 'Policy', who: 'Robin, the city', at: [715, 470], anc: '',
     q: ['What may be shared with the city?', 'Under whose rules?'], a: 'shares heat data, on our terms' },
 ];
@@ -62,15 +62,15 @@ const clips = [
 const LT = [2.8, 6.0, 9.2];
 
 function render(t) {
-  const fin = t > 12.6;
-  propT.textContent = fin ? 'Start with chemistry, with the estates team.' : 'Let’s twin all 20 buildings by 2028.';
-  reveal(prop, E.p(t, 0.2, 0.5, E.out) * (t > 12.4 && t < 12.6 ? 0 : 1), 10, 'translate(80 70)');
+  propT.textContent = t > 12.5 ? 'Start with chemistry, with the facilities team.' : 'Let’s twin all 20 buildings by 2028.';
+  // fade the old proposal out and the new one in, no hard cut at the clip start
+  reveal(prop, E.p(t, 0.2, 0.5, E.out) * (t < 12.5 ? 1 - E.p(t, 12.2, 0.25) : E.p(t, 12.6, 0.3)), 10, 'translate(80 70)');
   lenses.forEach((l, i) => {
     const k = E.p(t, LT[i], 0.6, E.out);
     l.c.setAttribute('opacity', k);
     const L = LENS[i];
     reveal(l.lbl, E.p(t, LT[i] + 0.3, 0.4, E.out), 6, `translate(${L.at[0]} ${L.at[1]})`);
-    l.c.setAttribute('fill-opacity', fin ? 0.35 : 0.7);
+    l.c.setAttribute('fill-opacity', 0.7 - 0.35 * E.p(t, 12.6, 0.4));
   });
   qs.forEach((q, i) => {
     reveal(q.g, E.p(t, LT[i] + 0.6, 0.5, E.out), 12, `translate(960 ${q.y - 20})`);

@@ -25,7 +25,7 @@ Welcome to the last module. Seven weeks ago we started with Alex getting a call 
 
 [SLIDE: Can we put an AI assistant on the campus twin?] `[CAM: corner]`
 
-So let's finish with a question Alex actually gets. At the end of Module 6, Alex handed the estates director the roadmap. The director read it, but has also been reading about AI, like everyone, and comes back to Alex and Sam with one question: "Can we put an AI assistant on the campus twin?"
+So let's finish with a question Alex actually gets. At the end of Module 6, Alex handed the roadmap to the property owner. Their director read it, but has also been reading about AI, like everyone, and comes back to Alex and Sam with one question: "Can we put an AI assistant on the campus twin?"
 
 It's a fair question. LLMs, the large language models behind today's AI assistants and chatbots, are all anyone talks about right now. And answering it properly turns out to use pretty much everything in this course.
 

@@ -4,6 +4,20 @@
 
 You'll design **version one** of an ontology for a digital twin of a system you choose. This kit has the template, a filled-in example (Lab 3, from the videos), notes on how it's graded, and the mistakes we see most. The template follows the five steps from video 5.3 (and videos C1.1 and C1.2), and the grading follows the template.
 
+
+## Where to start
+
+Write your process down in one sentence, then your five questions. The concepts usually come out of the questions. Post your process and a first sketch in the Module 5 forum in week 5, so you get feedback early.
+
+**Examples of a process.** A process is something the system does that you can measure:
+
+- Keeping the labs safe and comfortable (the Lab 3 example)
+- Getting materials to a building site when they're needed
+- Spotting damage on a bridge before it becomes dangerous
+- Keeping a new design within its energy target as the design changes
+
+**Format.** One PDF, two to four pages. Draw the diagram in any tool (PowerPoint, draw.io, Miro) or hand in a clear photo of a hand drawing. Readable matters more than polished.
+
 ---
 
 ## Other good topics

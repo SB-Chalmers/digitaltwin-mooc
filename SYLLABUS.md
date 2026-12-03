@@ -447,7 +447,7 @@ The course's ontology module. Told from the occupants' side of the chemistry bui
 
 Capstone 1 is released in week 5 and Capstone 2 in week 6, so learners have two weeks for each and never start two at once. All content Capstone 2 depends on (technologies, spatial data, ontologies and the roadmap) is taught by the end of week 6.
 
-**Graders:** Sanjay Somanath and Vasilis Nasarentin assess both capstones using the rubrics below.
+**Graders:** Sanjay Somanath and Vasilis Naserentin assess both capstones using the rubrics below.
 
 ### Capstone Project 1: Digital Twin Ontology Design
 **Released:** Week 5 | **Due:** End of week 6 | **Weight:** 25%  

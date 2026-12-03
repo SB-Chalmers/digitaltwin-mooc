@@ -19,31 +19,29 @@
 
 `[CAM: full]`
 
-Welcome to Module 4. So far we've mostly stayed inside one building. This week we zoom out, to the whole campus and the city around it. And we start with an email.
+Welcome to Module 4! So far we've mostly stayed inside one building. This week we zoom out, to the whole campus and the city around it. And we start with an email.
 
 [SLIDE: Robin's email] `[CAM: off]`
 
-This is Robin. Robin is an energy planner at the city, and right now they're writing the district heating plan for 2035. The energy company wants to run the network at lower temperatures and extend it to new areas. And the campus is one of its biggest customers.
+You've met Robin, the energy planner at the city. Robin is working on the city's plan for district heating, and the campus is one of the network's biggest customers.
 
-So Robin emails the university: "Can you send us each building's heat demand, on our map, by March?"
+The energy company only sees the meter where the campus connects to its network, so it knows how much heat the whole campus uses, but not how that splits between buildings. So Robin emails the university: "Can you send us each building's heat demand, on our map, by March?"
 
-Three people read that email, and they read it three different ways.
+It sounds like a simple request. Alex has the meters, and Sam, who you met in Module 3, has the twin. But Robin wants the data in the city's way of doing things: one number per building, every hour, placed on the city's map.
 
-Robin needs one number per building per hour, for the whole district, on the city's map. Alex owns the meters and knows every building on campus, but thinks in rooms and fans. And Sam, who you met in Module 3, is the one who has to make the data fit.
-
-Here's the problem. Our twin can tell you the fan speed in Lab 3 to the second. But it can't put the chemistry building on Robin's map. It knows *what*. It doesn't know *where*.
+And that's where it gets tricky. Our twin knows a lot about what's happening inside the chemistry building. But it doesn't know where the building is on Robin's map.
 
 [SLIDE: Three people, one twin] `[CAM: corner]`
 
-I want to point something out. Up to now it might have looked like a twin is a facility manager's tool. It isn't only that. Someone builds it, someone runs a building with it, and someone outside, often the city, wants something from it. Whatever you do, you'll probably recognise yourself in one of these three. And later this week you'll see a fourth group use it too: the people designing the building's next chapter.
+So this is the first time the campus twin has to work for someone outside the university. And that's what this module is about: taking a twin of one building and making it fit into a much bigger picture, the campus and the city.
 
 [SLIDE: This module] `[CAM: corner]`
 
-So this module answers Robin's email, step by step. Where things are. How much detail you need. And the standards that let a campus and a city share data at all.
+We'll follow Sam as they work through Robin's request. First, getting the buildings in the right place on the map. Then working out how much detail Robin actually needs. Then the standards that let the campus and the city share data at all. And at the end, we'll see how the same data helps the design team planning the building's refit.
 
 `[CAM: full]`
 
-Let's start with the most basic question. Where actually is the chemistry building?
+Let's start with the most basic question. Where exactly is the chemistry building?
 
 ---
 
@@ -51,61 +49,57 @@ Let's start with the most basic question. Where actually is the chemistry buildi
 
 [SLIDE: Sam's first afternoon] `[CAM: off]`
 
-Sam opens the platform. It's the same one they started in Module 3, but now with a map in the middle.
+To put the buildings on Robin's map, Sam first prepares the map data in GIS software, and then loads it into the twin. GIS stands for geographic information system. It's the kind of tool cities and planners use to work with maps and anything that has a location.
 
-First, the city's base map. Streets, blocks, the river. Fine.
+Sam starts with the city's base map, with the streets, blocks and the river.
 
-Then the campus buildings, straight out of the BIM models. And they land in the wrong place. One of them is out in the sea.
+Then Sam adds the campus buildings, straight from the BIM models. And they end up in the wrong place. One of them is out in the sea.
 
-What happened? Three different ideas of "where".
+So what went wrong? The problem is that the BIM model, the city's map and Alex's phone all describe location in different ways.
 
-The BIM model of the chemistry building was drawn around its own origin. Zero, zero, zero is a corner of the building, and everything is measured from there in millimetres. It knows the building perfectly, and it has no idea where on earth it is.
+The BIM model of the chemistry building was drawn from its own starting point. One corner of the building is zero, and everything else is measured from that corner. That's perfect for designing the building, but the model doesn't say where that corner is in the real world.
 
-The city's map uses Sweden's national grid. And Alex's phone uses GPS, which is latitude and longitude.
+The city's map, on the other hand, uses Sweden's national grid. And Alex's phone uses GPS, which gives positions as latitude and longitude.
 
 [SLIDE: Coordinate systems] `[CAM: corner]`
 
-Each of those is a coordinate reference system, a CRS. It says what your numbers mean: where zero is, which way the axes point, and what the units are.
+Each of these is called a coordinate reference system, or CRS for short. A coordinate is just a pair of numbers, like 120 and 45. The coordinate reference system tells you how to read those numbers: where they're measured from, in which direction, and in what units.
 
-GPS uses WGS 84. Positions are angles, latitude and longitude, on a model of the whole earth. Great for finding things, not great for measuring them, because a degree isn't a fixed number of metres.
+GPS gives positions as angles on a model of the whole earth, which is latitude and longitude. That's great for finding things anywhere in the world, but not so handy for measuring distances or areas.
 
-National grids, like SWEREF 99 TM in Sweden, flatten a piece of the earth onto a plane. Now your numbers are metres, east and north, and you can measure areas and distances properly. Most countries have one, and many cities use a local version.
+A national grid, like SWEREF 99 in Sweden, flattens a part of the earth onto a flat map and measures everything in metres, east and north. That makes it easy to measure distances and areas. Most countries have their own.
 
-And then there's the BIM model's local system. Perfect inside the building, meaningless outside it.
+And the BIM model has its own local system, which works perfectly inside the building, but doesn't connect to anything outside it.
 
-None of these is wrong. They're just different. The mistakes happen when you mix them without knowing.
+Each of these works fine on its own. Problems come up when you mix them without realising it.
 
 [SLIDE: Georeferencing] `[CAM: corner]`
 
-The fix is georeferencing. You pin the model to the earth. You need one point where you know both the model's coordinates and the real-world ones, usually a surveyed corner. You need the direction to north. And you need the height system, so the ground floor ends up at the right height.
+The fix is called georeferencing, which means pinning the model to the right place on earth. To do that, Sam needs three things. One point where both the model's coordinates and the real-world coordinates are known, usually a corner of the building that's been surveyed. Which way is north. And the height, so the ground floor ends up at the right level.
 
-Sam does that for each building, and they all snap into place. Robin will never see this step. They'd only notice if it was wrong.
+Sam does that for each building, and they all move into the right place. Robin will never see this step, but if it's wrong, everything Robin gets will be in the wrong place.
 
 [SLIDE: Vector and raster] `[CAM: off]`
 
-Now there's something else on Sam's screen. The data comes in two basic shapes.
+While Sam works, you'll notice that the data on the map comes in two different forms, vector and raster.
 
-Vector data is things. A building is a polygon. A heat pipe is a line. A meter is a point. Each one has attributes attached: the building's floor area, the pipe's diameter, the meter's ID.
+Vector data describes individual things, using points, lines and shapes. A meter is a point. A heating pipe is a line. A building is a shape. And each of those things can carry information about itself, like the building's floor area or the pipe's size.
 
-Raster data is a grid of cells, like pixels, where each cell holds a value. The city's heat density map is a raster: how much heat is used per hectare, cell by cell. So is an elevation model, or a satellite image.
+Raster data works differently. Think of a digital photo. If you zoom in far enough, it's a grid of small squares, the pixels, and each one has a colour. A raster map is the same kind of grid laid over an area, but instead of a colour, each square holds a value. The city's heat map is a good example. The city is divided into squares, and each square holds how much heat is used there. Elevation maps and satellite images work the same way.
 
-You'll find both in a twin. Planners like Robin often think in grids, because they cover the whole city evenly. Buildings, pipes and meters are things, so they're vectors. Sam needs both, and needs them to line up.
+So vector is good for things, like buildings and pipes, and raster is good for things that vary across an area, like heat use or height. Robin's heat map is a raster, the campus buildings are vectors, and Sam needs them to line up.
 
 [SLIDE: Formats you'll meet] `[CAM: off]`
 
-You'll run into a lot of file formats. Here's a cheat sheet, sorted by what they hold rather than by name.
-
-For vector data: GeoJSON, GeoPackage, and the old but everywhere Shapefile. For rasters: GeoTIFF. For point clouds from laser scanning: LAS and its compressed version, LAZ. For 3D cities: CityGML and CityJSON, which we'll come back to in a bit. And for buildings: IFC, which you know from BIM.
-
-You don't need to memorise these. Just know which kind of data you're looking at, because that decides what you can do with it.
+You'll come across a lot of file formats, and you can see the common ones on the slide, grouped by what kind of data they hold. You don't need to memorise them. What matters is knowing what kind of data you're looking at, because that decides what you can do with it.
 
 [SLIDE: Where the data comes from] `[CAM: corner]`
 
-And where does Sam get the city's layers from? A lot of it is open. National mapping agencies, like Lantmäteriet in Sweden, publish maps, elevation and building footprints, and much of it as open data. In the EU, the INSPIRE directive makes public bodies share spatial data in common ways. We'll get to the policy side in Module 7.
+So where does Sam get the city's data from? A lot of it is open. National mapping agencies, like Lantmäteriet in Sweden, publish maps, elevation data and building outlines, often as open data. And in the EU, there are rules that make public bodies share spatial data in common ways. We'll come back to that in Module 7.
 
 `[CAM: full]`
 
-So now the map and the buildings line up. But how much detail does Robin actually need?
+So now the map and the buildings line up. The next question is how much detail Robin actually needs.
 
 ---
 
@@ -113,45 +107,51 @@ So now the map and the buildings line up. But how much detail does Robin actuall
 
 [SLIDE: Zoom out] `[CAM: off]`
 
-In Module 2 we zoomed out from AHU-2's fan to the building, the campus and the city, and the rule was: start from the question, then pick the scale. Now let's look at what happens to the *data* as you zoom out.
+In Module 2 we looked at detail in one dimension, time. That's how often the data is updated, and how finely you keep it over time. This week we add the other dimension, space. How big an area are you looking at, and how much detail do you need about each thing in it? Let's zoom out step by step and see what happens.
 
-Start at the fan. The extent is one machine. You measure vibration a thousand times a second, in millimetres. One object. And it's Alex's.
+We'll start with a single fan. Here you're looking at one machine, in a lot of detail, down to its individual parts. If you want to know whether the fan is wearing out, you measure its vibration many times a second. And all of that data belongs to Alex.
 
-Zoom out to the chemistry building. Hundreds of objects: rooms, ducts, sensors. Readings every minute.
+Now zoom out to the chemistry building. Instead of one machine, there are hundreds of things, like rooms, ducts and sensors. You no longer need every detail of each one, and readings every minute are usually enough.
 
-The campus. Twenty buildings, thousands of objects. You start summing things up, every fifteen minutes.
+Zoom out again to the campus. Now there are twenty buildings and thousands of things. You stop looking at each thing on its own and start adding them up, for example the energy use of each building every fifteen minutes.
 
-The city. Thousands of buildings. One number per building per hour is plenty. And now most of the data isn't yours. The network belongs to the energy company, the map to the city, the terrain to Lantmäteriet.
+And then the city. There are thousands of buildings, and each one is just a simple block with one number per hour. And at this scale, most of the data isn't yours any more. The heating network belongs to the energy company, the map belongs to the city, and the terrain data comes from the national mapping agency.
 
 [SLIDE: What changes as you zoom out] `[CAM: corner]`
 
-So five things change together.
+So as you zoom out, a few things change at the same time. You cover a bigger area. You need less detail about each thing. There are many more things to keep track of. The data needs updating less often. And more and more of it belongs to other people.
 
-The extent grows. The resolution drops, from millimetres and seconds to metres and hours. The number of objects explodes. The update rate slows down. And the owner changes, from you to lots of other people.
-
-None of that is bad. It's just what scale means. The mistake is to carry one scale's data into another one's question.
+Each scale needs its own level of detail. Things go wrong when you use data made for one scale to answer a question at another scale.
 
 [SLIDE: One meter, two views] `[CAM: off]`
 
-Here's that in Robin's request.
+Let's see what that means for Robin's request.
 
-Alex looks at the chemistry building's heat every minute, down to AHU-2, because that's how you find a fault. Robin wants the same heat, but as one number per building per hour, and especially the peak on the coldest days in January, because that's what sizes the network.
+Alex looks at the chemistry building's heat use every minute, right down to individual pieces of equipment, because that's how you find a fault. Robin is interested in the same heat, but as one number per building per hour. What matters most to Robin is the peak, on the coldest days of the year, because that's what the network has to be big enough to handle.
 
-So Sam doesn't send Robin the BMS. They sum the meters per building, per hour, and send that. Robin never sees a fan, and they shouldn't. Room-level detail stays on campus. How you share data like this on agreed terms is something we'll come back to in Module 6.
+So Sam doesn't send Robin everything from the building management system. Sam adds up the meter readings for each building, for each hour, and sends that. Robin never sees a fan, and doesn't need to. The detailed data stays on campus.
 
-Same twin, same meters. Two views at two scales.
+So it's the same twin and the same meters, but two different views for two different scales.
 
 [SLIDE: Picking the scale] `[CAM: off]`
 
-When you're scoping a twin, here are the questions I'd ask, in this order. It's also this week's activity.
+When you're planning a twin, there are a few questions I'd ask, in this order. They're also part of this week's activity. Let's go through them with Robin's request.
 
-What's the question? Who's asking it? How far does it reach: one machine, one building, the campus, the city? How often does the answer change? And whose data is it?
+What's the question? Here, it's how much heat each building needs, for a district heating plan.
 
-Run Robin's question through that. Heat demand for a district plan. Asked by the city. Reaches the whole district. Changes over years, but sized by the hourly peak. And the data belongs to lots of owners. That points straight at a city-scale view with simple buildings, hourly data and clear agreements.
+Who's asking? The city.
+
+How much does it cover? Not one machine or one building, but the whole district.
+
+How often does the answer change? Slowly, over years. But the network has to handle the peak hour, so you need hourly data.
+
+And who owns the data? Several different organisations.
+
+Put those answers together, and what Robin needs is a city-scale view, with simple buildings, hourly data, and clear agreements about sharing.
 
 `[CAM: full]`
 
-Which brings up the next problem. The city's 3D model and the campus data were made by different people, in different tools. How do they fit together?
+And that leads to the next problem. The city keeps its 3D model in one format, and the campus has its BIM models in another. So how do you get them to fit together?
 
 ---
 
@@ -159,55 +159,55 @@ Which brings up the next problem. The city's 3D model and the campus data were m
 
 [SLIDE: Speaking the same language] `[CAM: corner]`
 
-This is where standards come in. And I want to keep this practical: for each one, what problem does it solve for Sam and Robin?
+For the campus data and the city's data to fit together, they need to follow the same rules. That's what standards are for. There are a lot of them, so I'll keep this practical, and for each one look at what problem it solves for Sam and Robin.
 
-Underneath everything is the ISO 19100 series for geographic information. ISO 19111 is about coordinate reference systems, everything we did in the last video. ISO 19107 is about how you describe geometry: points, lines, surfaces, solids. You'll rarely read them, but most of the tools you use are built on them.
+Underneath most GIS tools there's a family of ISO standards, which define basic things like coordinate systems and shapes. You'll rarely need to read them, so let's focus on the ones you'll actually run into.
 
 [SLIDE: A picture or the data?] `[CAM: off]`
 
-Then there are the Open Geospatial Consortium standards, OGC, for getting spatial data from one system to another over the web.
+Then there's a group of standards from the Open Geospatial Consortium, or OGC. These are about getting spatial data from one system to another over the internet.
 
-Say Sam asks the city's server for its buildings. With a Web Map Service, WMS, they get back a picture. A nice map image. Fine to look at, but you can't ask it anything. It's pixels.
+Say Sam asks the city's server for its buildings. There are two quite different things the server can send back.
 
-With a Web Feature Service, WFS, or its modern successor, OGC API Features, Sam gets the buildings themselves, as data. Each one with its geometry and attributes. Now Sam can ask: give me every building on campus, with its floor area and year built.
+With a Web Map Service, Sam gets back a picture, an image of the map. That's fine to look at, but you can't ask it anything, because it's just pixels.
 
-And when Robin's colleagues want to see the whole city in 3D in a browser, there's 3D Tiles. It streams the city in pieces, with more detail where you're looking, a bit like a map app loads tiles as you zoom.
+With a Web Feature Service, or its newer version called OGC API Features, Sam gets the buildings themselves as data. Each building comes with its shape and its information. So now Sam can ask: give me every building on campus, with its floor area and the year it was built.
 
-So: WMS for a picture, features for data, 3D Tiles for looking around in 3D.
+And if Robin's colleagues want to look around the whole city in 3D in a web browser, there's a standard called 3D Tiles. It sends the city in small pieces, with more detail where you're looking, a bit like a map app loads more detail as you zoom in.
+
+So in short: a map service gives you a picture, a feature service gives you the data, and 3D Tiles lets you look around in 3D.
 
 [SLIDE: CityGML] `[CAM: corner]`
 
-Now, the city's 3D model itself. A lot of cities keep theirs in CityGML, an OGC standard that's now at version 3.0. There's also CityJSON, a lighter way of writing the same thing.
+Now the city's 3D model itself. A lot of cities keep theirs in a format called CityGML, which is also an OGC standard. There's a lighter version of it too, called CityJSON.
 
-What makes CityGML different from a 3D model in a game is meaning. A building isn't just a pile of triangles. It's a building, with a roof, walls and ground surface, and with attributes like height, use and year built. Roads, terrain, water and vegetation are there too. That's why you can ask a city model questions, not just look at it.
+What makes CityGML different from, say, a 3D model in a computer game is that it has meaning. A building isn't just a set of triangles. The model knows it's a building, with a roof, walls and a ground floor, and it can store information like its height, what it's used for and when it was built. Roads, terrain, water and trees are in there too. That's why you can ask a city model questions, not just look at it.
 
 [SLIDE: Level of detail] `[CAM: off]`
 
-And CityGML has an idea that's really useful for scale: level of detail, LoD.
+CityGML also has an idea that's really useful when you think about scale. It's called level of detail, or LoD.
 
-Here's the chemistry building. LoD0 is just its footprint, the outline on the ground. LoD1 is a block: the footprint pushed up to the building's height. LoD2 adds the real roof shape. LoD3 adds windows, doors and things on the outside, like AHU-2 on the roof. And on top of that, CityGML 3.0 can also describe indoor spaces, like Lab 3.
+Let's look at the chemistry building. At LoD0, it's just the outline of the building on the ground. At LoD1, it's a simple block, the outline pushed up to the building's height. LoD2 adds the real shape of the roof. LoD3 adds windows, doors and things on the outside, like the ventilation units on the roof. And the latest version of CityGML can also describe the spaces inside, like Lab 3.
 
-Which one do you need? Robin's heat plan needs LoD1, with the right attributes: floor area, year built, heat demand. That's it. Alex's twin needs the rooms. Higher isn't better. It's whatever answers the question, which is the same rule as before.
+So which one do you need? For Robin's heat plan, LoD1 is enough, as long as each block has the right information, like floor area, year built and heat demand. Alex's twin, on the other hand, needs the rooms. More detail isn't automatically better. You pick the level that answers your question.
 
 [SLIDE: An open urban platform] `[CAM: corner]`
 
-There's one more standard I want to mention, because it's about how a city puts all of this together: DIN SPEC 91357, the reference architecture for an Open Urban Platform.
+There's one more standard I want to mention, because it's about how a city puts all of this together. It was written by a group of European cities and companies, and published through the German standards body. It describes what an open urban data platform should look like.
 
-It describes a city data platform in layers, from the sensors and data sources at the bottom, through data management and services, up to the apps people use, with open interfaces between them. The point is that the campus, the energy company and the city can plug into the same platform, instead of emailing files to each other.
-
-For Robin, that's the difference between getting a spreadsheet in March and getting a live link that's still up to date next year.
+It describes the platform in layers, from the data sources at the bottom to the apps people use at the top, with open connections between them. The idea is that the campus, the energy company and the city can all connect to the same platform, instead of emailing files to each other. So instead of a one-off spreadsheet, Robin could get data that stays up to date.
 
 [SLIDE: IFC and CityGML] `[CAM: corner]`
 
-And how does this relate to the BIM you already know?
+So how does all this relate to BIM, which you already know?
 
-IFC describes how a building is *made*. Every wall, duct and fume cupboard, Lab 3 down to the last socket. CityGML describes how a city *looks and is used*. Buildings, roads, terrain. They overlap at one thing: the building.
+IFC, the standard format for BIM, describes how a building is put together, every wall, duct and room, down to the last socket. CityGML describes the city, with its buildings, roads and terrain, and how they're used. The two overlap in one place, and that's the building.
 
-And it isn't only buildings anymore. Since IFC 4.3, IFC also covers bridges, roads, rail and ports, so infrastructure meets GIS in exactly the same way. There the overlap is the bridge or the road.
+And it's not only buildings any more. The latest version of IFC also covers bridges, roads, railways and ports, so the same thing happens with infrastructure. There, the overlap is the bridge or the road.
 
 `[CAM: full]`
 
-So can Sam just drop the chemistry building's BIM straight into the city model?
+So can Sam just take the chemistry building's BIM model and drop it straight into the city model?
 
 ---
 
@@ -215,57 +215,55 @@ So can Sam just drop the chemistry building's BIM straight into the city model?
 
 [SLIDE: Can we just drop it in?] `[CAM: corner]`
 
-Short answer: not without some work. Let's look at what Sam runs into.
+So Sam has the city's map in the right coordinate system, and knows how much detail Robin needs. Can Sam now just drop the BIM models onto the city's map? Not without some work. Let's look at why.
 
 [SLIDE: Where BIM and GIS don't match] `[CAM: corner]`
 
-One, coordinates. The BIM model is local, the city is georeferenced. IFC can actually store where it is on earth. In IFC4 that's IfcMapConversion. But only if someone fills it in, and in a 2019 model, nobody did.
+BIM and GIS were made by different people for different jobs, so they don't match up in a few ways.
 
-Two, detail. BIM is in millimetres and has every screw. The city works in metres. The chemistry building's BIM alone is bigger than the city's model of the whole district.
+First, location. As we saw earlier, the BIM model uses its own local reference system, while the city's map uses the national grid. The file format BIM models use, IFC, does have a place to store where the building is on earth. But someone has to fill it in, and for the chemistry building, nobody did.
 
-Three, inside and outside. BIM is mostly about the inside. GIS is mostly about the outside, and the ground around it.
+Second, units and detail. BIM models are usually drawn in millimetres, while the city's map works in metres. And a BIM model includes every door and every pipe. The BIM model of the chemistry building on its own is bigger than the city's model of the whole neighbourhood.
 
-Four, names. The same room is an IfcSpace in one and a room in CityGML, with different IDs. We'll come back to that one.
+Third, BIM is mostly about the inside of a building. GIS is mostly about the outside, and the ground around it.
 
-And five, purpose. The BIM was made to build the building. The city model was made to plan the city. Neither was made for the other.
+Fourth, names. The same room has a different name and a different ID in each model. We'll look more into that in Module 5.
+
+And fifth, purpose. The BIM model was made to construct the building. The city's model was made to plan the city. Neither was made with the other in mind.
 
 [SLIDE: Pinning the building] `[CAM: off]`
 
-So here's what Sam does with the chemistry building.
+So what does Sam do? Three steps.
 
-First, georeference it. One surveyed corner, the direction to north, and the height system. Get the height wrong and the building floats a metre above the street. Get the angle wrong by a few degrees and the heat pipe misses the substation.
+First, Sam places the building on the map. That's the georeferencing we talked about earlier: one corner that's been surveyed, which way is north, and how height is measured. Small mistakes matter here. Get the height wrong and the building floats above the street. Get the angle a little wrong and the heating pipe misses the substation, which is where the building connects to the district heating network.
 
-Then, simplify it for the audience. The city doesn't need the fume cupboards. Sam publishes the building at LoD2, with the attributes Robin needs. Robin's plan would work with a block, but the rest of the city's model is LoD2, so the campus matches it. The full BIM stays on campus, where Alex uses it.
+Second, Sam simplifies the building for the city. Robin doesn't need to see the lab equipment. So Sam publishes a simple version: the outside shape with its roof, which is the same level of detail as the rest of the city's model, plus the information Robin asked for. The full BIM model stays on campus, where Alex uses it.
 
-And then link the two. The simple building in the city model and the detailed one on campus point to each other, so if something changes, you know where.
+Finally, Sam keeps the two versions connected. So when something changes in the detailed model on campus, the simple one on the city's map can be updated too.
 
 [SLIDE: Robin's answer] `[CAM: off]`
 
-And that's how Sam answers Robin's email.
+And that's how Sam answers Robin's email. Every campus building is on the city's map, with its heat demand for every hour, including the coldest weeks of winter.
 
-Each campus building on the city's map, with its heat demand, hour by hour, and the January peak.
+And one building stands out. Remember the chemistry building from Module 2? It uses far more heat per square metre than the other buildings on campus. All that lab ventilation means it needs hotter water than the city's network wants to deliver in the future.
 
-And one building stands out. Remember the chemistry building from Module 2? 410 kilowatt hours per square metre, about three times the campus median. All that lab ventilation means it needs higher heating temperatures than the network wants to deliver in 2035.
-
-But the twin also knows the chemistry labs are due for a refit in 2035. So Robin plans the campus substation upgrade for after the refit, not before. And Alex now has a good argument for which building to renovate first.
-
-That's one twin with three views. Robin got a city plan. Alex got a renovation priority. And Sam got a twin that sits in the city, not next to it.
+But the university already plans to refit the chemistry labs, and that plan is kept in the twin along with the building's other records. So Robin waits. There's no point upgrading the substation for labs that are about to change.
 
 [SLIDE: The twin feeds the refit] `[CAM: off]`
 
-Now, remember that refit. The twin doesn't just wait for it. It feeds it.
+And the twin helps with that refit too, long before any building work starts.
 
-The design team starts on the refit in 2033: an architect, and building services and structural engineers at a consultancy. By then the twin has about seven years of measured loads. The peak heat and the exhaust air, room by room, through seven cold Januaries. So when they size the heating and the exhaust for the new wing, they start from what the labs actually used, not from a rule of thumb with a safety margin on top of a safety margin.
+A couple of years before the refit, a design team starts planning it: an architect, and engineers for the heating, the ventilation and the structure. By then, the twin has years of measurements. It knows how much heating and ventilation each lab actually needed, winter after winter. So when the engineers size the new systems, they can start from real measurements. Without them, they'd have to rely on standard estimates, usually with extra margin added just in case.
 
-And Robin doesn't have to wait for the wing to be built to see what it will need. The design team's BIM goes on the city's map the same way Sam's did. Pinned, simplified, but with a forecast where the meter reading would be. So Robin sizes the substation once, for the campus that's coming, not twice.
+The design team's model then goes onto the city's map the same way Sam's did. But instead of meter readings, it carries a forecast. So Robin can see what the refitted building will need, and upgrade the substation once, for the building that's coming.
 
-That's the design team and the city using the same twin before anything is built. In Module 2 we called that a design twin.
+So the design team and the city are using the same twin before anything is built. In Module 2 we called that a design twin.
 
 [SLIDE: Same twin, other questions] `[CAM: corner]`
 
-And once the campus sits on the map, the same twin answers other questions too. Which roofs are good for solar panels. What a new building permit would affect. How to find your way around campus. Or which buildings are at risk when a cloudburst floods the streets.
+And once the campus is on the map, the same twin can help with other questions too. Which roofs are good for solar panels. What a new building would affect around it. How people find their way around campus. Or which buildings are at risk when heavy rain floods the streets.
 
-Every one of those is a *where* question. None of them could be answered by the building twin alone.
+Each of those is a question about where things are. The building twin on its own couldn't answer any of them.
 
 ---
 
@@ -273,29 +271,29 @@ Every one of those is a *where* question. None of them could be answered by the 
 
 [SLIDE: Key takeaways] `[CAM: corner]`
 
-Let's wrap up. Three things from this module.
+Let's wrap up with three things from this module.
 
-One, a twin needs to know where. Coordinate reference systems tell you what the numbers mean, and georeferencing pins a model to the earth. Mix them up and nothing lines up.
+First, a twin needs to know where things are. A coordinate reference system tells you how to read a location, and georeferencing places a model in the right spot on the map. If those don't match, the buildings end up in the wrong place.
 
-Two, pick the scale from the question, and the data follows. As you zoom out, the extent grows, detail drops, the objects multiply, updates slow down and the owners change.
+Second, start from the question, and let it decide the scale. As you zoom out from a room to a city, the area grows, the detail drops, the data changes more slowly, and more organisations own a piece of it.
 
-Three, standards let the pieces fit. CityGML and its levels of detail for the city, IFC for the building, and OGC services to pass data between them.
+Third, standards are what let the pieces fit together. There's one family of standards for city models, another for building models, and shared web services to pass data between them.
 
-And remember the three people. One twin is usually built by one person, used by another and asked for things by a third. And it can feed the design of what comes next.
+And a twin rarely serves just one person. Sam built it, Alex uses it every day, and Robin asked it a question from the city. And the same data helped the design team plan the refit.
 
 [SLIDE: Next: Module 5] `[CAM: corner]`
 
-But there's still something missing. Now everything lines up on the map. But the BMS calls it "Lab 3". The BIM model calls it "Room C3.012". And the city's model calls it "Building 7". The twin doesn't know those are the same thing.
+But there's still something missing. Everything now lines up on the map. But the same lab has a different name in each system: one in the building management system, another in the BIM model, and another in the city's model. The twin doesn't know they're all the same place.
 
-That's not geometry anymore, it's meaning. And that's what Sam works on in Module 5: ontologies.
+Sam works on that in Module 5, when we look at ontologies.
 
 [SLIDE: Before you move on] `[CAM: corner]`
 
-Before that: the readings, the practice quiz, and this week's activity. Take a question from your own work and run it through the five scale questions: what's the question, who asks, how far does it reach, how often does it change, and whose data is it. Post it in the forum. Then do the graded quiz, three attempts as usual.
+Before that, there are the readings, the practice quiz and this week's activity. Take a question from your own work and run it through the questions we used for Robin's request. Post your answers in the forum. Then do the graded quiz.
 
 `[CAM: full]`
 
-And if you're a planner like Robin, I'd love to hear what you'd ask a campus for.
+And if you work at a city, like Robin, I'd love to hear what data you'd want from a campus like ours.
 
 [SLIDE: Module 4 outro] `[CAM: off]`
 
@@ -323,4 +321,4 @@ See you in Module 5.
 
 ---
 
-*Script version: 1.1 · Last updated: 1 November 2026 (AEC: the twin feeds the 2035 refit design; IFC 4.3 for infrastructure)*
+*Script version: 1.2 · Last updated: 3 December 2026 (rehearsed in Sanjay's spoken voice before recording)*

@@ -20,6 +20,18 @@ spec = importlib.util.spec_from_file_location(
     'm05', os.path.join(ROOT, 'modules', 'module-05', 'slides', 'build_module05.py'))
 base = importlib.util.module_from_spec(spec); spec.loader.exec_module(base)
 base.SCRIPT_TEXT = base.parse_script(SCRIPT)
+
+
+def script_for(n):
+    """Both capstones use the same slide names (What to hand in, ...), so each deck reads only its own videos."""
+    import re, tempfile
+    text = open(SCRIPT, encoding='utf-8').read()
+    head = text.split('## Video C1.1')[0]
+    part = re.search(rf'(## Video C{n}\.1.*?)(?=## Video C{3 - n}\.1|## Recording notes)', text, re.S).group(1)
+    tmp = tempfile.NamedTemporaryFile('w', suffix='.md', delete=False, encoding='utf-8')
+    tmp.write(head + part + '\n## Recording notes\n'); tmp.close()
+    out = base.parse_script(tmp.name); os.remove(tmp.name)
+    return out
 notes, MOR, emu = base.notes, base.MOR, base.emu
 
 VIDEOS = {1: ['Your ontology', 'What to hand in'], 2: ['Your project, end to end', 'What to hand in']}
@@ -62,6 +74,7 @@ class Capstone(base.M05):
 
 
 def deck1(out=os.path.join(HERE, 'capstone-1.pptx')):
+    base.SCRIPT_TEXT = script_for(1)
     d = base.DECK = Capstone(1)
     d.intro('C1', TITLES[1], 'Sanjay Somanath · Chalmers ACE')
     d.prs.slides[-1].notes_slide.notes_text_frame.text = 'Intro plays automatically. Then cut to full camera.'
@@ -70,8 +83,8 @@ def deck1(out=os.path.join(HERE, 'capstone-1.pptx')):
     d.divider(1, 2)
     d.camera('Capstone 1')
     d.animation(1, 'Same steps, another system', 'Same steps, another system', 'm05-same-steps-elsewhere',
-                ['', 'One, the process: keep homes warm…', 'Two, the questions.', 'Three, the concepts.',
-                 'Four, the diagram.', 'Five, the data… And a check.'])
+                ['', 'Step one is the process.', 'Step two is the questions the twin should answer.', 'Step three is the concepts…',
+                 'Step four, you draw it as a diagram.', 'And step five is the data…'])
 
     # C1.2 instructions
     d.divider(2, 2)
@@ -94,6 +107,7 @@ def deck1(out=os.path.join(HERE, 'capstone-1.pptx')):
 
 
 def deck2(out=os.path.join(HERE, 'capstone-2.pptx')):
+    base.SCRIPT_TEXT = script_for(2)
     d = base.DECK = Capstone(2)
     d.intro('C2', TITLES[2], 'Sanjay Somanath · Chalmers ACE')
     d.prs.slides[-1].notes_slide.notes_text_frame.text = 'Intro plays automatically. Then cut to full camera.'
@@ -105,7 +119,7 @@ def deck2(out=os.path.join(HERE, 'capstone-2.pptx')):
                'Why build it? Who is it for? What is it made of? What data? Who does what? In what order?')
     d.table(1, 'Alex\'s specification on one page', 'Alex’s specification on one page', ['', 'The campus twin'],
             [['Why', 'Ventilation failures, Lab 3 too hot, 3× median energy. Fewer failures, safe labs, less energy'],
-             ['Who', 'Alex uses, Sam builds, the director owns, labs live with it, Robin asks'],
+             ['Who', 'Alex uses, Sam builds, the university owns, labs live with it, Robin asks'],
              ['What', 'A stack: calibrated sensors, gateway, twin graph + ontology, anomaly model, 3D view'],
              ['Data', 'Live, static, event. Per minute for Alex, per building per hour for Robin'],
              ['Roles · Plan', 'Owner, runner, builder. Five phases, each with a gate']],
@@ -118,7 +132,7 @@ def deck2(out=os.path.join(HERE, 'capstone-2.pptx')):
              ['Who', 'Who uses it, builds it, owns it and asks things of it'],
              ['What', 'The stack, layer by layer, and why. Any AI: its level of autonomy and who is accountable'],
              ['Data', 'Sources, the scale and update rate each question needs, quality checks'],
-             ['Roles · Plan', 'Your roadmap from video 6.5: phases, gates and who joins']],
+             ['Roles · Plan', 'Your roadmap from Module 6: phases, checks and who joins']],
             [300, 1460])
     d.bullets(2, 'How it\'s graded', 'How it’s graded · 20% each',
               ['Problem and value', 'Technology choices, justified', 'Data requirements', 'Team and resources',

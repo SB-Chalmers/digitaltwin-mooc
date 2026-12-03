@@ -60,6 +60,7 @@ const CONNECT = [3.2, 6.8, 10.4, 11.8];
 const TARGET = { 0: 'room', 1: 't3', 2: 'bk1', 3: 'c1' };
 
 function render(t) {
+  root.setAttribute('opacity', E.p(t, 0, 0.4));   // fade in from the blank poster, so the first clip doesn't pop
   reveal(sam, E.p(t, 0.2, 0.5, E.out), 14, 'translate(1580 150)');
   const step = t < 3.1 ? 0 : t < 14.7 ? (t % 3.6 < 2.2 ? 1 : 2) : t < 15.4 ? 3 : 4;
   P.setStep(step, E.p(t, 0.6, 0.4));

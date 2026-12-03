@@ -9,7 +9,7 @@ About an hour of reading in total. The required readings support the three modul
 ## Required
 
 **1. Why build a twin at all? (MLO1.1)** <!-- ref: gemini2018 | Bolton et al. (2018), The Gemini Principles -->
-Bolton, A., et al. (2018). *The Gemini Principles.* Centre for Digital Built Britain, University of Cambridge.
+Bolton, A., et al. (2018). *The Gemini Principles.* Centre for Digital Built Britain, University of Cambridge. https://doi.org/10.17863/CAM.32260
 A short, free guidance paper on the purpose and value of digital twins of the built environment. Read the nine principles and the section on purpose. *About 20 minutes.*
 
 **2. The definition (MLO1.2)** <!-- ref: iso30173 | ISO/IEC 30173:2023 -->
@@ -17,7 +17,7 @@ ISO/IEC 30173:2023. *Digital twin — Concepts and terminology.* Clause 3, "Term
 Find the definition used in the video and the related terms around it. *About 10 minutes.*
 
 **3. Twins in AEC (MLO1.1, MLO1.2)** <!-- ref: opoku2021 | Opoku et al. (2021) -->
-Opoku, D.-G. J., Perera, S., Osei-Kyei, R., & Rashidi, M. (2021). Digital twin application in the construction industry: A literature review. *Journal of Building Engineering, 40*, 102726.
+Opoku, D.-G. J., Perera, S., Osei-Kyei, R., & Rashidi, M. (2021). Digital twin application in the construction industry: A literature review. *Journal of Building Engineering, 40*, 102726. https://doi.org/10.1016/j.jobe.2021.102726
 Read the introduction and the overview of applications. Look for which of them are really twins, and which are models or shadows. *About 30 minutes.*
 
 ## Optional
@@ -26,10 +26,10 @@ Read the introduction and the overview of applications. Look for which of them a
 Kritzinger, W., Karner, M., Traar, G., Henjes, J., & Sihn, W. (2018). Digital Twin in manufacturing: A categorical literature review and classification. *IFAC-PapersOnLine, 51*(11), 1016–1022. https://doi.org/10.1016/j.ifacol.2018.08.474
 
 **5. Where the idea came from (optional)** <!-- ref: grieves2017 | Grieves & Vickers (2017) -->
-Grieves, M., & Vickers, J. (2017). Digital Twin: Mitigating unpredictable, undesirable emergent behavior in complex systems. In F.-J. Kahlen, S. Flumerfelt, & A. Alves (Eds.), *Transdisciplinary Perspectives on Complex Systems* (pp. 85–113). Springer.
+Grieves, M., & Vickers, J. (2017). Digital Twin: Mitigating unpredictable, undesirable emergent behavior in complex systems. In F.-J. Kahlen, S. Flumerfelt, & A. Alves (Eds.), *Transdisciplinary Perspectives on Complex Systems* (pp. 85–113). Springer. https://doi.org/10.1007/978-3-319-38756-7_4
 
 **6. Values, challenges and enablers (optional)** <!-- ref: rasheed2020 | Rasheed et al. (2020) -->
-Rasheed, A., San, O., & Kvamsdal, T. (2020). Digital twin: Values, challenges and enablers from a modeling perspective. *IEEE Access, 8*, 21980–22012.
+Rasheed, A., San, O., & Kvamsdal, T. (2020). Digital twin: Values, challenges and enablers from a modeling perspective. *IEEE Access, 8*, 21980–22012. https://doi.org/10.1109/ACCESS.2020.2970143
 
 ## Discussion forum
 

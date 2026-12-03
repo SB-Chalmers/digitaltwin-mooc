@@ -9,7 +9,7 @@ const CX = i => 220 + i * 296, CW = 260;
 const ROW = { head: 40, goal: 132, gate: 306, roles: 420 };
 
 const PH = [
-  { name: 'Define', goal: ['fume cupboard', 'safety + holiday', 'energy, chemistry'], gate: ['owner named,', 'budget agreed?'], roles: ['Alex', 'Estates director'] },
+  { name: 'Define', goal: ['fume cupboard', 'safety + holiday', 'energy, chemistry'], gate: ['owner named,', 'budget agreed?'], roles: ['Alex', 'Property owner'] },
   { name: 'Shadow', goal: ['live BMS + graph,', 'read-only,', 'chemistry only'], gate: ['data passes the', 'quality checks?'], roles: ['+ Sam, developer'] },
   { name: 'Close loop', goal: ['holiday schedule', 'sent back to', 'AHU-2'], gate: ['safety officer', 'signs off?'], roles: ['+ BMS contractor', '+ Safety officer'] },
   { name: 'Roll out', goal: ['19 buildings,', 'same ontology,', 'same pipelines'], gate: ['cost per twin', 'falling?'], roles: ['+ Ontology steward'] },
@@ -65,6 +65,7 @@ const clips = PH.map((p, i) => ({ name: `Phase ${i + 1}: ${p.name.toLowerCase()}
   .concat([{ name: 'Your turn', end: 18.8 }]);
 
 function render(t) {
+  root.setAttribute('opacity', E.p(t, 0, 0.4));   // fade in from the blank poster, so the first clip doesn't pop
   rows.forEach(r => { r.setAttribute('opacity', E.p(t, 0.1, 0.4)); r.style.fill = t > 15.2 ? C.purple : ''; });
   const clear = E.p(t, 15.2, 0.6);
   cols.forEach((c, i) => {

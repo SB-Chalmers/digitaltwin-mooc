@@ -24,13 +24,13 @@ Skim the ISO terms around "digital twin" and "synchronization", then the DIN SPE
 ## Optional
 
 **4. Instance and aggregate twins, and where the idea came from (MLO2.1) (optional)** <!-- ref: grieves2017 | Grieves & Vickers (2017) -->
-Grieves, M., & Vickers, J. (2017). Digital Twin: Mitigating unpredictable, undesirable emergent behavior in complex systems. In F.-J. Kahlen, S. Flumerfelt, & A. Alves (Eds.), *Transdisciplinary Perspectives on Complex Systems* (pp. 85–113). Springer.
+Grieves, M., & Vickers, J. (2017). Digital Twin: Mitigating unpredictable, undesirable emergent behavior in complex systems. In F.-J. Kahlen, S. Flumerfelt, & A. Alves (Eds.), *Transdisciplinary Perspectives on Complex Systems* (pp. 85–113). Springer. https://doi.org/10.1007/978-3-319-38756-7_4
 
 **5. Twins for the built environment, the levels Klar et al. build on (MLO2.1, MLO2.3) (optional)** <!-- ref: evans2019 | Evans et al. (2019), IET & Atkins -->
 Evans, S., Savian, C., Burns, A., & Cooper, C. (2019). *Digital twins for the built environment.* The Institution of Engineering and Technology (IET) and Atkins.
 
 **6. Connected twins across organisations (federation) (optional)** <!-- ref: gemini2018 | Bolton et al. (2018), The Gemini Principles -->
-Bolton, A., et al. (2018). *The Gemini Principles.* Centre for Digital Built Britain, University of Cambridge. Read the principles on federation and on curation (a twin needs someone responsible for it), which fits video 2.6.
+Bolton, A., et al. (2018). *The Gemini Principles.* Centre for Digital Built Britain, University of Cambridge. https://doi.org/10.17863/CAM.32260 Read the principles on federation and on curation (a twin needs someone responsible for it), which fits video 2.6.
 
 **7. Construction-phase twins: comparing the site with the BIM (MLO2.3) (optional)** <!-- ref: bosche2010 | Bosché (2010) -->
 Bosché, F. (2010). Automated recognition of 3D CAD model objects in laser scans and calculation of as-built dimensions for dimensional compliance control in construction. *Advanced Engineering Informatics, 24*(1), 107–118. https://doi.org/10.1016/j.aei.2009.08.006

@@ -12,8 +12,8 @@ About an hour of reading. Module 6 is mostly about listening and planning, and C
 Data Spaces Support Centre (dssc.eu). The introduction "What is a data space?" and the short pages on connectors and usage policies.
 Read it with Robin's request in mind. For your capstone case, write down one piece of data you would share through a data space, one you wouldn't, and the rule that separates them. *About 20 minutes.*
 
-**2. The city twin as a federation (MLO6.1, video 6.4)** <!-- ref: petrova2024 | Petrova-Antonova et al. (2024) -->
-Petrova-Antonova, D., Gil, J. and Kemp, G. (2024). *Redefining urban digital twins for the federated data spaces ecosystem: A perspective.*
+**2. The city twin as a federation (MLO6.1, video 6.4)** <!-- ref: petrova2024 | Gil et al. (2024) -->
+Gil, J., Petrova-Antonova, D., & Kemp, G. J. L. (2024). Redefining urban digital twins for the federated data spaces ecosystem: A perspective. *Environment and Planning B: Urban Analytics and City Science*. https://doi.org/10.1177/23998083241302578
 A short perspective paper, partly written at Chalmers. Read the introduction and the section on federated data spaces. Does the argument against one big city database convince you? *About 25 minutes.*
 
 **3. What a twin is made of, and how far to take it (MLO6.3, video 6.5)** <!-- ref: arup2019 | Arup (2019) -->
@@ -23,7 +23,7 @@ Skim the framework and the levels of sophistication. Then look at Alex's roadmap
 ## Optional
 
 **4. Participation and trust (Navid's lens) (optional)** <!-- ref: arnstein1969 | Arnstein (1969) -->
-Arnstein, S. R. (1969). A ladder of citizen participation. *Journal of the American Institute of Planners*, 35(4), 216–224.
+Arnstein, S. R. (1969). A ladder of citizen participation. *Journal of the American Institute of Planners*, 35(4), 216–224. https://doi.org/10.1080/01944366908977225
 Old, short and still the clearest way to ask whether people are being informed, consulted or actually given a say. Where would a "digital layer" for a district sit on the ladder?
 
 **5. Reuse and the cost of the next twin (Steve's lens) (optional)** <!-- ref: m5ontologies | Module 5 readings on Brick and RealEstateCore -->
