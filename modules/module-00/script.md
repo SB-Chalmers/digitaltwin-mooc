@@ -28,6 +28,10 @@ Digital twins are everywhere right now, and the word means very different things
 
 It's for anyone who works with buildings or cities, whether you manage them, design them or plan around them. It's an introductory course for professionals and students, and there's no coding involved.
 
+[SLIDE: Who you'll meet] `[CAM: corner]`
+
+Along the way, we'll follow three people. Alex runs a university campus. Sam builds its digital twin. And Robin plans district heating for the city.
+
 [SLIDE: What you'll be able to do] `[CAM: corner]`
 
 By the end you'll be able to explain what a twin is and what it isn't, judge when one is worth it, design a simple ontology, and scope a real project. We'll also look at where AI fits in.

@@ -153,6 +153,30 @@ def build(out=os.path.join(HERE, 'module-00.pptx')):
         tl.click(*box, dict(spid=a.shape_id, kind='fly-up'), dict(spid=bb.shape_id, kind='fly-up', delay=120))
     d.finish(s, MOR, tl); notes(s, 'Who it\'s for')
 
+    # Who you'll meet: the course cast (m01-meet-the-cast), one clip per person, each autoplays
+    import glob, importlib.util
+    spec = importlib.util.spec_from_file_location('b01', os.path.join(ROOT, 'modules', 'module-01', 'slides', 'build_module01.py'))
+    b01 = importlib.util.module_from_spec(spec); spec.loader.exec_module(b01)
+    from pptx.oxml import parse_xml
+    clips = sorted(glob.glob(os.path.join(b01.ANIM, 'm01-meet-the-cast', 'render', 'm01-meet-the-cast-0[0-9].mp4')))
+    says = ['', 'Sam builds its digital twin.', 'And Robin plans district heating for the city.']
+    if not os.path.exists(b01.BLANK):
+        from PIL import Image
+        Image.new('RGB', (64, 26), 'white').save(b01.BLANK)
+    for k, clip in enumerate(clips):
+        s = d.titled('18 Title only', 'Who you’ll meet along the way')
+        poster = clips[k - 1].replace('.mp4', '.png') if k else b01.BLANK
+        mv = s.shapes.add_movie(clip, *(Emu(emu(x)) for x in b01.CANVAS), poster_frame_image=poster, mime_type='video/mp4')
+        mv.name = f'Animation m01-meet-the-cast clip {k + 1}'
+        mv._element.nvPicPr.cNvPr.set('descr', f'Animation: Who you’ll meet along the way (part {k + 1} of {len(clips)})')
+        for t in s._element.findall('{http://schemas.openxmlformats.org/presentationml/2006/main}timing'):
+            s._element.remove(t)
+        if k == 0:
+            s._element.append(parse_xml(f'<p:wrap {b01.NS}>{MOR}</p:wrap>')[0])
+        s._element.append(parse_xml(b01.autoplay_timing(mv.shape_id, b01.clip_ms(clip))))
+        notes(s, 'Who you\'ll meet', f'Clip {k + 1} of {len(clips)} plays by itself.' +
+              (f' Click to this slide as you say: “{says[k]}”' if k else ''))
+
     # What you'll be able to do: the course outcomes in plain words (LO1-LO9)
     s = d.titled('02 Learning objectives', 'By the end of the course you can…')
     ob = d.fill(s, 1, [[('Explain ', True), ('what a digital twin is, and what it isn’t', False)],
