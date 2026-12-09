@@ -20,7 +20,7 @@
 
 `[CAM: full]`
 
-Hello, and welcome to Digital Twins in Architecture, Engineering and Construction. My name is Sanjay Somanath, and I'm a researcher at Chalmers University of Technology in Sweden. This course is co-developed by me, at the Department of Architecture and Civil Engineering, and by Vasilis Naserentin and Nuri Sechkin at the Digital Twin Cities Centre. You'll see Nuri in a couple of the modules too.
+Hello, and welcome to Digital Twins in Architecture, Engineering and Construction. My name is Sanjay Somanath. I'm a researcher at the Department of Architecture and Civil Engineering at Chalmers University of Technology in Sweden. I developed this course together with Vasilis Naserentin and Nuri Sechkin at the Digital Twin Cities Centre. And with Evgeny Shirinyan and Desislava Petrova-Antonova at the GATE Institute, Sofia University. You'll see Nuri in a couple of the modules too.
 
 Digital twins are everywhere right now, and the word means very different things depending on who you ask. In this course we work out what a twin actually is, when one is worth having, and how you'd plan one for a real building.
 

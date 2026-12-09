@@ -779,7 +779,7 @@ def build(out=os.path.join(HERE, 'module-06.pptx')):
     d.interview_cut(2, 'Steve Brown', 'Head of Digital Twins, Sweco', STEVE_CUT, STEVE_VIDEO)
     write_edit_list()
     d.animation(2, 'Twin 1 buys the platform', 'Twin 1 buys the platform', 'm06-cost-per-twin',
-                ['', 'The physics building reuses all of that…', 'And by building twenty…',
+                ['', 'The physics building reuses all of that…', 'And it keeps going.',
                  'That’s also the difference between a tactical twin and a strategic one…'])
 
     # 6.3 Navid Christensen
@@ -799,8 +799,8 @@ def build(out=os.path.join(HERE, 'module-06.pptx')):
                'Robin, the city’s energy planner, needs it for the 2035 district heating plan. '
                'How do you share across organisations without losing control?')
     d.animation(4, ['One big database?', 'A data space'], 'Sharing without handing it over', 'm06-data-spaces',
-                ['', 'A data space turns that around…', 'So Robin asks for hourly heat demand per building…',
-                 'Then Robin asks for occupancy per room…'])
+                ['', 'A data space turns that around…', 'So Robin asks for the hourly heat demand per building.',
+                 'Then Robin asks for how many people are in each room.'])
     d.bullets(4, 'Who\'s behind this', 'Data spaces are already being built',
               [[('EU data strategy: ', True), ('common European data spaces, e.g. energy and mobility', False)],
                [('IDSA: ', True), ('the connector and how it enforces usage rules', False)],
