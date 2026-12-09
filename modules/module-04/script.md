@@ -63,11 +63,11 @@ The city's map, on the other hand, uses Sweden's national grid. And Alex's phone
 
 [SLIDE: Coordinate systems] `[CAM: corner]`
 
-Each of these is called a coordinate reference system, or CRS for short. A coordinate is just a pair of numbers, like 120 and 45. The coordinate reference system tells you how to read those numbers: where they're measured from, in which direction, and in what units.
+Each of these is called a coordinate reference system, or CRS for short. A coordinate is just a pair of numbers. The coordinate reference system tells you how to read those numbers: where they're measured from, in which direction, and in what units.
 
 GPS gives positions as angles on a model of the whole earth, which is latitude and longitude. That's great for finding things anywhere in the world, but not so handy for measuring distances or areas.
 
-A national grid, like SWEREF 99 in Sweden, flattens a part of the earth onto a flat map and measures everything in metres, east and north. That makes it easy to measure distances and areas. Most countries have their own.
+A national grid, like the one we use in Sweden, flattens a part of the earth onto a flat map and measures everything in metres, east and north. That makes it easy to measure distances and areas. Most countries have their own.
 
 And the BIM model has its own local system, which works perfectly inside the building, but doesn't connect to anything outside it.
 
@@ -137,15 +137,15 @@ So it's the same twin and the same meters, but two different views for two diffe
 
 When you're planning a twin, there are a few questions I'd ask, in this order. They're also part of this week's activity. Let's go through them with Robin's request.
 
-What's the question? Here, it's how much heat each building needs, for a district heating plan.
+The first question is: what's the question? Here, Robin wants to know how much heat each building will need, so the city can plan the district heating network.
 
-Who's asking? The city.
+The second question is: who's asking? It's the city, not the university. So the answer has to fit the city's map and the city's way of working.
 
-How much does it cover? Not one machine or one building, but the whole district.
+Then, how much does it cover? Not one machine or one building, but the whole district. So each building can be a simple block.
 
-How often does the answer change? Slowly, over years. But the network has to handle the peak hour, so you need hourly data.
+How often does the answer change? The heat demand of a building changes slowly, over years. But the network has to cope with the coldest hour of the year. So Robin needs hourly data, not readings every minute.
 
-And who owns the data? Several different organisations.
+And finally, who owns the data? The meters belong to the university, the network belongs to the energy company, and the map belongs to the city. So before any data moves, they need to agree on what's shared and how.
 
 Put those answers together, and what Robin needs is a city-scale view, with simple buildings, hourly data, and clear agreements about sharing.
 
@@ -187,7 +187,7 @@ What makes CityGML different from, say, a 3D model in a computer game is that it
 
 CityGML also has an idea that's really useful when you think about scale. It's called level of detail, or LoD.
 
-Let's look at the chemistry building. At LoD0, it's just the outline of the building on the ground. At LoD1, it's a simple block, the outline pushed up to the building's height. LoD2 adds the real shape of the roof. LoD3 adds windows, doors and things on the outside, like the ventilation units on the roof. And the latest version of CityGML can also describe the spaces inside, like Lab 3.
+Let's look at the chemistry building. At LoD0, it's just the outline of the building on the ground. At LoD1, it's a simple block, the outline pushed up to the building's height. LoD2 adds the real shape of the roof. LoD3 adds windows, doors and things on the outside, like the ventilation units on the roof. And the latest version of CityGML can also describe the spaces inside, like the labs.
 
 So which one do you need? For Robin's heat plan, LoD1 is enough, as long as each block has the right information, like floor area, year built and heat demand. Alex's twin, on the other hand, needs the rooms. More detail isn't automatically better. You pick the level that answers your question.
 
@@ -199,7 +199,7 @@ It describes the platform in layers, from the data sources at the bottom to the 
 
 [SLIDE: IFC and CityGML] `[CAM: corner]`
 
-So how does all this relate to BIM, which you already know?
+So how does all this relate to BIM?
 
 IFC, the standard format for BIM, describes how a building is put together, every wall, duct and room, down to the last socket. CityGML describes the city, with its buildings, roads and terrain, and how they're used. The two overlap in one place, and that's the building.
 

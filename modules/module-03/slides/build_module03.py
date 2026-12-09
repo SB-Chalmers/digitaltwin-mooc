@@ -9,6 +9,11 @@ frame; the next click cuts to the next clip, whose poster frame is that same las
 frame, so the cut is invisible. Scenes that aren't rendered yet get a placeholder.
 
 Run:  python build_module03.py      -> module-03.pptx (needs python-pptx, lxml, pillow)
+
+v2.1 (presenter edit): each animation clip's notes hold only the lines said while that clip is
+on screen (split at each clip's opening words), so no clip slide is empty or repeats the scene.
+Markdown bold is stripped from the notes. MOOC_ROOT and M03_SCRIPT can point the build at a repo
+checkout and a script outside it.
 """
 import glob, os, re, sys
 from pptx.util import Emu, Pt
@@ -16,13 +21,14 @@ from pptx.oxml import parse_xml
 from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.abspath(os.path.join(HERE, '..', '..', '..'))
+ROOT = os.path.abspath(os.environ.get('MOOC_ROOT') or os.path.join(HERE, '..', '..', '..'))
 sys.path.insert(0, os.path.join(ROOT, 'resources', 'templates', 'pptx'))
 from build_deck import Deck, morph_transition, fade_transition  # noqa: E402
 from xmlkit import Timeline, emu, NS  # noqa: E402
 
 ANIM = os.path.join(ROOT, 'resources', 'media', 'animations')
-SCRIPT = os.path.join(HERE, '..', 'script.md')
+SCRIPT = os.environ.get('M03_SCRIPT') or os.path.join(HERE, '..', 'script.md')
+PRESENTER = 'Nuri Sechkin \u00b7 Digital Twin Cities Centre'
 M = 'M03 · Technologies & Platforms'
 VIDEOS = ['Who builds it?', 'A twin is a stack', 'From sensor to twin', 'Where AI fits',
           'Platforms by the job they do', 'Edge, cloud, and getting systems to talk', 'Sam\u2019s pilot']
@@ -45,7 +51,7 @@ def parse_script(path=SCRIPT):
             cams = re.findall(r'`\[CAM: (\w+)\]`', cue[1]) or re.findall(r'`\[CAM: (\w+)\]`', text)
             if not re.findall(r'`\[CAM: (\w+)\]`', cue[1]):  # cam given on its own line before the text
                 text = re.sub(r'^`\[CAM: \w+\]`\s*', '', text)
-            text = re.sub(r'`\[CAM: (\w+)\]`', lambda m: f'[switch to {CAM[m.group(1)]}]', text)
+            text = re.sub(r'`\[CAM: (\w+)\]`', lambda m: f'[switch to {CAM[m.group(1)]}]', text).replace('**', '')
             out[cue[0]] = (cams[0] if cams else '', text.strip())
 
     for line in open(path, encoding='utf-8').read().split('\n'):
@@ -67,10 +73,11 @@ CAM = {'full': 'FULL CAMERA', 'corner': 'CAMERA IN CORNER', 'off': 'SLIDE ONLY (
 SCRIPT_TEXT = parse_script()
 
 
-def notes(s, cue, extra='', cam_cue=None, allow_full=True):
+def notes(s, cue, extra='', cam_cue=None, allow_full=True, text=None):
     cues = list(dict.fromkeys(cue if isinstance(cue, list) else [cue]))
     cam = SCRIPT_TEXT.get(cam_cue or cues[0], ('', ''))[0]
-    text = '\n\n'.join(SCRIPT_TEXT.get(c, ('', ''))[1] for c in cues)
+    if text is None:
+        text = '\n\n'.join(SCRIPT_TEXT.get(c, ('', ''))[1] for c in cues)
     head = f'[{CAM.get(cam, cam.upper())}]' if cam else ''
     s.notes_slide.notes_text_frame.text = '\n'.join(x for x in [head, extra, '', text] if x is not None).strip()
     if DECK:
@@ -83,6 +90,34 @@ def notes(s, cue, extra='', cam_cue=None, allow_full=True):
 
 
 DECK = None  # set by build(); notes() adds cameo boxes and full-camera slides to it
+
+
+def clip_texts(per_clip, says):
+    """Each clip's own lines. Clips that share a cue split its text at the next clip's opening words;
+    if those words aren't found, every clip in that run keeps the whole text (and a warning is printed)."""
+    plain = lambda t: t.replace('\u2019', "'").replace('\u201c', '"').replace('\u201d', '"')
+    out, k = [], 0
+    while k < len(per_clip):
+        j = k
+        while j + 1 < len(per_clip) and per_clip[j + 1] == per_clip[k]:
+            j += 1
+        text = SCRIPT_TEXT.get(per_clip[k], ('', ''))[1]
+        flat, cuts = plain(text), [0]
+        for i in range(k + 1, j + 1):
+            say = plain(says[i] if i < len(says) else '').rstrip('\u2026').strip()
+            pos = flat.find(say, cuts[-1] + 1) if say else -1
+            if pos < 0:
+                print(f'warning: clip {i + 1} of "{per_clip[k]}" starts at "{say}", which is not in the script')
+                cuts = None
+                break
+            cuts.append(pos)
+        if cuts is None:
+            out += [text] * (j - k + 1)
+        else:
+            cuts.append(len(text))
+            out += [text[a:b].strip() for a, b in zip(cuts, cuts[1:])]
+        k = j + 1
+    return out
 
 
 # ------------------------------------------------------------------ helpers
@@ -238,6 +273,8 @@ class M03(Deck):
             return
         if not os.path.exists(BLANK):
             Image.new('RGB', (64, 26), 'white').save(BLANK)
+        cl = cue if isinstance(cue, list) else [cue]
+        texts = clip_texts([cl[min(k, len(cl) - 1)] for k in range(len(clips))], cues)
         for k, clip in enumerate(clips):
             s = self.titled('18 Title only', v, title)
             poster = clips[k - 1].replace('.mp4', '.png') if k else BLANK
@@ -251,13 +288,13 @@ class M03(Deck):
             if k == 0:
                 s._element.append(parse_xml(f'<p:wrap {NS}>{MOR}</p:wrap>')[0])
             s._element.append(parse_xml(autoplay_timing(mv.shape_id, clip_ms(clip))))
-            say = cues[k] if k < len(cues) else ''
             # a scene that spans several script cues takes each clip's camera from its own cue
-            cl = cue if isinstance(cue, list) else [cue]
             mine = cl[min(k, len(cl) - 1)]
             later = [cl[min(j, len(cl) - 1)] for j in range(k + 1, len(clips))]
+            say = cues[k] if k < len(cues) else ''
             notes(s, cue, f'Clip {k + 1} of {len(clips)} plays by itself.' +
-                  (f' Click to this slide as you say: “{say}”' if k else ''), cam_cue=mine, allow_full=mine not in later)
+                  (f' Click to this slide as you say: “{say}”' if k else ''), cam_cue=mine,
+                  allow_full=mine not in later, text=texts[k])
 
 
 # ------------------------------------------------------------------ deck
@@ -266,34 +303,34 @@ def build(out=os.path.join(HERE, 'module-03.pptx')):
     global DECK
     d = DECK = M03()
     d.use_annotations(3)
-    d.intro('03', 'Digital Twin Technologies & Platforms', 'Sanjay Somanath · Chalmers ACE')
+    d.intro('03', 'Digital Twin Technologies & Platforms', PRESENTER)
     d.prs.slides[-1].notes_slide.notes_text_frame.text = 'Intro plays automatically. Then cut to full camera.'
     d.camera('Module 3 intro' + FULL)
 
     # 3.1 Who builds it?
-    d.animation(1, ['Meet Sam', 'Three pitches'], 'Meet Sam', 'm03-meet-sam', ['', 'Sam’s first week, three vendors get in touch…'])
+    d.animation(1, ['Meet Sam', 'Three pitches'], 'Meet Sam', 'm03-meet-sam', ['', 'In the first week of the pilot, three vendors contact Sam…'])
 
     # 3.2 A twin is a stack
     d.divider(2, 4)
     d.cards(2, 'Remember the three parts', 'Remember the three parts', 'True, but not enough to build from',
-            [('Physical entity', 'The chemistry building, its labs and AHU-2'),
+            [('Physical entity', 'The chemistry building and its labs'),
              ('Virtual replica', 'The digital side, kept up to date'),
              ('Information mechanism', 'The connection, both ways')])
     d.animation(2, ['Five layers'] * 6 + ['Same idea, more detail', 'Back to the pitches'], 'A twin is a stack', 'm03-stack',
-                ['', 'At the bottom, sense…', 'Then connect…', 'Then store…', 'Then model and analyse…',
-                 'And at the top, see and act…', 'If you lay that next to Module 1’s three parts…',
-                 'Now look at Sam’s three vendors again…'])
+                ['', 'At the bottom is sense…', 'Above it is connect…', 'Next comes store…', 'Then model and analyse…',
+                 'And at the top is see and act…', 'Now compare the five layers with the three parts…',
+                 'Now, back to the three vendors…'])
 
     # 3.3 From sensor to twin
     d.divider(3, 5)
     d.animation(3, ['What\'s already there'] + ['Three kinds of data'] * 4, 'What’s already there', 'm03-three-kinds-of-data',
-                ['', 'Live data: the readings…', 'Static data: the BIM and the drawings…', 'Event data: the log…',
-                 'Any one of these on its own isn’t much use…'])
+                ['', 'Live data: the readings…', 'Static data: the BIM model and the drawings…', 'Event data: the log…',
+                 'On its own, each kind tells you little…'])
     d.animation(3, ['One reading\'s journey'] * 4 + ['The pipeline'], 'One reading’s journey', 'm03-one-reading',
-                ['', 'So Sam puts a small computer on site, an edge gateway…', 'In the cloud, the reading is stored…',
-                 'And the twin platform picks it up…', 'Sensor, gateway, cloud, twin.'])
+                ['', 'So Sam installs a small computer on site…', 'In the cloud, each reading is stored…',
+                 'Then the twin platform picks it up…', 'Sensor, gateway, cloud, twin.'])
     d.animation(3, 'Is the reading true?', 'Is the reading true?', 'm03-drifting-sensor',
-                ['', 'Sensors also sit in the wrong place…', 'So before Sam connects anything…'])
+                ['', 'Some sensors are also in the wrong spot…', 'So before connecting anything…'])
 
     # 3.4 Where AI fits
     d.divider(4, 4)
@@ -301,9 +338,9 @@ def build(out=os.path.join(HERE, 'module-03.pptx')):
               [[('Lives in ', False), ('model and analyse', True)],
                'Another way to turn data into understanding',
                'Next to simulation and plain rules'])
-    d.animation(4, 'Four jobs', 'Four jobs for AI on campus', 'm03-ai-jobs', ['', 'Spotting what’s unusual…', 'Forecasting…', 'Fast stand-ins for slow simulations…', 'Reading the real world…'])
+    d.animation(4, 'Four jobs', 'Four jobs for AI on campus', 'm03-ai-jobs', ['', 'Spotting what is unusual…', 'Forecasting…', 'Fast stand-ins for slow simulations…', 'Reading the real world…'])
     d.animation(4, 'On the building site', 'On the building site', 'm03-scan-vs-design',
-                ['', 'The scan is compared with the design BIM…'])
+                ['', 'Each scan is compared with the designers’ BIM model…'])
     d.cards(4, 'What AI needs', 'What AI needs', 'It learns from data, so it depends on it most',
             [('History', 'A year at least, if seasons matter'),
              ('True data', 'Calibrated sensors in the right place'),
@@ -318,8 +355,8 @@ def build(out=os.path.join(HERE, 'module-03.pptx')):
     d.animation(5, ['Sam\'s platform', 'Job 1 · A model of how things connect', 'Job 2 · Where things are',
                     'Job 3 · Seeing it', 'Job 4 · Moving and translating data', 'Back on the stack'],
                 'Platforms by the job they do', 'm03-platform-jobs',
-                ['', 'The first job is keeping a model of what’s in the building…', 'The second job is location…',
-                 'The third job is showing it to people…', 'The fourth job…', 'Now put them on the stack.'])
+                ['', 'The first job is keeping a model of what is in the building…', 'The second job is location…',
+                 'The third job is showing the twin to people…', 'The fourth job…', 'Now place these jobs on the stack.'])
     d.cards(5, 'Choosing', 'How Sam chooses', 'Buy or build per layer, and keep the data yours',
             [('Job and layer', 'Start from what Alex needs, not the feature list'),
              ('Fit', 'The BMS, the BIM and the university’s IT'),
@@ -330,30 +367,30 @@ def build(out=os.path.join(HERE, 'module-03.pptx')):
     d.question(6, 'Where does the computing happen?', 'Where does the computing happen?',
                'On site, next to the building, or in the cloud?')
     d.animation(6, ['On site, in seconds', 'In the cloud, overnight', 'Edge and cloud'], 'Edge and cloud', 'm03-edge-or-cloud',
-                ['', 'Now take a different question…', 'So it’s not edge or cloud, it’s both.'])
+                ['', 'Now take a different question…', 'So it is not edge or cloud.'])
     d.animation(6, ['Every system speaks its own language', 'APIs', 'Format is not meaning', 'Format is not meaning'],
                 'Every system speaks its own language', 'm03-format-vs-meaning',
-                ['', 'The usual way to connect them is through APIs…', 'Once everything is in JSON, the format matches.',
-                 'But nothing tells the computer that those three are the same room.'])
+                ['', 'The usual way to connect them is through APIs…', 'But converting formats solves only half of the problem.',
+                 'But nothing tells the computer that those three names are the same room.'])
 
     # 3.7 Sam's pilot
     d.divider(7, 2)
     d.animation(7, 'Sam\'s pilot, assembled', 'Sam’s pilot, assembled', 'm03-sams-pilot',
-                ['', 'And every layer has a name next to it…'])
+                ['', 'Every layer also has a name next to it…'])
     s = d.titled('16 Key takeaways', 7, 'Three takeaways')
     k = d.fill(s, 1, ['A twin is a stack, not a product: ask which layers a vendor covers',
                       'It all rests on the data at the bottom, and AI makes that more true',
                       'The hard part is making it work together: format is not meaning'])
-    d.fill(s, 10, 'Sketch the stack for an asset you know')
+    d.fill(s, 10, 'One thing to measure, who uses it, and the hardest layer')
     tl = Timeline()
     for i in range(3):
         tl.click(dict(spid=k.shape_id, para=i, kind='fly-up'))
     d.finish(s, MOR, tl); notes(s, 'Three takeaways')
-    d.question(7, 'Next: Module 4', 'Robin, from the city, knocks on the door',
+    d.question(7, 'Next: Module 4', 'Robin, from the city, sends a request',
                'The 2035 district heating plan needs each campus building’s heat demand, on the city’s map.')
     d.bullets(7, 'Before you move on', 'Before you move on',
               ['Read the readings', 'Try the practice quiz',
-               [('Discussion: ', True), ('sketch the stack for a building, bridge or site you know', False)],
+               [('Discussion: ', True), ('one thing to measure, who uses it, and the hardest layer', False)],
                [('Graded quiz 3: ', True), ('three attempts', False)]])
 
     d.outro('04', 'Spatial Data & Multi-Scale Digital Twins')

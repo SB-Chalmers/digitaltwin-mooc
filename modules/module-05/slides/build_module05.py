@@ -342,43 +342,35 @@ def build(out=os.path.join(HERE, 'module-05.pptx')):
     # 5.1 Lab 3 is too hot again
     d.animation(1, ['Lab 3 is too hot again', 'Nothing is broken'],
                 'Lab 3 is too hot again', 'm05-one-room-three-names',
-                ['', 'Sam goes looking. The complaint says “the lab next to the stairs”…',
-                 'Sam gives the room one identity… and the pattern is right there.',
-                 'Now here’s the interesting part. Sam checks every asset.'])
+                ['', 'Sam goes looking.', 'Sam gives the room one identity…', 'Then Sam checks every asset.'])
     d.question(1, 'Twin the process', 'Don’t just twin the asset. Twin the process.',
                'Every asset reports OK. What’s failing is keeping a full room comfortable, and no system models it.')
 
     # 5.2 What is an ontology?
     d.divider(2, 5)
     d.animation(2, 'One adapter per pair', 'One adapter per pair', 'm05-integration',
-                ['', 'The obvious way to connect them is pair by pair…', 'Then a new analytics tool comes along…',
-                 'The other way is to agree on one shared vocabulary…', 'Adapters grow with the square…'])
+                ['', 'The obvious way to connect them is pair by pair.', 'Then a new analytics tool comes along…', 'The other way is to agree on one shared vocabulary…', 'So the more systems you have…'])
     d.animation(2, 'What is an ontology?', 'What is an ontology?', 'm05-what-is-ontology',
-                ['', 'Then classes, the kinds of things.', 'Then properties, the links between them.',
-                 'And then rules. Every room that can be booked has a working temperature sensor.'])
+                ['', 'Then we add classes…', 'Then properties, the links between them.', 'And then rules.'])
     d.animation(2, 'Ontologies bend', 'Ontologies bend, they don’t break', 'm05-ontologies-bend',
-                ['', 'When AHU-2 is replaced, only that one item changes…', 'And when the physics building wants a twin…'])
+                ['', 'When the ventilation unit is replaced…', 'And when the physics building wants a twin…'])
 
     # 5.3 The method
     d.divider(3, 5)
     d.animation(3, 'Tables or processes?', 'Tables or processes?', 'm05-tables-or-tasks',
-                ['', 'And when the university switches to a new booking system…', 'So Sam starts from the other end…',
-                 'Then map the tables onto it.'])
+                ['', 'Because then the ontology is just a copy…', 'So Sam starts from the other end…', 'Then Sam maps the tables onto that.'])
     d.animation(3, ['Five steps', 'Step 1 · the process'],
                 'Five steps', 'm05-five-steps',
-                ['', 'Here’s Sam doing it for Lab 3. Step one: the process…', 'Step two, the questions.',
-                 'Step three. The nouns…'], only=range(4))
+                ['', 'Here’s Sam doing it for the lab.', 'Step two, the questions.', 'Step three. The nouns…'], only=range(4))
     d.animation(3, 'Four processes', 'Four processes, one ontology', 'm05-from-processes',
-                ['', 'Report a problem and get it fixed…', 'Find a room that suits you…', 'Keep the labs safe…',
-                 'The ones they share, like Room and Booking, are used again, not copied.'])
+                ['', 'Then there’s reporting a problem…', 'Finding a room that suits you.', 'And keeping the labs safe…', 'Sam goes through the same five steps for each process.'])
 
     # 5.4 Drawing it
     d.divider(4, 5)
     d.animation(4, 'Reading an ERD', 'Reading an ERD', 'm05-reading-an-erd',
-                ['', 'Lines are relations…', 'The little marks at the ends are cardinality…', 'Inside the boxes go the attributes.',
-                 'And names matter.'])
+                ['', 'The lines are relations…', 'The marks at the ends of a line…', 'Each box also lists the details…', 'Here’s the same diagram with names like…'])
     d.animation(4, 'Don\'t start from scratch', 'Don’t start from scratch', 'm05-dont-start-from-scratch',
-                ['', 'BOT… Brick…', 'SOSA… And RealEstateCore…', 'What’s left, the comfort process itself…', ''],
+                ['', 'One covers the building itself…', 'The others cover sensor readings…', 'Together they cover most of Sam’s diagram.', ''],
                 only=range(4))
     root_ontology(d)
     d.animation(4, 'Standards you\'ll meet', 'Which ontology, at which scale', 'm05-dont-start-from-scratch',
@@ -398,24 +390,19 @@ def build(out=os.path.join(HERE, 'module-05.pptx')):
     # 5.5 Beyond the asset
     d.divider(5, 3)
     d.animation(5, 'The same idea, further', 'The same idea, further', 'm05-process-centric',
-                ['', 'In Lab 3, every asset was fine and the process wasn’t.', 'Here’s the same thing at city scale.',
-                 'The 2035 refit is a good example.'])
+                ['', 'In the lab, every asset was fine…', 'Here’s the same thing at city scale.', 'It works the same way for building projects.'])
     d.animation(5, 'Services', 'Services across domains', 'm05-services-and-domains',
-                ['', 'A comfort service that pulls together energy, temperatures and floor area…', 'It can.',
-                 'And services can reach past the campus. Remember Robin…'])
+                ['', 'But a comfort service can.', 'It pulls together energy use…', 'And services can reach past the campus.'])
     d.question(5, 'Relationships and processes', 'It’s the relationships you model.',
                'The equipment matters. What makes a twin useful is how concepts relate, and the processes they’re part of.')
 
     # 5.6 Getting data in
     d.divider(6, 6)
     d.animation(6, "Sam's platform", 'Assembling the campus twin', 'm05-mock-platform',
-                ['', 'Sam connects them one at a time… the BIM.', 'The BMS.', 'The booking system and the campus app.',
-                 'And watch the comfort measure for Lab 3…'])
+                ['', 'Sam connects them one at a time…', 'Then the building management system.', 'Then the booking system and the campus app.', 'And watch the numbers for the lab…'])
     live_twin(d)
     d.animation(6, "Mapping what's already there", 'Mapping what’s already there', 'm05-etl',
-                ['', 'Let’s follow Tuesday’s complaint… it comes out of the campus app', 'Sam’s mapping turns “the lab next to the stairs”…',
-                 'It lands in the twin… In industry you’ll hear this called ETL.',
-                 'So on an existing campus, mapping is the fallback… For the 2035 refit…'])
+                ['', 'Let’s follow Tuesday’s complaint.', 'Sam’s mapping turns…', 'It lands in the twin…', 'So on an existing campus, mapping is the fallback.'])
     s = d.titled('06 Concept + visual', 6, 'Complaints come from people')
     b = d.fill(s, 1, [[('Keep: ', True), ('the room, the time, what the problem was', False)],
                       [('Drop on the way in: ', True), ('who sent it', False)],
@@ -425,20 +412,16 @@ def build(out=os.path.join(HERE, 'module-05.pptx')):
         tl.click(dict(spid=b.shape_id, para=i, kind='fade'))
     d.finish(s, MOR, tl); notes(s, 'Personal data')
     d.animation(6, 'Four traps', 'Four traps, four checks', 'm05-data-quality',
-                ['', 'A dead sensor that reads zero people… completeness.', 'A lab at 85 degrees… consistency.',
-                 'A reading that’s three days old… timeliness.', 'And a number nobody can trace… provenance.'])
+                ['', 'A dead sensor that reads zero people…', 'Then a lab at 500 degrees.', 'A reading that’s three days old…', 'And a number on the dashboard…'])
     d.animation(6, 'Batch or streaming', 'Batch or streaming', 'm05-batch-streaming',
-                ['', 'Complaints and occupancy come in as they happen…', 'Bookings sync once a night.',
-                 'The BIM changes a few times a year.', 'Pick the speed from the decision it supports…'])
+                ['', 'Complaints and occupancy come in as they happen…', 'Bookings sync once a night.', 'The BIM model changes a few times a year.', 'So pick the speed…'])
 
     # 5.7 AI on top of the twin
     d.divider(7, 4)
     d.animation(7, 'Ask the twin', 'Ask the twin', 'm05-ai-grounded',
-                ['', 'Ask a general AI model on its own…', 'Now ground the same model in the twin’s graph.',
-                 'It names two real rooms and shows where each fact came from.'])
+                ['', 'If you ask a general AI chatbot…', 'Now connect the same model to the twin…', 'It names two real rooms…'])
     d.animation(7, 'AI drafts, you check', 'AI drafts, you check', 'm05-ai-drafts-you-check',
-                ['', 'In a minute it drafts a set of classes and relations.', 'Sam and Alex go through it together…',
-                 'Then the rules run on the corrected version.'])
+                ['', 'In a minute it drafts…', 'A lot of it is good.', 'Then the rules run on the corrected version.'])
 
     # 5.8 Recap and the capstones
     d.divider(8, 2)
@@ -460,7 +443,7 @@ def build(out=os.path.join(HERE, 'module-05.pptx')):
               ['Optional: the guided Lab 3 sketch, then the model answer',
                'Forum: your capstone process, questions and first sketch; comment on two',
                'Practice quiz',
-               [('Then the graded quiz: ', True), ('three attempts, as usual', False)]])
+               'Then the graded quiz'])
     d.outro('06', 'Expert Perspectives & Implementation')
     d.prs.slides[-3].notes_slide.notes_text_frame.text = (
         'Outro plays automatically.\n\n' + SCRIPT_TEXT.get('Module 5 outro', ('', ''))[1])
