@@ -23,17 +23,17 @@ const sys = SYS.map(([n, lang, name], i) => {
   const api = svg('g', { transform: `translate(${left ? SW : 0} ${SH / 2})` }, g);
   svg('rect', { x: -22, y: -16, width: 44, height: 32, rx: 8, fill: C.teal }, api);
   text(api, 0, 7, 'API', 'mid wh', { style: 'font-size:16px;font-weight:800' });
-  const wire = svg('path', { d: left ? `M${x + SW + 22} ${y + SH / 2} C ${x + SW + 120} ${y + SH / 2}, 560 360, 600 360` : `M${x - 22} ${y + SH / 2} C ${x - 120} ${y + SH / 2}, 920 360, 880 360`, fill: 'none', stroke: C.teal, 'stroke-width': 4, 'stroke-dasharray': '2 10', 'stroke-linecap': 'round' }, root);
+  const wire = svg('path', { d: left ? `M${x + SW + 22} ${y + SH / 2} C ${x + SW + 120} ${y + SH / 2}, 560 266, 600 266` : `M${x - 22} ${y + SH / 2} C ${x - 120} ${y + SH / 2}, 920 266, 880 266`, fill: 'none', stroke: C.teal, 'stroke-width': 4, 'stroke-dasharray': '2 10', 'stroke-linecap': 'round' }, root);
   let nm = null;
   if (name) { nm = svg('g', {}, root); chip(nm, [430, 740, 1040][i], 530, name, { size: 26, fill: C.amberLt, color: C.ink }); }
   return { g, lg, js, api, wire, nm, x, y };
 });
-const tr = svg('g', { transform: 'translate(600 290)' }, root);
+const tr = svg('g', { transform: 'translate(600 196)' }, root);
 svg('rect', { width: 280, height: 140, rx: 20, fill: C.teal }, tr);
 text(tr, 140, 60, 'Translator', 'mid wh', { style: 'font-size:30px;font-weight:800' });
 text(tr, 140, 98, 'FME or Sam’s code', 'mid wh', { style: 'font-size:22px' });
 const ok = svg('g', {}, root);
-chip(ok, 740, 220, 'format ✓', { size: 30, fill: C.tealLt, color: C.teal });
+chip(ok, 740, 400, 'format ✓', { size: 30, fill: C.tealLt, color: C.teal });
 const q = svg('g', {}, root);
 [600, 900].forEach(x => text(q, x, 542, '=?', 'mid', { style: `font-size:32px;font-weight:800;fill:${C.amber}` }));
 text(q, 740, 612, 'Same room? Nothing says so.', 'mid', { style: `font-size:32px;font-weight:800;fill:${C.ink}` });
@@ -52,7 +52,7 @@ function render(t) {
     if (S.nm) reveal(S.nm, E.p(t, 11.8 + i * 0.5, 0.4, E.out), 8);
     S.g.querySelector('rect').setAttribute('stroke', S.nm && kq > 0.5 ? C.amber : C.hair);
   });
-  reveal(tr, E.p(t, 5.0, 0.5, E.out), 12, 'translate(600 290)');
+  reveal(tr, E.p(t, 5.0, 0.5, E.out), 12, 'translate(600 196)');
   reveal(ok, E.p(t, 10.0, 0.5, E.out), 8);
   reveal(q, E.p(t, 13.4, 0.5, E.out), 8);
   reveal(m5, E.p(t, 14.4, 0.5, E.out), 8);

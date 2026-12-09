@@ -2,10 +2,11 @@
 // "Next up" names the next module, the brand bar rises into the three panels to thank the
 // viewer, then folds back into the three squares above the co-brand. The last frame holds.
 
-const NEXT = arg('next', '02');
+const NEXT = new URLSearchParams(location.search).has('next') ? new URLSearchParams(location.search).get('next') : '02';
 const NEXT_TITLE = arg('nextTitle', 'Understanding Digital Twin Concepts');
 
 $('bignum').firstElementChild.textContent = NEXT;
+$('eyebrow').firstElementChild.textContent = arg('eyebrow', 'NEXT UP');
 const band = bands($('bands'));
 const lc = logo($('logos'), 'chalmers', 'light', 503, 652, 52);
 const ld = logo($('logos'), 'dtcc', 'light', 1020, 622, 112);
