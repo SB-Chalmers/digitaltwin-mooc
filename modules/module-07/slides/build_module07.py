@@ -325,9 +325,9 @@ def build(out=os.path.join(HERE, 'module-07.pptx')):
                [('Use tools: ', True), ('query databases and APIs, carry out multi-step tasks', False)],
                [('Open standards ', True), ('connect models to data (e.g. Model Context Protocol)', False)]])
     d.animation(2, 'A week with an AI assistant', 'A week with an AI assistant', 'm07-alex-week',
-                ['', 'On Monday, Alex hands it the box of PDFs…', 'On Tuesday, Alex asks the twin a question…',
-                 'On Wednesday, Alex wants a dashboard…', 'On Thursday, Lab 3 has been renovated…',
-                 'And on Friday, Alex and the team…'])
+                ['', 'On Monday, Alex hands it the box…', 'On Tuesday, Alex asks the twin a question…',
+                 'On Wednesday, the lab managers ask for a dashboard.', 'On Thursday, a new sensor goes into one of the labs.',
+                 'And on Friday, Alex, Sam and the team…'])
     d.cards(2, 'It only works on good foundations', 'It only works on good foundations',
             'Take these away and the AI still answers. It just guesses.',
             [('Clean data', 'Calibrated sensors, validated data (Module 3)'),
@@ -389,7 +389,7 @@ def build(out=os.path.join(HERE, 'module-07.pptx')):
              ('Upkeep', 'Models change and retire: pin versions, keep tests'),
              ('People', 'Keep someone who understands the system')])
     d.animation(4, 'Everything is getting cheaper', 'Everything is getting cheaper', 'm07-cost-curves',
-                ['', 'Sensors and small computers…', 'Good open-source software…', 'AI-assisted coding…'])
+                ['', 'Sensors and small computers…', 'Good open-source software…', 'And with AI helping to write code…'])
     d.cards(4, 'Open beats locked in', 'Open beats locked in',
             'When building is cheap, lock-in is the expensive mistake',
             [('Hardware', 'Open sensors that talk to more than one platform'),
@@ -416,7 +416,7 @@ def build(out=os.path.join(HERE, 'module-07.pptx')):
              ('Data spaces', 'Share energy and mobility data on agreed terms'),
              ('Open data', 'INSPIRE and high-value datasets, free to use')])
     d.animation(5, 'The rules point at the twin', 'The rules all point at the same data', 'm07-policy-map',
-                ['', 'Accurate, up to date, standard formats, shareable…'])
+                ['', 'Data about buildings that is accurate…'])
 
     # 7.6 What lasts
     d.divider(6, 3)
@@ -436,7 +436,7 @@ def build(out=os.path.join(HERE, 'module-07.pptx')):
         tl.click(dict(spid=k.shape_id, para=i, kind='fly-up'))
     d.finish(s, MOR, tl); notes(s, 'Seven things that last')
     d.animation(6, 'Alex\'s call, one last time', 'Alex’s call, one last time', 'm07-alex-replay',
-                ['', 'But this time the sensors on AHU-2…', 'The assistant flagged the vibration trend…',
+                ['', 'But this time, the sensors on the ventilation unit…', 'The assistant flagged the vibration trend…',
                  'Nobody calls Alex at two in the morning.'])
     d.bullets(6, 'Before you go', 'Before you go',
               [[('Capstone 2: ', True), ('due at the end of this week', False)], 'Do the last quiz',
