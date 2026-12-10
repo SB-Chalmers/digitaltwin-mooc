@@ -1,6 +1,8 @@
 # Digital Twin MOOC
 
-Welcome to the Digital Twin MOOC repository! This repository contains course materials for the Massive Open Online Course (MOOC) on Digital Twins, developed at **Chalmers University of Technology** in collaboration with the **Digital Twin Cities Centre**.
+> **Archive.** Development of this course finished in December 2026. This repository is kept as a public record of how the course was built: scripts, decks, animations, readings, quizzes and the tools behind them. It is not where learners take the course, and it is no longer updated.
+
+This repository contains the course materials for the Massive Open Online Course (MOOC) on Digital Twins, developed at **Chalmers University of Technology** in collaboration with the **Digital Twin Cities Centre**.
 
 ## 📚 About the Course
 
