@@ -63,7 +63,7 @@ Two reminders. Capstone 1, your ontology, is due at the end of this week. And Ca
 
 **Lead-in (~30 s)**
 
-Steve Brown leads digital twins at Sweco. He started out as a mechanical engineer on fighter jets, and then moved into computing. He was chief technology officer at Sandvik and at Capgemini before he went almost full time on digital twins. You've already met his big idea in Module 5: twin the process, not just the asset. Remember the lab where every piece of equipment said OK, and the room was still too hot when it was full. Now listen for three things. Where does Steve think a twin should start? Who pays for it? And who should own it?
+Steve Brown leads digital twins at Sweco. He started out as a mechanical engineer on fighter jets, and then moved into computing. He was chief technology officer at Sandvik and at Capgemini before he went almost full time on digital twins. You've already met his big idea in Module 5: twin the process, not just the asset. Now listen for three things. Where does Steve think a twin should start? Who pays for it? And who should own it?
 
 [INTERVIEW: Steve Brown, edited to ~14 min in 8 clips with chapter cards; see `steve-edit-list.md`]
 `[CUTAWAY: m06-lifecycle-twin (30 s) from "it starts with the design processes" to "should start at the beginning" (~02:40–03:10)]`
@@ -105,11 +105,7 @@ And it keeps going. Every building has a few odd cases, like rooms or systems th
 
 That's also the difference between a tactical twin and a strategic one. A tactical twin fixes one problem in one building. A strategic twin is a platform that every building plugs into. Steve's advice is to fund it at the strategic level, and win people over at the tactical level. For Alex, that means the property owner's budget, and the facilities team using it every day. If you only have the tactical half, you get another silo. In Steve's words, it just costs money and eventually dies.
 
-Steve also suggests starting with the twin add-on in the tools you already use, instead of building your own. That's fine for a first twin, as long as the ontology and the data stay yours. We'll come back to that in Module 7.
-
-Steve also said that digital twins often start at the end, which is the wrong place. Alex had to add the twin to an old building that was already standing. But the coming refit and the new wing are a chance to do it Steve's way. Plan the sensors, the ontology and the handover into the design. Then the new wing has a twin on the day it opens.
-
-One thing about words. Steve uses "digital twin" for the whole life of a building, including the design models. By the test from Module 1, his bridge project was still a digital model before it opened, because no live data flowed back yet. That doesn't make it less useful. It caught the camera mistakes before anyone had to fix them on site. And it becomes a twin once the live data starts coming back.
+Steve also said that twins often start at the end. The refit and the new wing are a chance to plan the twin into the design instead.
 
 ---
 
@@ -176,9 +172,7 @@ So you ask. A short survey, or a walk through the building with students. And th
 
 `[CAM: corner]`
 
-This still fits the three-part model from Module 1. The physical entity, the replica and the connection are all still there. The people in the building are part of the physical side, and they don't always show up in the data.
-
-And notice when Navid's twin is busiest: during the works. Where the fences go tomorrow, and how deliveries get through this week. The refit on our campus will be the same. For months, students and staff will need to know which entrance is closed and which route is open. That's a twin for the construction phase, built for the people who live with it. And it's worth asking for at the design brief, along with what the new wing's users actually need.
+Navid's twin is busiest during the works. Our refit will be the same, so it's worth asking for a twin for that phase at the design brief.
 
 ## Video 6.4: Sharing with the City [~5 min]
 
