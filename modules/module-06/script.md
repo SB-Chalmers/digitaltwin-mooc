@@ -35,11 +35,11 @@ It sounds reasonable. But before Alex takes it to the director, it's worth testi
 [SLIDE: Three sides of one plan] `[CAM: corner]`
 `[ANIM: m06-expert-lenses 2]`
 
-The first side is technology and money. Who pays, and for how long? And does the second twin cost less than the first? That's Sam's world, since Sam builds it. And it's what Steve Brown has spent his career on.
+The first side is technology and money. Who pays, and for how long? And does the second twin cost less than the first? That's Sam's world, since Sam builds it. We'll hear Steve Brown on that.
 
 `[ANIM: m06-expert-lenses 3]`
 
-The second side is people. Who uses the twin every day, and do they trust it? A twin that nobody trusts is just an expensive dashboard. That's where Navid Christensen comes in.
+The second side is people. Who uses the twin every day, and do they trust it? If they don't trust it, they won't use it. We'll hear Navid Christensen on that.
 
 `[ANIM: m06-expert-lenses 4]`
 
@@ -63,7 +63,7 @@ Two reminders. Capstone 1, your ontology, is due at the end of this week. And Ca
 
 **Lead-in (~30 s)**
 
-Steve Brown leads digital twins at Sweco. He started out as a mechanical engineer on fighter jets, and then moved into computing. He was chief technology officer at Sandvik and at Capgemini before he went almost full time on digital twins. You've already met his big idea in Module 5: twin the process, not just the asset. Now listen for three things. Where does Steve think a twin should start? Who pays for it? And who should own it?
+Steve Brown leads digital twins at Sweco. He started out as a mechanical engineer on fighter jets, and then moved into computing. He was chief technology officer at Sandvik and at Capgemini. You've already met his big idea in Module 5: twin the process, not just the asset. Now listen for three things. Where does Steve think a twin should start? Who pays for it? And who should own it?
 
 [INTERVIEW: Steve Brown, edited to ~14 min in 8 clips with chapter cards; see `steve-edit-list.md`]
 `[CUTAWAY: m06-lifecycle-twin (30 s) from "it starts with the design processes" to "should start at the beginning" (~02:40–03:10)]`
@@ -116,7 +116,7 @@ Steve also said that twins often start at the end. The refit and the new wing ar
 
 **Lead-in (~30 s)**
 
-Navid Christensen is an architect, trained in Copenhagen. And he's always been the one in the room who likes the software. His project is a street in Malmö that's being rebuilt from a car street into a bicycle street. So it's a construction project, with shops, residents, a clinic and thousands of cyclists who all still need to get through while it happens. Steve talked about the business. Navid talks about the people. Listen for two things: what people add to a twin, and what it takes for a twin like that to succeed.
+Navid Christensen is an architect, trained in Copenhagen. His project is a street in Malmö that's being rebuilt from a car street into a bicycle street. So it's a construction project, with shops, residents, a clinic and the cyclists who all still need to get through while it happens. Steve talked about the business. Navid talks about the people. Listen for two things: what people add to a twin, and what it takes for a twin like that to succeed.
 
 [INTERVIEW: Navid Christensen, edited to ~12.5 min in 14 clips with 10 chapter cards; see `navid-edit-list.md`]
 `[CUTAWAY: m06-street-shared (32 s) from "plenty of information in and about the street" to "the same language in the same spatial environment" (~04:43–05:15)]`

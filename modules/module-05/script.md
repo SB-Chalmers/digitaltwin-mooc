@@ -36,7 +36,7 @@ Sam gives the room one identity and links all four names to it. Then everything 
 
 Then Sam checks every asset. The ventilation unit is running. The sensors are fine. The booking system works. Everything reports OK.
 
-So nothing is broken. The problem is a process: keeping the room comfortable while people are in it. And no system looks after that process. The ventilation schedule simply assumes the lab is half empty.
+The problem is a process: keeping the room comfortable while people are in it. And no system looks after that process. The ventilation schedule simply assumes the lab is half empty.
 
 [SLIDE: Twin the process] `[CAM: corner]`
 
@@ -84,7 +84,7 @@ When Alex wants to track air quality in the labs, Sam adds carbon dioxide sensor
 
 When the ventilation unit is replaced, only that one item changes. Everything connected to it stays the same.
 
-And when the physics building wants a twin, Sam reuses the same classes, so it starts from parts that already exist. Each building after that needs less new work than the one before. In Module 6 you'll hear why that matters so much for the cost.
+And when the physics building wants a twin, Sam reuses the same classes, so it starts from parts that already exist. Each building after that needs less new work than the one before.
 
 ---
 
@@ -108,7 +108,7 @@ Sam does it in five steps. I'll keep them in the corner of the screen as we go, 
 
 Step one is the process. Pick one process the twin has to support. What does it achieve, who and what is involved, and how do you know it's working?
 
-Step two is the questions. Write down the questions the twin has to answer for that process. These are called competency questions, and they're the best place to start.
+Step two is the questions. Write down the questions the twin has to answer for that process. These are called competency questions.
 
 Step three is the concepts. The nouns in your questions become classes, and the verbs become relations.
 
@@ -138,7 +138,7 @@ And keeping the labs safe, because some of them work with dangerous chemicals.
 
 Sam also talks to the people who run each process, like the lab manager and the safety officer. A lot of what they know isn't written down anywhere, and talking to them is how it gets into the ontology.
 
-Sam goes through the same five steps for each process. Each process only adds what it needs. Some things, like rooms and bookings, come up in more than one process. Sam defines those once and uses them everywhere. That's what keeps it one ontology, and not four separate ones.
+Sam goes through the same five steps for each process. Each process only adds what it needs. Some things, like rooms and bookings, come up in more than one process. Sam defines those once and uses them everywhere. That way it stays one ontology.
 
 ---
 
@@ -154,7 +154,7 @@ The lines are relations, and each one gets a name you can read as a sentence. Th
 
 The marks at the ends of a line show how many. This is called cardinality. A room can have many bookings, but each booking is for exactly one room. So the diagram already tells you that a booking can't be for two rooms at once.
 
-Each box also lists the details you want to keep about that thing. A booking has a start time, an end time and the number of people. And the comfort process has its target: the room should stay below 24 degrees while people are in it.
+Each box also lists the details you want to keep about that thing. A booking has a start time, an end time and the number of people. And the comfort process has its temperature target.
 
 Here's the same diagram with names like "Table1" and "data". The structure is the same, but now nobody can read it. So pick names that people will understand.
 
@@ -194,7 +194,7 @@ In the lab, every asset was fine, but the process wasn't.
 
 Here's the same thing at city scale. Every traffic light works. Every road sensor reports. The buses are all running. But the bus to campus is still late every morning. If you look at the assets, nothing is wrong. If you model the process, getting people to campus on time, you can see where it fails.
 
-It works the same way for building projects. Take the refit. Building it is a process too. Say the new ducts get inspected before the ceiling is closed. Model that, and when the contractor hands over, the twin gets an as-built model that's already been checked. The same goes for the design reviews and the site work on the new wing. They're processes too, and an ontology can describe them.
+It works the same way for building projects. Take the refit. Building it is a process too, and so are the design reviews. An ontology can describe them as well.
 
 [SLIDE: Services] `[CAM: off]`
 
@@ -205,8 +205,6 @@ But a comfort service can.
 It pulls together energy use, temperatures and floor area, and gives Alex the answer.
 
 And services can reach past the campus. Robin's district heating plan needs the heat demand of each building. Sam's ontology knows what a building is, what a meter is and what each meter measures. So Sam can share exactly that with the city, and nothing else.
-
-That's the aim of building it this way. The knowledge sits in parts that others can reuse, like the physics building or the city, instead of being locked inside one twin.
 
 [SLIDE: Relationships and processes] `[CAM: corner]`
 
@@ -240,7 +238,7 @@ Second, the twin runs queries on its own. Checking the comfort target is just a 
 
 Third, the rules keep getting checked, like the one that caught the study space with no sensor.
 
-And fourth, changes come in by themselves. When a booking moves or a fan gets replaced, the twin picks it up from the source systems. Nobody has to rewrite anything. That's what makes it a live twin, and not a one-off model.
+And fourth, changes come in by themselves. When a booking moves or a fan gets replaced, the twin picks it up from the source systems. That's what makes it a live twin.
 
 [SLIDE: Mapping what's already there] `[CAM: off]`
 
@@ -252,9 +250,9 @@ Sam's mapping turns "the lab next to the stairs" into the right room, puts the t
 
 It lands in the twin on the same room as the temperature readings. The temperature readings take the same trip, and get converted on the way. In industry you'll hear this called ETL, which stands for extract, transform and load.
 
-But every mapping is extra work to keep up. It only exists because the source system doesn't share the twin's vocabulary. And when the source changes, someone has to fix the mapping. In the next module you'll see what that does to the cost of a twin.
+But every mapping is extra work to keep up. And when the source changes, someone has to fix the mapping.
 
-So on an existing campus, mapping is the fallback. The better way is to avoid that work at the source. For the refit, Sam asks the design team and the contractor to hand over the sensors already labelled in the ontology's terms, and a BIM model that uses the shared building definitions. Then most of these mappings never need to be written. It's the handover rule from Module 2, with one more line: hand it over in the twin's language.
+So on an existing campus, mapping is the fallback. The better way is to avoid that work at the source. For the refit, Sam asks the design team and the contractor to hand over their data in the ontology's terms. Then most of these mappings never need to be written. It's the handover rule from Module 2, with one more line: hand it over in the twin's language.
 
 [SLIDE: Personal data] `[CAM: corner]`
 
@@ -282,7 +280,7 @@ Bookings sync once a night.
 
 The BIM model changes a few times a year.
 
-So pick the speed based on the decision it supports, not on the technology.
+So pick the speed based on the decision it supports.
 
 ---
 
@@ -290,23 +288,23 @@ So pick the speed based on the decision it supports, not on the technology.
 
 [SLIDE: Ask the twin] `[CAM: off]`
 
-This is where it all comes together. A student opens the campus assistant and asks: "Where can I work this afternoon that's quiet and under 24 degrees?"
+Let's put it all together. A student opens the campus assistant and asks: "Where can I work this afternoon that's quiet and under 24 degrees?"
 
 If you ask a general AI chatbot on its own, it only knows what it learned from the internet. It knows nothing about this campus. So it fills the gaps. It suggests a room that doesn't exist, and a quiet floor in the library that's fully booked. It sounds confident, but it's wrong, and there's no way to check.
 
 Now connect the same model to the twin, with its ontology and its live data. It looks up which rooms are free this afternoon, which are under 24 degrees right now, and which are quiet study spaces.
 
-It names two real rooms, and shows where each fact came from. It even leaves out the study space with no sensor, because it can't confirm the temperature there. It can do that because the twin knows about comfort while people are in a room, not just about rooms and sensors.
+It names two real rooms, and shows where each fact came from. It even leaves out the study space with no sensor, because it can't confirm the temperature there.
 
 So the ontology is what lets AI answer questions about your building, instead of guessing.
 
 [SLIDE: AI drafts, you check] `[CAM: off]`
 
-AI can also help build the ontology. Sam gives an AI assistant three years of complaint tickets.
+AI can also help build the ontology. Sam gives an AI assistant years of complaint tickets.
 
 In a minute it drafts a set of classes and relations.
 
-A lot of it is good. But Sam and Alex go through it together, because Alex knows the building. They keep the classes that are real. They throw out "draught", which it had turned into a kind of room. And they fix a relation it got the wrong way round. It said the room is about the complaint. But of course, it's the complaint that's about the room.
+A lot of it is good. But Sam and Alex go through it together, because Alex knows the building. They keep the classes that are real. They throw out "draught", which it had turned into a kind of room. And they fix a relation it got the wrong way round. It said the room is about the complaint. It's the complaint that's about the room.
 
 Then the rules run on the corrected version. Every complaint has to be about exactly one room, and a handful of old tickets don't say which. Those go back to a person too.
 
